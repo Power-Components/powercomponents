@@ -1,221 +1,108 @@
 ---
-title: Header and Footer
-description: Customize header and footer to better integrate PowerGrid to your application's design.
+title: Header & Footer
+description: Customize PowerGrid's header toolbar, search, column toggle, soft deletes, footer pagination, and custom views.
 ---
 
 # Table Header & Footer
 
 [[toc]]
 
-## Introduction
+The header holds search, column visibility, filter controls, soft deletes, and bulk buttons. The footer holds pagination and record counts.
 
-The header holds search, column toggles, filter controls, and bulk actions. The footer holds pagination and record counts.
+<TableStructurePreview demo="header-footer" />
 
 ## Header Elements
 
-Chain methods on `PowerGrid::header()`.
-
-### Search Input
-
-Chain `showSearchInput()` on `PowerGrid::header()`. See [Searching Data](/powergrid/data-management/searching-data).
+Chain options onto `PowerGrid::header()` inside `setUp()`:
 
 ```php [app/Livewire/ProductTable.php]
-use PowerComponents\LivewirePowerGrid\PowerGridComponent;
-use PowerComponents\LivewirePowerGrid\Facades\PowerGrid; // [!code ++]
-
-class ProductTable extends PowerGridComponent
+public function setUp(): array
 {
-    public function setUp(): array
-    {
-        return [
-            PowerGrid::header()// [!code ++]
-                ->showSearchInput(),// [!code ++]
-        ];
-    }
+    return [
+        PowerGrid::header()
+            ->left() // left(), center(), right() (default), or align('left'|'center'|'right')
+            ->showSearchInput()
+            ->showToggleColumns()
+            ->showSoftDeletes(showMessage: true)
+            ->withoutLoading(),
+    ];
 }
 ```
 
-::: info
-Header search does not match Enum labels. See [Searching Data - Enum](/powergrid/data-management/searching-data#enum).
-:::
+### Search Input {#search-input}
 
-### Toggle and Reorder Columns {#toggle-column-visibility}
+`showSearchInput()` enables the global search field. Header search does not match Enum labels — see [Searching Data](/powergrid/data-management/searching-data#enum).
 
-Chain `showToggleColumns()` on `PowerGrid::header()`. It adds a Columns dropdown to show, hide, and reorder columns.
+### Toggle & Reorder Columns {#toggle-column-visibility}
 
-Drag a column by its handle, or focus the handle and press the arrow up/down keys. Action columns keep their position.
+`showToggleColumns()` adds a **Columns** dropdown where users show, hide, and drag-reorder columns (or use `↑`/`↓` on the focused handle). Changes apply in the browser without re-querying, and persist under `columns` ([Persist State](/powergrid/performance-and-look/persist-state)).
 
-Apply rearranges the table in the browser. The datasource is not queried and the table is not re-rendered.
+- Hidden columns stay in the query while `showToggleColumns()` is active so toggling them on needs no extra request.
+- Style the drag handle with `header.toggle_columns.handle`. See [Columns Visibility](/powergrid/table-structure/columns#hide-column) for `hidden()`.
 
-```php [app/Livewire/ProductTable.php]
-use PowerComponents\LivewirePowerGrid\PowerGridComponent;
-use PowerComponents\LivewirePowerGrid\Facades\PowerGrid; // [!code ++]
+### Header Element Configuration {#header-element-configuration}
 
-class ProductTable extends PowerGridComponent
-{
-    public function setUp(): array
-    {
-        return [
-             PowerGrid::header() // [!code ++]
-                ->showToggleColumns(),// [!code ++]
-        ];
-    }
-}
-```
+Customize icon, title, label visibility, or Blade view on any header button by passing a closure to `showToggleColumns()`, `showSearchInput()`, `showSoftDeletes()`, `filtersToggle()`, `clearFiltersPill()`, or `searchClearIcon()`:
 
-Order and visibility are [persisted](/powergrid/performance-and-look/persist-state) under `columns`. The order is stored only after a user reorders, so a change to the order in `columns()` still reaches everyone else. Reset restores the declared order and visibility.
-
-::: info
-Hidden columns stay in the query while `showToggleColumns()` is enabled, so they can be shown without a request.
-:::
-
-Style the drag handle with the optional theme token `header.toggle_columns.handle`.
-
-### Header Alignment
-
-Align the header controls group with `left()`, `center()`, `right()`, or `align('left'|'center'|'right')`. The default is right.
-
-```php [app/Livewire/ProductTable.php]
+```php
 PowerGrid::header()
-    ->left()
-    ->showSearchInput();
+    ->showToggleColumns(fn ($el) => $el->icon('columns')->title('Columns')->showLabel())
+    ->showSearchInput(fn ($el) => $el->title('Search products...'))
+    ->filtersToggle(fn ($el) => $el->icon('funnel')->showLabel())
+    ->clearFiltersPill(fn ($el) => $el->hideLabel())
+    ->searchClearIcon(fn ($el) => $el->icon('x-mark'));
 ```
 
-### Header Element Configuration
+| Method | Description |
+| --- | --- |
+| `icon(string $icon, array $iconAttributes = [])` | `funnel` → `<x-funnel />`, `icons.funnel` → `<x-icons.funnel />`, or `livewire-powergrid::icons.*` |
+| `withoutIcon()` | Hide the icon |
+| `title(string $title)` | Text or lang key (`title` / `aria-label`; visible only with `showLabel()`) |
+| `showLabel()` / `hideLabel()` | Show or hide the text label beside the icon |
+| `view(string $view)` | Replace the element's Blade view |
 
-Header buttons resolve icon, title, and label in this order: your `setUp()` configuration, then the theme token, then the package default.
+Style header tokens (`header.toggle_columns.*`, `header.filters.*`, `header.export.*`) in [Custom Theme](/powergrid/extending/custom-theme).
 
-Pass a closure to `showToggleColumns()`, `showSearchInput()`, `showSoftDeletes()`, `filtersToggle()`, `clearFiltersPill()`, or `searchClearIcon()`.
+### Loading Icon {#loading-icon}
+
+`withoutLoading()` hides the header loading spinner during Livewire updates.
+
+### Soft Deleted Records
+
+`showSoftDeletes(showMessage: true)` adds a selector for *Without deleted*, *With deleted*, and *Only deleted* records (`showMessage: false` hides the status banner).
+
+For header action buttons, see [Bulk Actions](/powergrid/table-structure/bulk-actions).
+
+## Footer Elements
+
+Chain options onto `PowerGrid::footer()` inside `setUp()`:
+
+| Method | Description |
+| --- | --- |
+| `showPerPage(int $perPage = 10, array $perPageValues = [10, 25, 50, 100, 0])` | Per-page selector (`0` = show all) |
+| `showRecordCount(string $mode = 'full')` | Record count (`full`, `short`, or `min`) |
+| `pagination(string $viewPath)` | Custom [pagination view](/powergrid/table-structure/pagination#custom-pagination-component) |
+| `pageName(string $pageName = 'page')` | Query-string page key (alphanumeric) |
+| `includeViewOnTop(string $viewPath)` / `includeViewOnBottom(string $viewPath)` | Inject Blade views above/below footer |
+
+See [Pagination](/powergrid/table-structure/pagination) for cursor pagination and multi-table page names.
+
+## Include Custom Views
+
+`includeViewOnTop()` and `includeViewOnBottom()` work on both `PowerGrid::header()` and `PowerGrid::footer()`. The included Blade view receives all public properties of your table component:
 
 ```php [app/Livewire/ProductTable.php]
-use PowerComponents\LivewirePowerGrid\Facades\PowerGrid;
+public string $bannerText = 'Seasonal catalog';
 
 public function setUp(): array
 {
     return [
         PowerGrid::header()
-            ->showToggleColumns(fn ($element) => $element
-                ->icon('columns')
-                ->title('Columns')
-                ->showLabel())
-            ->showSearchInput(fn ($element) => $element
-                ->title('Search products...'))
-            ->filtersToggle(fn ($element) => $element
-                ->icon('funnel')
-                ->showLabel())
-            ->clearFiltersPill(fn ($element) => $element
-                ->hideLabel())
-            ->searchClearIcon(fn ($element) => $element
-                ->icon('x-mark')),
+            ->includeViewOnTop('components.datatable.header-top')
+            ->includeViewOnBottom('components.datatable.header-bottom'),
 
-        PowerGrid::filterBuilder()->title('Filter')->icon('funnel'),
-        PowerGrid::exportable('report')->title('Export')->icon('icons.download'),
+        PowerGrid::footer()
+            ->includeViewOnBottom('components.datatable.footer-bottom'),
     ];
 }
 ```
-
-| Method                                           | Description                                                                                                                                     |
-| ------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------- |
-| `icon(string $icon, array $iconAttributes = [])` | Icon name. `funnel` renders `<x-funnel />`. `icons.funnel` renders `<x-icons.funnel />`. Packaged icons use `livewire-powergrid::icons.filter`. Unknown components render nothing. |
-| `withoutIcon()`                                  | Hide the icon                                                                                                                                   |
-| `title(string $title)`                           | Literal text or a lang key. Always used as `title` / `aria-label`. Becomes visible text only with `showLabel()`.                                |
-| `showLabel()` / `hideLabel()`                    | Show or hide the label next to the icon                                                                                                         |
-| `view(string $view)`                             | Replace the element Blade view                                                                                                                  |
-
-Style the same controls from the theme (`header.toggle_columns.*`, `header.filters.*`, `header.export.*`). See [Custom Theme](/powergrid/extending/custom-theme).
-
-### Loading Icon
-
-Chain `withoutLoading()` on `PowerGrid::header()` to hide the loading indicator.
-
-```php [app/Livewire/ProductTable.php]
-use PowerComponents\LivewirePowerGrid\PowerGridComponent;
-use PowerComponents\LivewirePowerGrid\Facades\PowerGrid; // [!code ++]
-
-class ProductTable extends PowerGridComponent
-{
-    public function setUp(): array
-    {
-        return [
-            PowerGrid::header()// [!code ++]
-                ->withoutLoading(),// [!code ++]
-        ];
-    }
-}
-```
-
-### Display Soft Deleted Records
-
-Adds a header control for _With deleted records_, _Without deleted records_, or _Only deleted records_.
-
-Chain `showSoftDeletes()` on `PowerGrid::header()`. Pass `showMessage: false` to hide the status message (default `true`).
-
-```php [app/Livewire/ProductTable.php]
-use PowerComponents\LivewirePowerGrid\PowerGridComponent;
-use PowerComponents\LivewirePowerGrid\Facades\PowerGrid; // [!code ++]
-
-class ProductTable extends PowerGridComponent
-{
-    public function setUp(): array
-    {
-        return [
-            PowerGrid::header()// [!code ++]
-                ->showSoftDeletes(showMessage: true),// [!code ++]
-        ];
-    }
-}
-```
-
-### Multi-row Bulk Actions
-
-See [Bulk Actions](/powergrid/table-structure/bulk-actions).
-
-## Footer Elements
-
-Chain methods on `PowerGrid::footer()`.
-
-| Method                                          | Description                                      |
-| ----------------------------------------------- | ------------------------------------------------ |
-| `showPerPage(int $perPage = 10, array $perPageValues = [10, 25, 50, 100, 0])` | Per-page dropdown. `0` is "show all". |
-| `showRecordCount(string $mode = 'full')`        | Record count (`full`, `short`, `min`).           |
-| `pagination(string $viewPath)`                  | Custom pagination view.                          |
-| `pageName(string $pageName = 'page')`           | Query-string page key (alphanumeric only).       |
-| `includeViewOnTop(string $viewPath)`            | Blade view above the footer.                     |
-| `includeViewOnBottom(string $viewPath)`         | Blade view below the footer.                     |
-
-See [Pagination](/powergrid/table-structure/pagination).
-
-## Include Views
-
-`includeViewOnTop()` and `includeViewOnBottom()` render a Blade view above or below the header or footer. Chain them on `PowerGrid::header()` or `PowerGrid::footer()`. The view can read the component's public properties.
-
-```php [app/Livewire/ProductTable.php]
-use PowerComponents\LivewirePowerGrid\PowerGridComponent;
-use PowerComponents\LivewirePowerGrid\Facades\PowerGrid; // [!code ++]
-
-class ProductTable extends PowerGridComponent
-{
-    public string $someProperty =  "foobar"; // [!code highlight:1]
-
-    public function setUp(): array
-    {
-        return [
-            PowerGrid::header()// [!code ++:2]
-                ->includeViewOnTop('components.datatable.header-top')
-                ->includeViewOnBottom('components.datatable.header-bottom'),
-
-            PowerGrid::footer()// [!code ++:2]
-                ->includeViewOnTop('components.datatable.footer-top')
-                ->includeViewOnBottom('components.datatable.footer-bottom'),
-        ];
-    }
-}
-```
-
-```php [resources/views/components/datatable/header-bottom.blade.php]
-<div>
-    This is my property: {{ $someProperty }}
-</div>
-```
-
-Custom pagination views are covered in [Custom Pagination Component](/powergrid/table-structure/pagination#custom-pagination-component).
