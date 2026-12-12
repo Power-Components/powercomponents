@@ -1,137 +1,83 @@
 ---
 title: Bulk Actions
-description: Manage multiple records at once. Set up checkboxes, header buttons, and process selected rows.
+description: Enable row checkboxes, add header action buttons with live selection counts, and handle bulk operations cleanly.
 ---
 
 # Bulk Actions
 
 [[toc]]
 
-Select rows with [checkboxes](/powergrid/table-structure/rows#checkboxes) and run an action from a [header](/powergrid/table-structure/header-and-footer) [Button](/powergrid/performance-and-look/buttons).
+Select rows with [checkboxes](/powergrid/table-structure/rows#checkboxes) and trigger batch operations from header [`Button`](/powergrid/performance-and-look/buttons) actions.
 
-## Enable Checkboxes
+<TableStructurePreview demo="bulk-actions" />
 
-Call `showCheckBox()` in `setUp()`. By default it uses the `id` field; pass another attribute if needed.
+## Enable Checkboxes & Header Buttons {#enable-checkboxes}
 
-```php [app/Livewire/ProductTable.php]
-use PowerComponents\LivewirePowerGrid\PowerGridComponent;
-
-class ProductTable extends PowerGridComponent
-{
-    public function setUp(): array
-    {
-        $this->showCheckBox(); // [!code ++]
-
-        return [];
-    }
-}
-```
-
-See [Checkboxes](/powergrid/table-structure/rows#checkboxes). Hide or disable a row checkbox with [Conditional Rules](/powergrid/table-structure/conditional-rules). Hidden or disabled rows are skipped by "select all".
-
-"Select all" ticks the selectable rows of the current page in the browser, without a request. Selections from other pages are kept; unticking it clears the whole selection. The IDs reach the component with the next request, like a single ticked row.
-
-## Header Buttons
-
-Return `Button` instances from `header()`. They render as Blade HTML in the table header.
-
-A typical bulk button [dispatches](/powergrid/performance-and-look/buttons#dispatch) an event. Include [`$this->tableName`](/powergrid/performance-and-look/table-reference-name) in the event name when more than one table can be on the page, and listen with Livewire's `{tableName}` placeholder.
-
-Header buttons have no default styles — set them with `class()`. Use `order()` to control their order (lower first). `actionRules()` does **not** apply to header buttons; use [`can()`](/powergrid/performance-and-look/buttons#can) to hide one.
+Call `$this->showCheckBox()` in `setUp()` (defaults to `id`) and return header `Button` instances from `header()`. Include [`$this->tableName`](/powergrid/performance-and-look/table-reference-name) in dispatched event names so multiple tables on the same page stay isolated:
 
 ```php [app/Livewire/ProductTable.php]
-use PowerComponents\LivewirePowerGrid\PowerGridComponent;
 use PowerComponents\LivewirePowerGrid\Button;
 
-class ProductTable extends PowerGridComponent
+public function setUp(): array
 {
-    public function header(): array // [!code ++:8]
-    {
-        return [
-            Button::add('bulk-delete')
-                ->slot('Delete Selected')
-                ->class('rounded-md bg-red-600 px-3 py-2 text-white hover:bg-red-700')
-                ->dispatch('bulkDelete.' . $this->tableName, []),
-        ];
-    }
+    $this->showCheckBox();
+
+    return [
+        PowerGrid::header()->showSearchInput(),
+    ];
 }
-```
 
-See [Button methods](/powergrid/performance-and-look/buttons#button-methods) for `confirm()`, `icon()`, `can()`, and the rest.
-
-## Handling the Bulk Event
-
-Listen with Livewire [`#[On]`](https://livewire.laravel.com/docs/events#listening-for-events). Selected IDs are on the component: `$this->checkboxValues` (or `checkedValues()`).
-
-The Alpine store `window.pgBulkActions` mirrors the selection for the header count. Do not use it as the source of truth for deletes or updates.
-
-```php [app/Livewire/ProductTable.php]
-use PowerComponents\LivewirePowerGrid\PowerGridComponent;
-use App\Models\Product;
-use Livewire\Attributes\On; // [!code ++]
-
-class ProductTable extends PowerGridComponent
-{
-    #[On('bulkDelete.{tableName}')] // [!code ++:12]
-    public function bulkDelete(): void
-    {
-        if ($this->checkboxValues === []) {
-            return;
-        }
-
-        Product::destroy($this->checkboxValues);
-
-        $this->checkboxValues = [];
-        $this->checkboxAll = false;
-        $this->js('window.pgBulkActions.clear(\'' . $this->tableName . '\')');
-    }
-}
-```
-
-`window.pgBulkActions.get('yourTableName')` returns the same IDs in JavaScript. `clear(tableName)` resets one table; `clearAll()` resets every table.
-
-## Skip the Re-render
-
-Every request to the table re-renders it and queries the datasource again. That is what you want after a delete or update.
-
-When the handler changes no table data (it opens a dialog, starts an export, copies the selected IDs), call `skipGridRender()`. The response renders nothing and the datasource is not queried.
-
-```php [app/Livewire/ProductTable.php]
-use PowerComponents\LivewirePowerGrid\PowerGridComponent;
-use App\Jobs\ExportProducts;
-use Livewire\Attributes\On;
-
-class ProductTable extends PowerGridComponent
-{
-    #[On('bulkExport.{tableName}')]
-    public function bulkExport(): void
-    {
-        ExportProducts::dispatch($this->checkboxValues);
-
-        $this->skipGridRender(); // [!code ++]
-    }
-}
-```
-
-It works in any action on the component: header buttons, row buttons, and your own listeners.
-
-::: warning
-Do not call it when the handler changes rows, or the table keeps showing the old data.
-:::
-
-## Show Selected Items Count
-
-`window.pgBulkActions.count(tableName)` is the selected count. Put it in the button `slot()` with Alpine [`x-text`](https://alpinejs.dev/directives/text):
-
-```php [app/Livewire/ProductTable.php]
 public function header(): array
 {
     return [
         Button::add('bulk-delete')
-            ->slot('Delete Selected') // [!code --]
-            ->slot(__('Delete Selected (<span x-text="window.pgBulkActions.count(\'' . $this->tableName . '\')"></span>)')) // [!code ++]
+            ->slot('Delete Selected (<span x-text="window.pgBulkActions.count(\'' . $this->tableName . '\')"></span>)')
             ->class('rounded-md bg-red-600 px-3 py-2 text-white hover:bg-red-700')
             ->dispatch('bulkDelete.' . $this->tableName, []),
     ];
+}
+```
+
+- "Select all" checks every selectable row on the current page in the browser while preserving selections from other pages; unticking clears the full selection.
+- Rows hidden or disabled via `Rule::checkbox()` are skipped by "Select all".
+- Header buttons have no default CSS — set `class()`, control position with `order()`, and toggle visibility with [`can()`](/powergrid/performance-and-look/buttons#can).
+
+## Handling the Bulk Event {#handling-the-bulk-event}
+
+Listen with Livewire `#[On]` and process `$this->checkboxValues` (or `$this->checkedValues()`):
+
+```php [app/Livewire/ProductTable.php]
+use App\Models\Product;
+use Livewire\Attributes\On;
+
+#[On('bulkDelete.{tableName}')]
+public function bulkDelete(): void
+{
+    if ($this->checkboxValues === []) {
+        return;
+    }
+
+    Product::destroy($this->checkboxValues);
+
+    $this->checkboxValues = [];
+    $this->checkboxAll = false;
+    $this->js("window.pgBulkActions.clear('{$this->tableName}')");
+}
+```
+
+- Always read IDs from `$this->checkboxValues` on the server (treat `window.pgBulkActions.get(tableName)` as UI-only state).
+- Use `window.pgBulkActions.clear(tableName)` or `clearAll()` in JS to reset the client counter.
+
+## Skip Grid Re-render
+
+When an action does not modify visible rows (for instance, dispatching a queued export job or opening a modal), call `$this->skipGridRender()` to avoid re-querying the datasource:
+
+```php
+#[On('bulkExport.{tableName}')]
+public function bulkExport(): void
+{
+    ExportProducts::dispatch($this->checkboxValues);
+
+    $this->skipGridRender();
 }
 ```
