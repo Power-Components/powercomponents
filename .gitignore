@@ -1,11 +1,9 @@
 node_modules
 .temp
 .cache
-node_modules
-.temp
-.cache
 .env
 docs/.vitepress/dist
 docs/.vitepress/cache
 .idea
 .DS_Store
+.claude/
