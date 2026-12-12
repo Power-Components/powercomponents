@@ -1,196 +1,79 @@
 ---
 title: Pagination
-description: Divide large datasets into pages with per-page controls, record counts, and a customizable paginator.
+description: Configure per-page limits, record counts, cursor pagination, URL page keys, and custom pagination views.
 ---
 
 # Pagination
 
 [[toc]]
 
-## Enabling Pagination
+Chain pagination controls onto `PowerGrid::footer()` inside `setUp()`.
 
-Chain `showPerPage()` on `PowerGrid::footer()` to enable the paginator and the per-page dropdown.
+<TableStructurePreview demo="pagination" />
+
+## Per-Page Controls & Disabling
 
 ```php [app/Livewire/ProductTable.php]
-use PowerComponents\LivewirePowerGrid\PowerGridComponent;
-use PowerComponents\LivewirePowerGrid\Facades\PowerGrid; // [!code ++]
-
-class ProductTable extends PowerGridComponent
+public function setUp(): array
 {
-    public function setUp(): array
-    {
-        return [
-            PowerGrid::footer()// [!code ++]
-                 ->showPerPage(perPage: 10, perPageValues: [0, 50, 100, 500]), // [!code ++]
-        ];
-    }
+    return [
+        PowerGrid::footer()
+            ->showPerPage(perPage: 10, perPageValues: [10, 25, 50, 100, 0])
+            ->showRecordCount(mode: 'full'),
+    ];
 }
 ```
 
-`$perPage` is the default page size (default `10`). `$perPageValues` is the dropdown (default `[10, 25, 50, 100, 0]`). `0` is "show all".
+- `$perPage` defaults to `10` (`$perPageValues` defaults to `[10, 25, 50, 100, 0]`, where `0` = *Show all*; missing `$perPage` is auto-added).
+- Without `showPerPage()`, rows are still paginated at 10 per page. To disable pagination and render all rows on one page, pass `showPerPage(perPage: 0, perPageValues: [0])`.
+- `config('livewire-powergrid.max_per_page')` (default `1000`, `0` = unlimited) caps maximum rows per request. See [Max Per Page](/powergrid/configuration-options#max-per-page).
 
-::: tip
-If `$perPage` is missing from `$perPageValues`, PowerGrid adds it.
-:::
+## Record Count {#record-count}
 
-Config `max_per_page` (default `1000`) caps rows fetched in one request. Set `0` to disable the cap. See [Max Per Page](/powergrid/configuration-options#max-per-page).
-
-## Disabling Pagination
-
-Without `showPerPage()`, the per-page dropdown is hidden but rows are still paginated, 10 per page. To render every row on one page, use `showPerPage(0, [0])`. `max_per_page` still caps the rows.
-
-```php [app/Livewire/ProductTable.php]
-use PowerComponents\LivewirePowerGrid\PowerGridComponent;
-use PowerComponents\LivewirePowerGrid\Facades\PowerGrid; // [!code ++]
-
-class ProductTable extends PowerGridComponent
-{
-    public function setUp(): array
-    {
-        return [
-            PowerGrid::footer()// [!code ++]
-                 ->showPerPage(perPage: 0, perPageValues: [0]) // [!code ++]
-                 ->showRecordCount(mode: 'full'),
-        ];
-    }
-}
-```
-
-## Record Count
-
-Chain `showRecordCount()` on `PowerGrid::footer()`.
-
-| Mode  | Description                                     |
-| ----- | ----------------------------------------------- |
-| full  | Full sentence: _Showing 1 to 10 of 100 Results_ |
-| short | Short: _1 - 10 │ 100_                           |
-| min   | Minimal: _1 - 10_                               |
-
-```php [app/Livewire/ProductTable.php]
-use PowerComponents\LivewirePowerGrid\PowerGridComponent;
-use PowerComponents\LivewirePowerGrid\Facades\PowerGrid; // [!code ++]
-
-class ProductTable extends PowerGridComponent
-{
-    public function setUp(): array
-    {
-        return [
-            PowerGrid::footer()// [!code ++]
-                 ->showRecordCount(mode: 'full'), // [!code ++]
-        ];
-    }
-}
-```
+| Mode | Output |
+| --- | --- |
+| `full` | *Showing 1 to 10 of 100 Results* |
+| `short` | *1 - 10 \| 100* |
+| `min` | *1 - 10* |
 
 ## Cursor Pagination
 
-Chain `cursorPagination()` on `PowerGrid::footer()` to page with Laravel's [cursor paginator](https://laravel.com/docs/pagination#cursor-pagination). Instead of an offset, each page starts after the last row of the previous one. Deep pages stay fast on large tables, and no `count` query runs.
+Chain `cursorPagination()` on `PowerGrid::footer()` to page with Laravel's [cursor paginator](https://laravel.com/docs/pagination#cursor-pagination) — deep pages stay fast without running a `COUNT(*)` query.
 
 ```php [app/Livewire/ProductTable.php]
-use PowerComponents\LivewirePowerGrid\PowerGridComponent;
-use PowerComponents\LivewirePowerGrid\Facades\PowerGrid; // [!code ++]
-
-class ProductTable extends PowerGridComponent
-{
-    public function setUp(): array
-    {
-        return [
-            PowerGrid::footer()// [!code ++]
-                ->showPerPage(perPage: 25, perPageValues: [25, 50, 100])// [!code ++]
-                ->cursorPagination(), // [!code ++]
-        ];
-    }
-}
+PowerGrid::footer()
+    ->showPerPage(perPage: 25, perPageValues: [25, 50, 100])
+    ->cursorPagination(),
 ```
 
-Without a total, the footer shows only **Previous** and **Next** buttons: no page numbers, and no [record count](#record-count) even when `showRecordCount()` is set. The per-page dropdown still works.
+- Displays **Previous** and **Next** only (no page numbers or record count).
+- Appends the primary key as a deterministic tie-breaker sort; changing sort resets to page 1.
+- Applies to Eloquent and Query Builder datasources (Collection, [Scout](/powergrid/data-management/searching-data#laravel-scout), and `0` / "All" fall back to offset pagination).
+- Sort columns must not contain `null` values, and expression sorts must be aliased in `select`.
 
-- **Order.** A cursor needs a unique order, so PowerGrid adds the primary key as the last sort, in the direction of the current sort. Rows that share a sort value are never repeated or skipped.
-- **Sorting.** Changing the sort starts over from the first page, since the cursor holds the values of the old sort.
-- **URL.** The cursor uses the [page name](#url-page-parameter) set with `pageName()`.
-- **Datasources.** Only Eloquent and Query Builder datasources page by cursor. Collection and [Laravel Scout](/powergrid/data-management/searching-data#laravel-scout) datasources, and the "All" per-page option (`0`), keep the regular paginator.
+## URL Page Parameter {#url-page-parameter}
 
-::: warning
-Laravel's cursor paginator has its own limits on the order: sort columns must not contain `null` values, and sorting by an expression needs that expression aliased in the `select`. See [Cursor vs. Offset Pagination](https://laravel.com/docs/pagination#cursor-vs-offset-pagination).
-:::
-
-A [custom pagination view](#custom-pagination-component) receives a cursor paginator here. Link its buttons with `previousCursor()` and `nextCursor()`:
-
-```blade [resources/views/components/pagination.blade.php]
-@if ($paginator->nextCursor())
-    <button wire:click="setPage('{{ $paginator->nextCursor()->encode() }}', '{{ $paginator->getCursorName() }}')">
-        Next
-    </button>
-@endif
-```
-
-## URL Page Parameter
-
-`pageName()` changes the query-string key (default `page`). Use it when two tables share a page so their paginators do not collide. Non-alphanumeric characters are stripped; an empty result falls back to `page`.
-
-The example below yields `?productPage=2&userPage=5`.
+Use `pageName()` when multiple tables share a page (`?productPage=2&userPage=5`). Non-alphanumeric characters are stripped:
 
 ::: code-group
 
 ```php [ProductTable.php]
-use PowerComponents\LivewirePowerGrid\PowerGridComponent;
-use PowerComponents\LivewirePowerGrid\Facades\PowerGrid; // [!code ++]
-
-class ProductTable extends PowerGridComponent
-{
-    public function setUp(): array
-    {
-        return [
-            PowerGrid::footer()// [!code ++:2]
-                ->pageName('productPage'),
-        ];
-    }
-}
+PowerGrid::footer()->pageName('productPage'),
 ```
 
 ```php [UserTable.php]
-use PowerComponents\LivewirePowerGrid\PowerGridComponent;
-use PowerComponents\LivewirePowerGrid\Facades\PowerGrid; // [!code ++]
-
-class UserTable extends PowerGridComponent
-{
-    public function setUp(): array
-    {
-        return [
-            PowerGrid::footer()// [!code ++:2]
-                ->pageName('userPage'),
-        ];
-    }
-}
-```
-
-```php [my-view.blade.php]
-<div>
-    <livewire:product-table />// [!code ++:2]
-    <livewire:user-table />
-</div>
+PowerGrid::footer()->pageName('userPage'),
 ```
 
 :::
 
-## Custom Pagination Component
+## Custom Pagination Component {#custom-pagination-component}
 
-Chain `pagination()` on `PowerGrid::footer()` and pass a view path. The view receives `$perPage` and `$perPageValues`.
+Pass a custom Blade view to `pagination()`. The view receives `$perPage`, `$perPageValues`, and `$paginator` (for cursor mode, link buttons with `$paginator->nextCursor()?->encode()` and `$paginator->getCursorName()`):
 
-```php [app/Livewire/ProductTable.php]
-use PowerComponents\LivewirePowerGrid\PowerGridComponent;
-use PowerComponents\LivewirePowerGrid\Facades\PowerGrid; // [!code ++]
-
-class ProductTable extends PowerGridComponent
-{
-    public function setUp(): array
-    {
-        return [
-            PowerGrid::footer()// [!code ++]
-                ->showPerPage(25)// [!code ++]
-                ->showRecordCount()// [!code ++]
-                ->pagination(viewPath: 'components.pagination'),// [!code ++]
-        ];
-    }
-}
+```php
+PowerGrid::footer()
+    ->showPerPage(25)
+    ->showRecordCount()
+    ->pagination(viewPath: 'components.pagination'),
 ```
