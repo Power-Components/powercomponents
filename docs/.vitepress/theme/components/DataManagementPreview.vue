@@ -784,7 +784,7 @@ const emptyMode = ref('custom')
 
 .dm-ie-card {
   overflow: visible;
-  min-height: 185px;
+  min-height: 225px;
 }
 
 .dm-exp-card {
@@ -856,6 +856,8 @@ const emptyMode = ref('custom')
 
 .dm-input,
 .dm-select {
+  width: 100%;
+  min-width: 0;
   height: 30px;
   padding: 0 9px;
   border-radius: 7px;
@@ -889,6 +891,7 @@ const emptyMode = ref('custom')
   box-shadow: none !important;
   border-radius: 0 !important;
   background: transparent !important;
+  overflow: visible !important;
 }
 
 .dm-table th,
