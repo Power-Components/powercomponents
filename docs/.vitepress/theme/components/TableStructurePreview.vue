@@ -352,7 +352,7 @@ function resetBulk() {
           </button>
         </div>
       </div>
-      <div class="ts-card ts-rel">
+      <div class="ts-card ts-rel" :class="{ 'ts-rel-dropdown': filterPos === 'dropdown', 'ts-rel-flyout': filterPos === 'flyout' }">
         <div v-if="filterPos !== 'inline'" class="ts-toolbar ts-align-right">
           <button type="button" class="ts-btn" @click="filterPanelOpen = !filterPanelOpen">
             <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
@@ -867,7 +867,16 @@ function resetBulk() {
 
 .ts-rel {
   position: relative;
-  min-height: 230px;
+}
+
+.ts-rel-dropdown {
+  overflow: visible;
+  min-height: 310px;
+}
+
+.ts-rel-flyout {
+  overflow: hidden;
+  min-height: 320px;
 }
 
 .ts-toolbar {
@@ -897,6 +906,7 @@ function resetBulk() {
 
 .ts-input,
 .ts-select {
+  min-width: 0;
   height: 30px;
   padding: 0 9px;
   border-radius: 7px;
@@ -904,6 +914,13 @@ function resetBulk() {
   background: var(--vp-c-bg);
   color: var(--vp-c-text-1);
   font-size: 12.5px;
+}
+
+.ts-panel .ts-input,
+.ts-panel .ts-select,
+.ts-fb-row .ts-input,
+.ts-fb-row .ts-select {
+  width: 100%;
 }
 
 .ts-input-sm,
@@ -960,6 +977,7 @@ function resetBulk() {
   box-shadow: none !important;
   border-radius: 0 !important;
   background: transparent !important;
+  overflow: visible !important;
 }
 
 .ts-table th,
@@ -1121,7 +1139,7 @@ function resetBulk() {
   right: 12px;
   top: 46px;
   z-index: 15;
-  width: 265px;
+  width: 280px;
   border-radius: 10px;
   background: var(--pc-card-bg);
   box-shadow: var(--pc-card-ring), 0 14px 32px -8px rgba(0, 0, 0, 0.25);
@@ -1162,7 +1180,7 @@ function resetBulk() {
 
 .ts-row-2 {
   display: grid;
-  grid-template-columns: 95px 1fr;
+  grid-template-columns: 100px minmax(0, 1fr);
   gap: 6px;
 }
 
