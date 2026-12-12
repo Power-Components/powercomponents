@@ -108,7 +108,7 @@ Tailwind theme — `tailwind4.css` also `@source`s the package (files under `app
 @import "../../vendor/power-components/livewire-powergrid/resources/css/tailwind4.css";
 ```
 
-DaisyUI or Flux — do **not** import `tailwind4.css`. Use [Configure PowerGrid](/get-started/configure-powergrid.html#_3-import-theme-assets) and `@source` the package (`vendor/` is gitignored):
+DaisyUI or Flux — do **not** import `tailwind4.css`. Use [Configure PowerGrid](/powergrid/get-started/configure-powergrid#_3-import-theme-assets) and `@source` the package (`vendor/` is gitignored):
 
 ```css [resources/css/app.css]
 @source "../../vendor/power-components/livewire-powergrid/src/**/*.php";
@@ -182,7 +182,7 @@ class MyTheme extends Theme
 
 Section methods: `layout()`, `header()`, `table()`, `footer()`, `cols()`, `tabs()`, `filter()`, `editable()`, `toggleable()`. DaisyUI ships no Blade files. Flux ships `<flux:*>` Blade only where the HTML differs.
 
-Builder methods are camelCase (`->thActions()`); stored keys are snake_case (`th_actions`). Use snake_case in `theme()`, `merge()`, `theme_overrides`, and array sections — a camelCase array key is ignored. See [Custom Theme](/extending/custom-theme.html).
+Builder methods are camelCase (`->thActions()`); stored keys are snake_case (`th_actions`). Use snake_case in `theme()`, `merge()`, `theme_overrides`, and array sections — a camelCase array key is ignored. See [Custom Theme](/powergrid/extending/custom-theme).
 
 ### Where v6 keys went
 
@@ -366,7 +366,7 @@ Livewire::test(ProductTable::class)
 | Boolean | `filters.boolean.in_stock` | `filters.in_stock.value` |
 | Select | `filters.select.category_id` | `filters.category_id.value` |
 
-Table updates now send partial HTML, so `Livewire::test()` assertions see stale rows. Add `<env name="POWERGRID_PARTIALS_ENABLED" value="false"/>` to `phpunit.xml`. See [Testing Tables](/powergrid/testing-tables.html#livewire-testing).
+Table updates now send partial HTML, so `Livewire::test()` assertions see stale rows. Add `<env name="POWERGRID_PARTIALS_ENABLED" value="false"/>` to `phpunit.xml`. See [Testing Tables](/powergrid/testing-tables#livewire-testing).
 
 Dropdown and flyout: set the draft, then apply:
 
@@ -502,7 +502,7 @@ use PowerComponents\LivewirePowerGrid\Plugins\Export\OpenSpout\v5\{ExportToCsv, 
 
 OpenSpout is only suggested by Composer. Without `openspout/openspout` installed (and no custom XLSX exporter in `exportable`), the XLS option is hidden from the export dropdown. Custom exporters mapped in `exportable` are used for both synchronous and queued exports.
 
-Queued (batch) exports show no progress bar unless you pass `->progressView('your.view')`. The view receives `$exportState` and `$tableName`. See [Exporting Data](/data-management/exporting-data.html).
+Queued (batch) exports show no progress bar unless you pass `->progressView('your.view')`. The view receives `$exportState` and `$tableName`. See [Exporting Data](/powergrid/data-management/exporting-data).
 
 ## Field HTML Requires HtmlString
 
@@ -580,7 +580,7 @@ public function actions($row): array
 
 To override the editable cell, place `resources/views/vendor/powergrid-plugins/Editable/index.blade.php` (it replaces v6 `components/frameworks/tailwind/editable.blade.php`). It is not in the `livewire-powergrid-views` tag.
 
-The toggleable switch is built in PHP, so there is no view to override. Style it with the `toggleable` tokens (`color_on`, `color_off`, `color_on_dark`, `color_off_dark`, `knob_on`). See [Plugins](/extending/plugin-system.html).
+The toggleable switch is built in PHP, so there is no view to override. Style it with the `toggleable` tokens (`color_on`, `color_off`, `color_on_dark`, `color_off_dark`, `knob_on`). See [Plugins](/powergrid/extending/plugin-system).
 
 ## Multi-Select Libraries
 
@@ -674,7 +674,7 @@ The `timezone` param is now honored: the picked range is read in that timezone a
 
 ## Public API
 
-`datasource()`, `fields()`, `columns()`, `filters()`, `setUp()`, `Column`, `Button`, and the `PowerGrid`, `Filter`, and `Rule` facades work as before. Classes that moved into `power-components/turbine` still resolve under `PowerComponents\LivewirePowerGrid\...`. See [Portable Grid Definitions](/extending/portable-grid-definitions.html) if the same grid also feeds Inertia or a REST endpoint.
+`datasource()`, `fields()`, `columns()`, `filters()`, `setUp()`, `Column`, `Button`, and the `PowerGrid`, `Filter`, and `Rule` facades work as before. Classes that moved into `power-components/turbine` still resolve under `PowerComponents\LivewirePowerGrid\...`. See [Portable Grid Definitions](/powergrid/extending/portable-grid-definitions) if the same grid also feeds Inertia or a REST endpoint.
 
 ## Pre-Migration Checklist
 

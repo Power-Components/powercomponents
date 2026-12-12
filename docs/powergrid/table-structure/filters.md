@@ -11,13 +11,13 @@ description: Text, select, date, number, and boolean filters on table columns, w
 
 A column filter narrows rows by that column's value. Register filters in `filters()` and chain configuration methods on the `Filter` facade.
 
-For a header-wide search, see [Search Input](/table-structure/header-and-footer.html#search-input). For AND / OR conditions on top of these filters, see [Filter Builder](/table-structure/filter-builder.html).
+For a header-wide search, see [Search Input](/powergrid/table-structure/header-and-footer#search-input). For AND / OR conditions on top of these filters, see [Filter Builder](/powergrid/table-structure/filter-builder).
 
-If the column is a [Custom Field](/data-management/formatting-data.html#transforming-data) or comes from a [relationship](/table-structure/datasource.html#loading-relationships), map the database field so filtering can run. See [Working With Custom Fields](/table-structure/columns.html#working-with-custom-fields) and [Relationship-Based Columns](/table-structure/columns.html#defining-relationship-based-columns).
+If the column is a [Custom Field](/powergrid/data-management/formatting-data#transforming-data) or comes from a [relationship](/powergrid/table-structure/datasource#loading-relationships), map the database field so filtering can run. See [Working With Custom Fields](/powergrid/table-structure/columns#working-with-custom-fields) and [Relationship-Based Columns](/powergrid/table-structure/columns#defining-relationship-based-columns).
 
 ## Enabling Filters
 
-Return `Filter` definitions from `filters()`. The first argument is the [column](/table-structure/columns.html#defining-columns) field; the optional second argument is the database field when it differs.
+Return `Filter` definitions from `filters()`. The first argument is the [column](/powergrid/table-structure/columns#defining-columns) field; the optional second argument is the database field when it differs.
 
 ```php [app/Livewire/ProductTable.php]
 use PowerComponents\LivewirePowerGrid\PowerGridComponent;
@@ -65,7 +65,7 @@ class ProductTable extends PowerGridComponent
 }
 ```
 
-Global default: [Filter Position](/powergrid/configuration-options.html#filter-position).
+Global default: [Filter Position](/powergrid/configuration-options#filter-position).
 
 When `filter` is `flyout`, `filter_flyout` controls the drawer (`position` `left` or `right`, `close_on_escape`, `close_on_click_outside`). Override those keys the same way in `boot()`.
 
@@ -104,7 +104,7 @@ public function filterWire(): array
 }
 ```
 
-Slots: `value`, `operator`, `start`, `end`, `formatted`. See [Filter Wire](/powergrid/configuration-options.html#filter-wire).
+Slots: `value`, `operator`, `start`, `end`, `formatted`. See [Filter Wire](/powergrid/configuration-options#filter-wire).
 
 ## Expand or Collapse the Filter Panel
 
@@ -218,7 +218,7 @@ public function filters(): array
 
 Multi-select dropdown from a datasource.
 
-Tom Select and Slim Select are **not bundled**. Install one, expose it on `window`, and set `plugins.select.default` to `tom` or `slim` (Slim Select is the config default). See [TomSelect](/powergrid/configuration-options.html#tomselect) and [SlimSelect](/powergrid/configuration-options.html#slimselect).
+Tom Select and Slim Select are **not bundled**. Install one, expose it on `window`, and set `plugins.select.default` to `tom` or `slim` (Slim Select is the config default). See [TomSelect](/powergrid/configuration-options#tomselect) and [SlimSelect](/powergrid/configuration-options#slimselect).
 
 ```php [app/Livewire/ProductTable.php]
 use App\Models\Category;
@@ -244,7 +244,7 @@ public function filters(): array
 
 ### Multi-Select Async Filter
 
-Same UI as [Multi-Select](#multi-select-filter), loading options from an HTTP endpoint. Requires Tom Select (`plugins.select.default` = `tom`). See [TomSelect](/powergrid/configuration-options.html#tomselect).
+Same UI as [Multi-Select](#multi-select-filter), loading options from an HTTP endpoint. Requires Tom Select (`plugins.select.default` = `tom`). See [TomSelect](/powergrid/configuration-options#tomselect).
 
 ::: code-group
 
@@ -375,7 +375,7 @@ enum Diet: int
 
 ### Datetime Picker Filter
 
-[Flatpickr](https://flatpickr.js.org) datetime range. Flatpickr is **not bundled** — install it and import its assets. See [Configuring Flatpickr](/powergrid/configuration-options.html#flatpickr).
+[Flatpickr](https://flatpickr.js.org) datetime range. Flatpickr is **not bundled** — install it and import its assets. See [Configuring Flatpickr](/powergrid/configuration-options#flatpickr).
 
 ```php [app/Livewire/ProductTable.php]
 use PowerComponents\LivewirePowerGrid\Facades\Filter;
@@ -536,7 +536,7 @@ use Illuminate\Support\Collection;
 })
 ```
 
-For a modal that composes several of these filters with AND / OR, see [Filter Builder](/table-structure/filter-builder.html).
+For a modal that composes several of these filters with AND / OR, see [Filter Builder](/powergrid/table-structure/filter-builder).
 
 ## Filter by Relationship
 

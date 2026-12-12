@@ -31,7 +31,7 @@ it('can filter products', function () {
 ## Livewire Testing
 
 ::: warning Disable partials in tests
-Search, sort, pagination, `resetPage()`, and filter changes send only the changed [hot zones](/extending/partials-and-hot-zones.html) and skip the full render. `Livewire::test()` keeps the last full render, so `assertSee()` / `assertDontSee()` check stale rows after those updates. Turn partials off for the test suite:
+Search, sort, pagination, `resetPage()`, and filter changes send only the changed [hot zones](/powergrid/extending/partials-and-hot-zones) and skip the full render. `Livewire::test()` keeps the last full render, so `assertSee()` / `assertDontSee()` check stale rows after those updates. Turn partials off for the test suite:
 
 ```xml [phpunit.xml]
 <env name="POWERGRID_PARTIALS_ENABLED" value="false"/>
@@ -40,7 +40,7 @@ Search, sort, pagination, `resetPage()`, and filter changes send only the change
 
 ### Testing Actions Buttons
 
-See [action button](/performance-and-look/buttons.html). Helpers read `__turbine_actions` on the current page rows (collected in tests).
+See [action button](/powergrid/performance-and-look/buttons). Helpers read `__turbine_actions` on the current page rows (collected in tests).
 
 ```php [app/Livewire/ProductTable.php]
 public function actions($row): array
@@ -134,4 +134,4 @@ Livewire::test(ProductTable::class)
     ->call('applyFilters');
 ```
 
-See [Filter Position](/table-structure/filters.html#filter-position).
+See [Filter Position](/powergrid/table-structure/filters#filter-position).

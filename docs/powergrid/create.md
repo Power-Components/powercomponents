@@ -7,7 +7,7 @@ description: Reference for the creation assistant — names, subdirectories, stu
 
 [[toc]]
 
-Reference for `php artisan powergrid:create`. For the step-by-step walkthrough, see [Create a PowerGrid Table](/get-started/create-powergrid-table.html).
+Reference for `php artisan powergrid:create`. For the step-by-step walkthrough, see [Create a PowerGrid Table](/powergrid/get-started/create-powergrid-table).
 
 ## Naming convention
 
@@ -58,8 +58,8 @@ php artisan powergrid:create --template=stubs/custom-component.stub
 
 ### Custom Namespace
 
-Components are written under Livewire's `class_namespace` (`config/livewire.php`). See [Custom Namespace](/powergrid/configuration-options.html#custom-namespace).
+Components are written under Livewire's `class_namespace` (`config/livewire.php`). See [Custom Namespace](/powergrid/configuration-options#custom-namespace).
 
 ### Custom Model Location
 
-The Eloquent model picker scans `livewire-powergrid.auto_discover_models_paths`. See [Auto-Discover Models](/powergrid/configuration-options.html#auto-discover-models).
+The Eloquent model picker scans `livewire-powergrid.auto_discover_models_paths`. See [Auto-Discover Models](/powergrid/configuration-options#auto-discover-models).

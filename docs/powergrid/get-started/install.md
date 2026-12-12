@@ -22,10 +22,10 @@ description: Get PowerGrid up and running in just a few simple steps. This guide
 composer require power-components/livewire-powergrid
 ```
 
-Composer installs the required dependencies, including `power-components/turbine` and `power-components/partials`. Export is optional: it needs `openspout/openspout:^5.0`, see [Exporting Data](/data-management/exporting-data.html).
+Composer installs the required dependencies, including `power-components/turbine` and `power-components/partials`. Export is optional: it needs `openspout/openspout:^5.0`, see [Exporting Data](/powergrid/data-management/exporting-data).
 
 ::: tip
-Using [Laravel Boost](https://laravel.com/docs/boost)? Install or refresh PowerGrid's Agent Skills after requiring the package. See [AI Tools and Skills](/build-with-ai/tools-and-skills.html#laravel-boost) for details.
+Using [Laravel Boost](https://laravel.com/docs/boost)? Install or refresh PowerGrid's Agent Skills after requiring the package. See [AI Tools and Skills](/powergrid/build-with-ai/tools-and-skills#laravel-boost) for details.
 :::
 
 ### 2. Publish PowerGrid config file

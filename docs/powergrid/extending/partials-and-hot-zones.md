@@ -7,9 +7,9 @@ description: Partials and Hot Zones update only the HTML fragments affected by s
 
 [[toc]]
 
-PowerGrid uses `power-components/partials` to isolate DOM updates. A sort, search, filter, page change, or tab switch renders only the affected fragments (Hot Zones) server-side, and the browser morphs only those elements instead of the whole Livewire component.
+PowerGrid uses [Partials](/partials/) (`power-components/partials`) to isolate DOM updates. A sort, search, filter, page change, or tab switch renders only the affected fragments (Hot Zones) server-side, and the browser morphs only those elements instead of the whole Livewire component.
 
-If `partials()` is not available, PowerGrid falls back to a full-component render. Set `POWERGRID_PARTIALS_ENABLED=false` (config `powergrid-partials.enabled`) to force full renders, for example in `Livewire::test()` suites. See [Testing Tables](/powergrid/testing-tables.html#livewire-testing).
+If `partials()` is not available, PowerGrid falls back to a full-component render. Set `POWERGRID_PARTIALS_ENABLED=false` (config `powergrid-partials.enabled`) to force full renders, for example in `Livewire::test()` suites. See [Testing Tables](/powergrid/testing-tables#livewire-testing).
 
 ## Hot Zones
 
@@ -44,7 +44,7 @@ Inline filters use `wire:partial.ignore="pg-inline-filters-{tableName}"` for the
 
 ## Requirements
 
-`power-components/partials` is a Composer dependency of PowerGrid. No extra configuration is needed beyond the [installation guide](/get-started/install.html).
+`power-components/partials` is a Composer dependency of PowerGrid. No extra configuration is needed beyond the [installation guide](/powergrid/get-started/install).
 
 ::: info
 Partials require Livewire 4+ and work with all PowerGrid themes.

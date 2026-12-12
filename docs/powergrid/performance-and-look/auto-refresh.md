@@ -5,13 +5,13 @@ description: Automatically reloads a PowerGrid Table at fixed intervals to keep 
 
 # Auto-Refresh
 
-There is no `PowerGrid::autoRefresh()` helper. Poll a parent component and dispatch `pg:eventRefresh-{tableName}`. The table must have a unique [`$tableName`](/performance-and-look/table-reference-name.html).
+There is no `PowerGrid::autoRefresh()` helper. Poll a parent component and dispatch `pg:eventRefresh-{tableName}`. The table must have a unique [`$tableName`](/powergrid/performance-and-look/table-reference-name).
 
 [[toc]]
 
 ## Enabling Auto-Refresh
 
-Use Livewire [wire:poll](https://livewire.laravel.com/docs/wire-poll) to dispatch the event on an interval. See [Events](/performance-and-look/events.html).
+Use Livewire [wire:poll](https://livewire.laravel.com/docs/wire-poll) to dispatch the event on an interval. See [Events](/powergrid/performance-and-look/events).
 
 ::: code-group
 

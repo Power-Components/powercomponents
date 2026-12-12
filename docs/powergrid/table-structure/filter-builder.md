@@ -152,4 +152,4 @@ public function setUp(): array
 
 When only the builder is persisted, its enabled-filter pills are rebuilt from the restored conditions.
 
-See [Persist State](/performance-and-look/persist-state.html).
+See [Persist State](/powergrid/performance-and-look/persist-state).

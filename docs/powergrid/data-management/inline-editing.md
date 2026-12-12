@@ -11,7 +11,7 @@ description: Edit cells in a popover, validate them and save them to the model, 
 
 `editable()` turns a cell into an inline editor. Clicking the cell opens a popover; the value is validated with Laravel rules, saved to the model, and only that cell is re-rendered.
 
-Unlike [Edit on click](/data-management/editing-data.html#edit-on-click), inline editing saves for you: on an Eloquent datasource there is nothing to write in `onPluginUpdated()`. The two are separate plugins, so grids that use `editOnClick()` keep working as before.
+Unlike [Edit on click](/powergrid/data-management/editing-data#edit-on-click), inline editing saves for you: on an Eloquent datasource there is nothing to write in `onPluginUpdated()`. The two are separate plugins, so grids that use `editOnClick()` keep working as before.
 
 ```php [app/Livewire/ProductTable.php]
 use PowerComponents\LivewirePowerGrid\Column;
@@ -45,7 +45,7 @@ Pick the editor that matches the column type:
 | `editableAsDropdown($options)` | Select, saves on change | one option value |
 | `editableAsMultiSelect($options)` | Multi select | list of option values |
 
-Date, date-time and time editors use [Flatpickr](/powergrid/configuration-options.html#flatpickr) when it is loaded, and the browser's native inputs otherwise.
+Date, date-time and time editors use [Flatpickr](/powergrid/configuration-options#flatpickr) when it is loaded, and the browser's native inputs otherwise.
 
 ### Options
 
@@ -104,7 +104,7 @@ Column::make('Tags', 'tags')
 
 `saveUsing()` is required for relation fields (`category.name`) and aliased columns. The primary key is never saved.
 
-On a Collection or array datasource without `saveUsing()`, the edit is handed to [`onPluginUpdated()`](/data-management/editing-data.html#handling-updates) with the plugin name `inlineEdit` and `['id', 'field', 'value']` params.
+On a Collection or array datasource without `saveUsing()`, the edit is handed to [`onPluginUpdated()`](/powergrid/data-management/editing-data#handling-updates) with the plugin name `inlineEdit` and `['id', 'field', 'value']` params.
 
 ### After a save
 
@@ -151,7 +151,7 @@ Column::make('Price', 'price')
     ->editableAsNumber(fn (Product $product) => ! $product->is_locked),
 ```
 
-Existing `Rule::editOnClick()` [row rules](/table-structure/conditional-rules.html) also lock inline editors:
+Existing `Rule::editOnClick()` [row rules](/powergrid/table-structure/conditional-rules) also lock inline editors:
 
 ```php [app/Livewire/ProductTable.php]
 public function actionRules(mixed $row): array

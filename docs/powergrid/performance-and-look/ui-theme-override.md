@@ -58,4 +58,4 @@ public function template(): ?Theme
 }
 ```
 
-To restyle every table without PHP, use `theme_overrides` in config. See [Custom Theme](/extending/custom-theme.html).
+To restyle every table without PHP, use `theme_overrides` in config. See [Custom Theme](/powergrid/extending/custom-theme).

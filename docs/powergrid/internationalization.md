@@ -44,7 +44,7 @@ Publish the language files, then edit the copies in your app:
 php artisan vendor:publish --tag=livewire-powergrid-lang
 ```
 
-See [Publish Language Files](/powergrid/artisan-commands.html#publish-language-files).
+See [Publish Language Files](/powergrid/artisan-commands#publish-language-files).
 
 ## Add or Improve Translations
 

@@ -41,9 +41,9 @@ Route::get('/product', ProductTable::class)->name('product-table');
 
 ## Multiple Tables per page
 
-Give each table a unique `$tableName`. See [Table Reference Name](/performance-and-look/table-reference-name.html).
+Give each table a unique `$tableName`. See [Table Reference Name](/powergrid/performance-and-look/table-reference-name).
 
-If pagination is on, set a distinct `?page=` name per table. See [URL Page Parameter](/table-structure/pagination.html#url-page-parameter).
+If pagination is on, set a distinct `?page=` name per table. See [URL Page Parameter](/powergrid/table-structure/pagination#url-page-parameter).
 
 ```php [resources/views/my-view.blade.php]
 <livewire:product-table />
@@ -82,4 +82,4 @@ class ProductTable extends PowerGridComponent
 
 ## Defer Loading
 
-See [Defer Loading](/performance-and-look/defer-loading.html).
+See [Defer Loading](/powergrid/performance-and-look/defer-loading).

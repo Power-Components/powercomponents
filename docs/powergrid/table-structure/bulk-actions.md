@@ -7,7 +7,7 @@ description: Manage multiple records at once. Set up checkboxes, header buttons,
 
 [[toc]]
 
-Select rows with [checkboxes](/table-structure/rows.html#checkboxes) and run an action from a [header](/table-structure/header-and-footer.html) [Button](/performance-and-look/buttons.html).
+Select rows with [checkboxes](/powergrid/table-structure/rows#checkboxes) and run an action from a [header](/powergrid/table-structure/header-and-footer) [Button](/powergrid/performance-and-look/buttons).
 
 ## Enable Checkboxes
 
@@ -27,7 +27,7 @@ class ProductTable extends PowerGridComponent
 }
 ```
 
-See [Checkboxes](/table-structure/rows.html#checkboxes). Hide or disable a row checkbox with [Conditional Rules](/table-structure/conditional-rules.html). Hidden or disabled rows are skipped by "select all".
+See [Checkboxes](/powergrid/table-structure/rows#checkboxes). Hide or disable a row checkbox with [Conditional Rules](/powergrid/table-structure/conditional-rules). Hidden or disabled rows are skipped by "select all".
 
 "Select all" ticks the selectable rows of the current page in the browser, without a request. Selections from other pages are kept; unticking it clears the whole selection. The IDs reach the component with the next request, like a single ticked row.
 
@@ -35,9 +35,9 @@ See [Checkboxes](/table-structure/rows.html#checkboxes). Hide or disable a row c
 
 Return `Button` instances from `header()`. They render as Blade HTML in the table header.
 
-A typical bulk button [dispatches](/performance-and-look/buttons.html#dispatch) an event. Include [`$this->tableName`](/performance-and-look/table-reference-name.html) in the event name when more than one table can be on the page, and listen with Livewire's `{tableName}` placeholder.
+A typical bulk button [dispatches](/powergrid/performance-and-look/buttons#dispatch) an event. Include [`$this->tableName`](/powergrid/performance-and-look/table-reference-name) in the event name when more than one table can be on the page, and listen with Livewire's `{tableName}` placeholder.
 
-Header buttons have no default styles — set them with `class()`. Use `order()` to control their order (lower first). `actionRules()` does **not** apply to header buttons; use [`can()`](/performance-and-look/buttons.html#can) to hide one.
+Header buttons have no default styles — set them with `class()`. Use `order()` to control their order (lower first). `actionRules()` does **not** apply to header buttons; use [`can()`](/powergrid/performance-and-look/buttons#can) to hide one.
 
 ```php [app/Livewire/ProductTable.php]
 use PowerComponents\LivewirePowerGrid\PowerGridComponent;
@@ -57,7 +57,7 @@ class ProductTable extends PowerGridComponent
 }
 ```
 
-See [Button methods](/performance-and-look/buttons.html#button-methods) for `confirm()`, `icon()`, `can()`, and the rest.
+See [Button methods](/powergrid/performance-and-look/buttons#button-methods) for `confirm()`, `icon()`, `can()`, and the rest.
 
 ## Handling the Bulk Event
 

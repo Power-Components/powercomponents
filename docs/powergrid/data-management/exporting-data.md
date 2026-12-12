@@ -24,7 +24,7 @@ The OpenSpout driver classes are:
 composer require openspout/openspout:^5.0
 ```
 
-The published config maps those classes under `livewire-powergrid.exportable.openspout_v5`. See [Configuration Options](/powergrid/configuration-options.html#openspout).
+The published config maps those classes under `livewire-powergrid.exportable.openspout_v5`. See [Configuration Options](/powergrid/configuration-options#openspout).
 
 ## Enabling data export
 
@@ -51,9 +51,9 @@ class ProductTable extends PowerGridComponent
 
 ## Excluding columns from export
 
-Use [`Column::visibleInExport()`](/table-structure/columns.html#export-data-visibility) to include or omit a column in the file, and [`Column::hidden()`](/table-structure/columns.html#hide-column) to hide it in the grid.
+Use [`Column::visibleInExport()`](/powergrid/table-structure/columns#export-data-visibility) to include or omit a column in the file, and [`Column::hidden()`](/powergrid/table-structure/columns#hide-column) to hide it in the grid.
 
-By default, [Action Columns](/table-structure/columns.html#action-column) are omitted. `visibleInExport(true)` includes them.
+By default, [Action Columns](/powergrid/table-structure/columns#action-column) are omitted. `visibleInExport(true)` includes them.
 
 A common pattern is a formatted column in the grid and a raw column in the file:
 

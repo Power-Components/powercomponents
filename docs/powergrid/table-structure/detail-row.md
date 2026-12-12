@@ -13,7 +13,7 @@ The view receives `$row` (the current record), `$id` (the row primary key), and 
 
 ## Enabling Detail Row
 
-Call `PowerGrid::detail()` in `setUp()`, then `view()` with the Blade view to include. Chain `showCollapseIcon()` to show the expand/collapse control (optional custom icon view as `$viewIcon`). You can omit the icon and toggle from a [row button](/table-structure/row-buttons.html) with [Button::toggleDetail()](/performance-and-look/buttons.html#toggledetail) instead. To use a different view for some rows, see the [`detailView()`](/table-structure/conditional-rules.html#detailview) rule.
+Call `PowerGrid::detail()` in `setUp()`, then `view()` with the Blade view to include. Chain `showCollapseIcon()` to show the expand/collapse control (optional custom icon view as `$viewIcon`). You can omit the icon and toggle from a [row button](/powergrid/table-structure/row-buttons) with [Button::toggleDetail()](/powergrid/performance-and-look/buttons#toggledetail) instead. To use a different view for some rows, see the [`detailView()`](/powergrid/table-structure/conditional-rules#detailview) rule.
 
 ```php [app/Livewire/ProductTable.php]
 use PowerComponents\LivewirePowerGrid\PowerGridComponent;

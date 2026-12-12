@@ -17,7 +17,7 @@ Chain methods on `PowerGrid::header()`.
 
 ### Search Input
 
-Chain `showSearchInput()` on `PowerGrid::header()`. See [Searching Data](/data-management/searching-data.html).
+Chain `showSearchInput()` on `PowerGrid::header()`. See [Searching Data](/powergrid/data-management/searching-data).
 
 ```php [app/Livewire/ProductTable.php]
 use PowerComponents\LivewirePowerGrid\PowerGridComponent;
@@ -36,7 +36,7 @@ class ProductTable extends PowerGridComponent
 ```
 
 ::: info
-Header search does not match Enum labels. See [Searching Data - Enum](/data-management/searching-data.html#enum).
+Header search does not match Enum labels. See [Searching Data - Enum](/powergrid/data-management/searching-data#enum).
 :::
 
 ### Toggle and Reorder Columns {#toggle-column-visibility}
@@ -63,7 +63,7 @@ class ProductTable extends PowerGridComponent
 }
 ```
 
-Order and visibility are [persisted](/performance-and-look/persist-state.html) under `columns`. The order is stored only after a user reorders, so a change to the order in `columns()` still reaches everyone else. Reset restores the declared order and visibility.
+Order and visibility are [persisted](/powergrid/performance-and-look/persist-state) under `columns`. The order is stored only after a user reorders, so a change to the order in `columns()` still reaches everyone else. Reset restores the declared order and visibility.
 
 ::: info
 Hidden columns stay in the query while `showToggleColumns()` is enabled, so they can be shown without a request.
@@ -122,7 +122,7 @@ public function setUp(): array
 | `showLabel()` / `hideLabel()`                    | Show or hide the label next to the icon                                                                                                         |
 | `view(string $view)`                             | Replace the element Blade view                                                                                                                  |
 
-Style the same controls from the theme (`header.toggle_columns.*`, `header.filters.*`, `header.export.*`). See [Custom Theme](/extending/custom-theme.html).
+Style the same controls from the theme (`header.toggle_columns.*`, `header.filters.*`, `header.export.*`). See [Custom Theme](/powergrid/extending/custom-theme).
 
 ### Loading Icon
 
@@ -168,7 +168,7 @@ class ProductTable extends PowerGridComponent
 
 ### Multi-row Bulk Actions
 
-See [Bulk Actions](/table-structure/bulk-actions.html).
+See [Bulk Actions](/powergrid/table-structure/bulk-actions).
 
 ## Footer Elements
 
@@ -183,7 +183,7 @@ Chain methods on `PowerGrid::footer()`.
 | `includeViewOnTop(string $viewPath)`            | Blade view above the footer.                     |
 | `includeViewOnBottom(string $viewPath)`         | Blade view below the footer.                     |
 
-See [Pagination](/table-structure/pagination.html).
+See [Pagination](/powergrid/table-structure/pagination).
 
 ## Include Views
 
@@ -218,4 +218,4 @@ class ProductTable extends PowerGridComponent
 </div>
 ```
 
-Custom pagination views are covered in [Custom Pagination Component](/table-structure/pagination.html#custom-pagination-component).
+Custom pagination views are covered in [Custom Pagination Component](/powergrid/table-structure/pagination#custom-pagination-component).

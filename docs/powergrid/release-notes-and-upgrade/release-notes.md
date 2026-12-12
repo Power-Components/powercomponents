@@ -5,7 +5,7 @@ description: Stay up to date with PowerGrid 7. Explore the new theme system, plu
 
 # Release Notes
 
-What is new in PowerGrid 7. For every breaking change and migration snippet, use the [Upgrade Guide](/release-notes-and-upgrade/upgrade-guide.html).
+What is new in PowerGrid 7. For every breaking change and migration snippet, use the [Upgrade Guide](/powergrid/release-notes-and-upgrade/upgrade-guide).
 
 [[toc]]
 
@@ -32,7 +32,7 @@ Themes are built from section methods and inherit from each other. Inline editin
 
 DaisyUI ships no Blade files — it reuses Tailwind markup and changes tokens. Flux has `<flux:*>` Blade files only where the HTML differs.
 
-Restyle a few tokens with `theme_overrides` in the config, or write a plain-array theme with `ArrayTheme`. See [Custom Theme](/extending/custom-theme.html).
+Restyle a few tokens with `theme_overrides` in the config, or write a plain-array theme with `ArrayTheme`. See [Custom Theme](/powergrid/extending/custom-theme).
 
 ### Theme Registry
 
@@ -72,7 +72,7 @@ public function boot(): void
 | `TabsPlugin` | Status tabs above the toolbar |
 | `TruncatePlugin` | `Column::limit()` and `Column::tooltip()` |
 
-See [Plugins](/extending/plugin-system.html).
+See [Plugins](/powergrid/extending/plugin-system).
 
 ### Filter Panels
 
@@ -80,11 +80,11 @@ See [Plugins](/extending/plugin-system.html).
 - `dropdown` — popover on a Filter button, committed on Apply
 - `flyout` — side drawer, committed on Apply
 
-See [Filters](/table-structure/filters.html).
+See [Filters](/powergrid/table-structure/filters).
 
 ### Partials and Hot Zones
 
-`power-components/partials` updates only the fragments that changed. See [Partials and Hot Zones](/extending/partials-and-hot-zones.html).
+`power-components/partials` updates only the fragments that changed. See [Partials and Hot Zones](/powergrid/extending/partials-and-hot-zones).
 
 ### Server-Side Action Rendering
 
@@ -92,27 +92,27 @@ Row and header actions render as Blade on the server. `window.pgActions` and `wi
 
 ### PowerGrid Lite
 
-`<x-pg-*>` Blade components use the active theme for simple tables that do not need the full engine. See [PowerGrid Lite](/powergrid-lite/blade-components.html).
+`<x-pg-*>` Blade components use the active theme for simple tables that do not need the full engine. See [PowerGrid Lite](/powergrid/powergrid-lite/blade-components).
 
 ### Status Tabs
 
-`PowerGrid::tabs()` adds a themed tab strip above the toolbar. `classes()` restyles it per grid. See [Tabs](/table-structure/tabs.html).
+`PowerGrid::tabs()` adds a themed tab strip above the toolbar. `classes()` restyles it per grid. See [Tabs](/powergrid/table-structure/tabs).
 
 ### Filter Builder
 
-`PowerGrid::filterBuilder()` opens a modal where users compose AND / OR conditions from your `filters()` definitions. See [Filter Builder](/table-structure/filter-builder.html).
+`PowerGrid::filterBuilder()` opens a modal where users compose AND / OR conditions from your `filters()` definitions. See [Filter Builder](/powergrid/table-structure/filter-builder).
 
 ### Configurable Header Buttons
 
-Header buttons resolve icon, title, and label from `setUp()`, then the theme token, then the package default. An icon is a Blade component name; an unknown one renders nothing. See [Header and Footer](/table-structure/header-and-footer.html#header-element-configuration).
+Header buttons resolve icon, title, and label from `setUp()`, then the theme token, then the package default. An icon is a Blade component name; an unknown one renders nothing. See [Header and Footer](/powergrid/table-structure/header-and-footer#header-element-configuration).
 
 ### Laravel Boost Skills
 
-Agent Skills for [Laravel Boost](https://laravel.com/docs/boost) ship in `resources/boost/skills`: `powergrid-theme`, `upgrade-theme-v6-to-v7`, and `create-powergrid-plugin`. See [AI Tools and Skills](/build-with-ai/tools-and-skills.html).
+Agent Skills for [Laravel Boost](https://laravel.com/docs/boost) ship in `resources/boost/skills`: `powergrid-theme`, `upgrade-theme-v6-to-v7`, and `create-powergrid-plugin`. See [AI Tools and Skills](/powergrid/build-with-ai/tools-and-skills).
 
 ### Portable Grid Definitions
 
-If the same grid also feeds Inertia or a REST endpoint, describe it once and swap the adapter. See [Portable Grid Definitions](/extending/portable-grid-definitions.html).
+If the same grid also feeds Inertia or a REST endpoint, describe it once and swap the adapter. See [Portable Grid Definitions](/powergrid/extending/portable-grid-definitions).
 
 ### Other Changes
 
@@ -122,7 +122,7 @@ If the same grid also feeds Inertia or a REST endpoint, describe it once and swa
 
 ## Removed in v7
 
-See the [Upgrade Guide](/release-notes-and-upgrade/upgrade-guide.html) for replacements.
+See the [Upgrade Guide](/powergrid/release-notes-and-upgrade/upgrade-guide) for replacements.
 
 - Bootstrap 5 theme and `Themes\Base`
 - `PowerGrid::lazy()` load-more API (Livewire `#[Lazy]` still works)

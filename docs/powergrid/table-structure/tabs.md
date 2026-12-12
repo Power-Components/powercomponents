@@ -128,6 +128,6 @@ PowerGrid::tabs()
 
 ## Theme Tokens
 
-Tabs read `tabs.list`, `tabs.tab`, `tabs.tab_active`, `tabs.tab_inactive`, `tabs.badge`, `tabs.badge_active`, and `tabs.badge_inactive` (set them in a theme with `tabActive()`, `badgeActive()`, … on `Components\Tabs`). Flux points `tabs.view` at its own blade. See [Custom Theme](/extending/custom-theme.html#section-methods).
+Tabs read `tabs.list`, `tabs.tab`, `tabs.tab_active`, `tabs.tab_inactive`, `tabs.badge`, `tabs.badge_active`, and `tabs.badge_inactive` (set them in a theme with `tabActive()`, `badgeActive()`, … on `Components\Tabs`). Flux points `tabs.view` at its own blade. See [Custom Theme](/powergrid/extending/custom-theme#section-methods).
 
-Updates to the strip go through the `pg-tabs-{tableName}` Hot Zone. See [Partials and Hot Zones](/extending/partials-and-hot-zones.html).
+Updates to the strip go through the `pg-tabs-{tableName}` Hot Zone. See [Partials and Hot Zones](/powergrid/extending/partials-and-hot-zones).

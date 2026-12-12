@@ -13,4 +13,4 @@ Common with starter kits that also bundle Alpine (for example, Laravel Breeze). 
 
 ## Call to undefined method "fooBar()"
 
-Please check the [Upgrade Guide](/release-notes-and-upgrade/upgrade-guide.html).
+Please check the [Upgrade Guide](/powergrid/release-notes-and-upgrade/upgrade-guide).

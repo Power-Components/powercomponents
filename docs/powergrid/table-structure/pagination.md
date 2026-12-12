@@ -33,7 +33,7 @@ class ProductTable extends PowerGridComponent
 If `$perPage` is missing from `$perPageValues`, PowerGrid adds it.
 :::
 
-Config `max_per_page` (default `1000`) caps rows fetched in one request. Set `0` to disable the cap. See [Max Per Page](/powergrid/configuration-options.html#max-per-page).
+Config `max_per_page` (default `1000`) caps rows fetched in one request. Set `0` to disable the cap. See [Max Per Page](/powergrid/configuration-options#max-per-page).
 
 ## Disabling Pagination
 
@@ -108,7 +108,7 @@ Without a total, the footer shows only **Previous** and **Next** buttons: no pag
 - **Order.** A cursor needs a unique order, so PowerGrid adds the primary key as the last sort, in the direction of the current sort. Rows that share a sort value are never repeated or skipped.
 - **Sorting.** Changing the sort starts over from the first page, since the cursor holds the values of the old sort.
 - **URL.** The cursor uses the [page name](#url-page-parameter) set with `pageName()`.
-- **Datasources.** Only Eloquent and Query Builder datasources page by cursor. Collection and [Laravel Scout](/data-management/searching-data.html#laravel-scout) datasources, and the "All" per-page option (`0`), keep the regular paginator.
+- **Datasources.** Only Eloquent and Query Builder datasources page by cursor. Collection and [Laravel Scout](/powergrid/data-management/searching-data#laravel-scout) datasources, and the "All" per-page option (`0`), keep the regular paginator.
 
 ::: warning
 Laravel's cursor paginator has its own limits on the order: sort columns must not contain `null` values, and sorting by an expression needs that expression aliased in the `select`. See [Cursor vs. Offset Pagination](https://laravel.com/docs/pagination#cursor-vs-offset-pagination).

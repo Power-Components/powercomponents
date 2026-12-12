@@ -15,7 +15,7 @@ Database datasources compute every requested built-in aggregate in a single quer
 
 ## Built-in operations
 
-Chain `summarize()` on a [`Column::make()` or `Column::add()`](/table-structure/columns.html) column. You can chain more than one operation on the same column.
+Chain `summarize()` on a [`Column::make()` or `Column::add()`](/powergrid/table-structure/columns) column. You can chain more than one operation on the same column.
 
 ```php [app/Livewire/ProductTable.php]
 use PowerComponents\LivewirePowerGrid\PowerGridComponent;

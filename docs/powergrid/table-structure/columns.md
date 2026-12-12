@@ -9,7 +9,7 @@ description: Make your columns beautiful and useful. Control alignment, wrap tex
 
 ## Defining Columns
 
-After defining your [DataSource Fields](/table-structure/datasource.html#defining-datasource-fields), return an array of `Column` definitions from `columns()`. Use `Column::add()` (chain `title()` and `field()`) or `Column::make($title, $field, $dataField = '')`. Then chain the [configuration methods](#configuring-columns) you need.
+After defining your [DataSource Fields](/powergrid/table-structure/datasource#defining-datasource-fields), return an array of `Column` definitions from `columns()`. Use `Column::add()` (chain `title()` and `field()`) or `Column::make($title, $field, $dataField = '')`. Then chain the [configuration methods](#configuring-columns) you need.
 
 ### Add Column
 
@@ -61,9 +61,9 @@ class ProductTable extends PowerGridComponent
 
 ## Defining Relationship-Based Columns
 
-When using [Database Relationships](/table-structure/datasource.html#loading-relationships), pass `$dataField` so search, filters, and sorting hit the original database column. Available on both `Column::add()->field()` and `Column::make()`.
+When using [Database Relationships](/powergrid/table-structure/datasource#loading-relationships), pass `$dataField` so search, filters, and sorting hit the original database column. Available on both `Column::add()->field()` and `Column::make()`.
 
-This example creates a [custom field](/data-management/formatting-data.html#transforming-data) `kitchen_name` from the `kitchen` relation, and sets `dataField` to `kitchens.name`.
+This example creates a [custom field](/powergrid/data-management/formatting-data#transforming-data) `kitchen_name` from the `kitchen` relation, and sets `dataField` to `kitchens.name`.
 
 ```php [app/Livewire/ProductTable.php]
 use PowerComponents\LivewirePowerGrid\PowerGridComponent;
@@ -95,7 +95,7 @@ class ProductTable extends PowerGridComponent
 
 ## Working With Custom Fields
 
-[Custom Fields](/data-management/formatting-data.html#transforming-data) transform values (formatting, calculations, combining columns). Pass `$dataField` so search, filters, and sorting use the mapped database column.
+[Custom Fields](/powergrid/data-management/formatting-data#transforming-data) transform values (formatting, calculations, combining columns). Pass `$dataField` so search, filters, and sorting use the mapped database column.
 
 ```php [app/Livewire/ProductTable.php]
 use PowerComponents\LivewirePowerGrid\PowerGridComponent;
@@ -128,7 +128,7 @@ class ProductTable extends PowerGridComponent
 
 ## Formatting Data in Columns
 
-See [Formatting Data](/data-management/formatting-data.html).
+See [Formatting Data](/powergrid/data-management/formatting-data).
 
 ## Configuring Columns
 
@@ -156,11 +156,11 @@ Column::add()
 
 ### Column Field
 
-`field()` links the column to a [DataSource](/table-structure/datasource.html) field.
+`field()` links the column to a [DataSource](/powergrid/table-structure/datasource) field.
 
 | Parameter           | Description                                              |
 | ------------------- | -------------------------------------------------------- |
-| (string) $field     | [DataSource](/table-structure/datasource.html) field     |
+| (string) $field     | [DataSource](/powergrid/table-structure/datasource) field     |
 | (string) $dataField | Database table and field in dot notation (optional)      |
 
 ```php [app/Livewire/ProductTable.php]
@@ -170,7 +170,7 @@ Column::add()
     ->field('name'),
 ```
 
-`$dataField` is required for [joins](/table-structure/datasource.html#loading-relationships) and custom fields:
+`$dataField` is required for [joins](/powergrid/table-structure/datasource#loading-relationships) and custom fields:
 
 ```php [app/Livewire/ProductTable.php]
 use PowerComponents\LivewirePowerGrid\Column;
@@ -184,7 +184,7 @@ Column::add()
 
 ### Column Placeholder
 
-`placeholder()` sets the placeholder for the [Filter](/table-structure/filters.html) input.
+`placeholder()` sets the placeholder for the [Filter](/powergrid/table-structure/filters) input.
 
 | Parameter             |
 | --------------------- |
@@ -199,7 +199,7 @@ Column::make('Product name', 'name')
 
 ### Searchable Column
 
-`searchable()` includes the column in the [Search Input](/table-structure/header-and-footer.html#search-input). See [Searching Data](/data-management/searching-data.html).
+`searchable()` includes the column in the [Search Input](/powergrid/table-structure/header-and-footer#search-input). See [Searching Data](/powergrid/data-management/searching-data).
 
 ```php [app/Livewire/ProductTable.php]
 use PowerComponents\LivewirePowerGrid\Column;
@@ -235,7 +235,7 @@ Column::make('Additional', 'additional')
 
 ### Sortable Column
 
-`sortable()` adds the sort control to the column header. See [Sorting Data](/data-management/sorting-data.html).
+`sortable()` adds the sort control to the column header. See [Sorting Data](/powergrid/data-management/sorting-data).
 
 ```php [app/Livewire/ProductTable.php]
 use PowerComponents\LivewirePowerGrid\Column;
@@ -266,7 +266,7 @@ Column::make('Price', 'price')
 
 ### Natural Sort
 
-`naturalSort(true)` sorts alphanumeric strings in natural order (`img2` before `img10`). See [Natural Sorting](/data-management/sorting-data.html#natural-sorting-string-as-number).
+`naturalSort(true)` sorts alphanumeric strings in natural order (`img2` before `img10`). See [Natural Sorting](/powergrid/data-management/sorting-data#natural-sorting-string-as-number).
 
 ```php [app/Livewire/ProductTable.php]
 Column::make('Image', 'image')
@@ -286,7 +286,7 @@ Column::make('Price', 'price')
 
 ### Fixed On Responsive Mode
 
-`fixedOnResponsive()` keeps the column visible in a [Responsive Table](/performance-and-look/responsive-layout.html).
+`fixedOnResponsive()` keeps the column visible in a [Responsive Table](/powergrid/performance-and-look/responsive-layout).
 
 ```php [app/Livewire/ProductTable.php]
 use PowerComponents\LivewirePowerGrid\Column;
@@ -355,11 +355,11 @@ Column::make('Description', 'description')
     ->tooltip(),
 ```
 
-Flux uses `<flux:tooltip>`. Other themes use a shared Alpine tooltip with a native `title` fallback. See [Plugins](/extending/plugin-system.html#truncateplugin).
+Flux uses `<flux:tooltip>`. Other themes use a shared Alpine tooltip with a native `title` fallback. See [Plugins](/powergrid/extending/plugin-system#truncateplugin).
 
 ### Export Data Visibility
 
-`visibleInExport()` controls whether the column is included when [Exporting Data](/data-management/exporting-data.html).
+`visibleInExport()` controls whether the column is included when [Exporting Data](/powergrid/data-management/exporting-data).
 
 | Parameter       | Description                                                    |
 | --------------- | -------------------------------------------------------------- |
@@ -409,11 +409,11 @@ Column::make('Product name', 'name')
 
 ### Content Class Field
 
-`contentClassField()` uses the given [DataSource](/table-structure/datasource.html) field as the cell `<span>` class.
+`contentClassField()` uses the given [DataSource](/powergrid/table-structure/datasource) field as the cell `<span>` class.
 
 | Parameter           | Description                                          |
 | ------------------- | ---------------------------------------------------- |
-| (string) $dataField | [DataSource](/table-structure/datasource.html) field |
+| (string) $dataField | [DataSource](/powergrid/table-structure/datasource) field |
 
 ```php [app/Livewire/ProductTable.php]
 use PowerComponents\LivewirePowerGrid\Column;
@@ -490,11 +490,11 @@ Placeholders use `{{ key }}`. Missing template names render nothing.
 
 ### Edit On Click and Toggleable
 
-`editOnClick()` and `toggleable()` are plugin macros. See [Editing Data](/data-management/editing-data.html).
+`editOnClick()` and `toggleable()` are plugin macros. See [Editing Data](/powergrid/data-management/editing-data).
 
 ## Show/Hide Columns
 
-See [Toggle Column Visibility](/table-structure/header-and-footer.html#toggle-column-visibility) for the header button. Use [`hidden()`](#hide-column) to hide a column in code, and [Exclude Columns From Exporting](/data-management/exporting-data.html#excluding-columns-from-export) to omit columns from export files.
+See [Toggle Column Visibility](/powergrid/table-structure/header-and-footer#toggle-column-visibility) for the header button. Use [`hidden()`](#hide-column) to hide a column in code, and [Exclude Columns From Exporting](/powergrid/data-management/exporting-data#excluding-columns-from-export) to omit columns from export files.
 
 ## Sticky Columns
 
@@ -527,9 +527,9 @@ Columns only stick when the table is wider than its container, so the container 
 | `sticky('right')` | Right |
 | `sticky(false)` | Not pinned |
 
-Left columns stack in header order: each one sits after the left columns before it. The browser measures the header widths, so the offsets follow columns that grow or shrink, and rows re-rendered by [Hot Zones](/extending/partials-and-hot-zones.html) keep them.
+Left columns stack in header order: each one sits after the left columns before it. The browser measures the header widths, so the offsets follow columns that grow or shrink, and rows re-rendered by [Hot Zones](/powergrid/extending/partials-and-hot-zones) keep them.
 
-When the table has a [checkbox column](/table-structure/bulk-actions.html#enable-checkboxes) and at least one left column is sticky, the checkbox is pinned first.
+When the table has a [checkbox column](/powergrid/table-structure/bulk-actions#enable-checkboxes) and at least one left column is sticky, the checkbox is pinned first.
 
 Right columns are not stacked: each one sits at the right edge. Pin only one column to the right.
 
@@ -541,7 +541,7 @@ Pinned cells need a background, or the scrolling cells show through them:
 - Body cells take their row's background, so hover and striped rows still apply.
 - Rows without a background of their own use the `table.layout.sticky` token, which sets the `--pg-sticky-bg` CSS variable.
 
-The Tailwind, DaisyUI, and Flux themes set the token for light and dark mode. Change it with [Theme Overrides](/powergrid/configuration-options.html#theme-overrides):
+The Tailwind, DaisyUI, and Flux themes set the token for light and dark mode. Change it with [Theme Overrides](/powergrid/configuration-options#theme-overrides):
 
 ```php [config/livewire-powergrid.php]
 'theme_overrides' => [
@@ -587,7 +587,7 @@ Every data column gets a handle on the right edge of its header. Checkbox, detai
 | <kbd>Enter</kbd> or double click | Back to the natural width |
 | <kbd>Esc</kbd> while dragging | Cancel the drag |
 
-Widths are saved with the column order and visibility, so the `columns` item of [Persist State](/performance-and-look/persist-state.html) keeps them across visits (it is on by default). With `withoutPersist(['columns'])`, widths last only while the component lives.
+Widths are saved with the column order and visibility, so the `columns` item of [Persist State](/powergrid/performance-and-look/persist-state) keeps them across visits (it is on by default). With `withoutPersist(['columns'])`, widths last only while the component lives.
 
 `resetColumns()` clears the widths and restores the declared order and visibility.
 
@@ -595,7 +595,7 @@ Widths are saved with the column order and visibility, so the `columns` item of 
 
 ### Handle and Line Classes
 
-The handle and the line come from the `cols.resize_handle` and `cols.resize_line` tokens. The Tailwind, DaisyUI, and Flux themes set both. Change them with [Theme Overrides](/powergrid/configuration-options.html#theme-overrides):
+The handle and the line come from the `cols.resize_handle` and `cols.resize_line` tokens. The Tailwind, DaisyUI, and Flux themes set both. Change them with [Theme Overrides](/powergrid/configuration-options#theme-overrides):
 
 ```php [config/livewire-powergrid.php]
 'theme_overrides' => [
@@ -610,7 +610,7 @@ Keep `absolute` on both: the handle sits inside the header cell and the line spa
 
 ## Responsive Fixed Columns
 
-With [Responsive Layout](/performance-and-look/responsive-layout.html), `PowerGrid::responsive()->fixedColumns()` replaces the default fixed list (`id`, `checkbox`, and `actions`). Pass every field you want to keep visible.
+With [Responsive Layout](/powergrid/performance-and-look/responsive-layout), `PowerGrid::responsive()->fixedColumns()` replaces the default fixed list (`id`, `checkbox`, and `actions`). Pass every field you want to keep visible.
 
 ```php [app/Livewire/ProductTable.php]
 use PowerComponents\LivewirePowerGrid\PowerGridComponent;
@@ -632,7 +632,7 @@ You can also mark a column with [`fixedOnResponsive()`](#fixed-on-responsive-mod
 
 ## Action Column
 
-`Column::action()` is a dedicated column for [Row Buttons](/table-structure/row-buttons.html). You can add it more than once and at any position. Action columns are omitted from exports unless you call [`visibleInExport(true)`](#export-data-visibility).
+`Column::action()` is a dedicated column for [Row Buttons](/powergrid/table-structure/row-buttons). You can add it more than once and at any position. Action columns are omitted from exports unless you call [`visibleInExport(true)`](#export-data-visibility).
 
 ```php [app/Livewire/ProductTable.php]
 use PowerComponents\LivewirePowerGrid\PowerGridComponent;
@@ -653,7 +653,7 @@ class ProductTable extends PowerGridComponent
 
 ## Aggregating Data
 
-Chain `summarize('sum'|'count'|'avg'|'min'|'max', $label, header:, footer:)` for built-in aggregates, or `withSummary()` for a custom closure. See [Summarizing Data](/data-management/summarizing-data.html).
+Chain `summarize('sum'|'count'|'avg'|'min'|'max', $label, header:, footer:)` for built-in aggregates, or `withSummary()` for a custom closure. See [Summarizing Data](/powergrid/data-management/summarizing-data).
 
 ```php [app/Livewire/ProductTable.php]
 Column::make('Price', 'price')

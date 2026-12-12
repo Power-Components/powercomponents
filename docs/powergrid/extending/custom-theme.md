@@ -25,7 +25,7 @@ There is no Bootstrap theme class. Do not branch on `isBootstrap5()` or `theme_s
 
 ## Selecting a Theme
 
-`config/livewire-powergrid.php` accepts a registered name or an FQCN. See [UI Theme](/powergrid/configuration-options.html#ui-theme).
+`config/livewire-powergrid.php` accepts a registered name or an FQCN. See [UI Theme](/powergrid/configuration-options#ui-theme).
 
 ```php [app/Providers/AppServiceProvider.php]
 use PowerComponents\LivewirePowerGrid\PowerGridManager;
@@ -43,7 +43,7 @@ public function boot(): void
 
 ## No-Code Overrides
 
-`theme_overrides` merge last. Use them for a handful of class changes on every table. See [Theme Overrides](/powergrid/configuration-options.html#theme-overrides).
+`theme_overrides` merge last. Use them for a handful of class changes on every table. See [Theme Overrides](/powergrid/configuration-options#theme-overrides).
 
 ## Architecture
 
@@ -289,7 +289,7 @@ public function template(): ?Theme
 }
 ```
 
-To patch a few tokens on one table with `merge()`, see [UI Theme Override](/performance-and-look/ui-theme-override.html#patch-tokens-on-the-active-theme).
+To patch a few tokens on one table with `merge()`, see [UI Theme Override](/powergrid/performance-and-look/ui-theme-override#patch-tokens-on-the-active-theme).
 
 ## Views
 
@@ -306,7 +306,7 @@ Feature views (export, toggle-columns, soft-deletes) resolve automatically. Do n
 
 ## Migrating a v6 Theme
 
-The [Upgrade Guide](/release-notes-and-upgrade/upgrade-guide.html#custom-themes) has the v6 → v7 key map. Short version:
+The [Upgrade Guide](/powergrid/release-notes-and-upgrade/upgrade-guide#custom-themes) has the v6 → v7 key map. Short version:
 
 1. Extend `Theme`, set `parentTheme = Tailwind::class`
 2. Shrink `struct()` to `baseView` only
@@ -315,4 +315,4 @@ The [Upgrade Guide](/release-notes-and-upgrade/upgrade-guide.html#custom-themes)
 5. Drop `editable.view`, `toggleable.view`, `filter.multi_select.view`
 6. Delete `public string $name`
 
-Laravel Boost includes the `upgrade-theme-v6-to-v7` skill for this conversion. See [AI Tools and Skills](/build-with-ai/tools-and-skills.html).
+Laravel Boost includes the `upgrade-theme-v6-to-v7` skill for this conversion. See [AI Tools and Skills](/powergrid/build-with-ai/tools-and-skills).

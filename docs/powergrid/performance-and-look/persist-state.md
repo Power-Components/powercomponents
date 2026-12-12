@@ -43,17 +43,17 @@ public function setUp(): array
 
 `withoutPersist(['filters'])` drops only those items from the default list.
 
-The storage key is `pg:{tableName}`, or `pg:{prefix}-{tableName}` when a prefix is set. Set a unique [`$tableName`](/performance-and-look/table-reference-name.html).
+The storage key is `pg:{tableName}`, or `pg:{prefix}-{tableName}` when a prefix is set. Set a unique [`$tableName`](/powergrid/performance-and-look/table-reference-name).
 
-Filter Builder state is separate: `PowerGrid::filterBuilder()->persist()`. See [Filter Builder](/table-structure/filter-builder.html).
+Filter Builder state is separate: `PowerGrid::filterBuilder()->persist()`. See [Filter Builder](/powergrid/table-structure/filter-builder).
 
 ::: warning
-Filters saved by PowerGrid 6 use a different bag shape. v7 does not restore them. Saved sorting and columns from v6 still apply. See the [Upgrade Guide](/release-notes-and-upgrade/upgrade-guide.html#saved-state).
+Filters saved by PowerGrid 6 use a different bag shape. v7 does not restore them. Saved sorting and columns from v6 still apply. See the [Upgrade Guide](/powergrid/release-notes-and-upgrade/upgrade-guide#saved-state).
 :::
 
 ## Driver
 
-Storage comes from `persist_driver` in [configuration](/powergrid/configuration-options.html#persist-driver):
+Storage comes from `persist_driver` in [configuration](/powergrid/configuration-options#persist-driver):
 
 | Driver    | Description |
 | --------- | ----------- |

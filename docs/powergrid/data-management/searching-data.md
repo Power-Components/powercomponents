@@ -9,7 +9,7 @@ description: Configure header search across columns, JSON, raw SQL, relationship
 
 ## Introduction
 
-Header search filters rows across columns marked `searchable()`. Enable the input in [Header Elements - Search Input](/table-structure/header-and-footer.html#search-input). Column filters are separate; see [Filters](/table-structure/filters.html).
+Header search filters rows across columns marked `searchable()`. Enable the input in [Header Elements - Search Input](/powergrid/table-structure/header-and-footer#search-input). Column filters are separate; see [Filters](/powergrid/table-structure/filters).
 
 The default LIKE search uses only `searchable()` columns from the server-declared `columns()` method. `searchableRaw()` and `searchableJson()` add extra `orWhereRaw` clauses when the search box is filled.
 
@@ -30,7 +30,7 @@ public function columns(): array
 }
 ```
 
-Pass `$dataField` for custom fields and joined relationships so the query hits a real column. See [Searchable Column](/table-structure/columns.html#searchable-column).
+Pass `$dataField` for custom fields and joined relationships so the query hits a real column. See [Searchable Column](/powergrid/table-structure/columns#searchable-column).
 
 ## Raw SQL search
 
@@ -125,7 +125,7 @@ Use [`searchableRaw()`](#raw-sql-search).
 
 ### Enum
 
-Header search does not match Enum labels. Use a [Filter Enum Select](/table-structure/filters.html#enum-select-filter).
+Header search does not match Enum labels. Use a [Filter Enum Select](/powergrid/table-structure/filters#enum-select-filter).
 
 ## Searching with relationships
 
@@ -194,7 +194,7 @@ public function filters(): array
 
 When at least one filter has a search key, a help button appears next to the search input. Its panel lists each key with clickable examples that are added to the search. Pass examples as the second argument of `searchKey()`; without them PowerGrid derives two from the filter type.
 
-The panel text comes from the `power_search.help` and `power_search.hint` translation keys. Restyle it with the `header.search_box.help_*` theme tokens: `helpWrapper`, `helpButton`, `helpPanel`, `helpHint`, `helpItem`, `helpKey` and `helpExample` on the [`searchBox()` builder](/extending/custom-theme.html).
+The panel text comes from the `power_search.help` and `power_search.hint` translation keys. Restyle it with the `header.search_box.help_*` theme tokens: `helpWrapper`, `helpButton`, `helpPanel`, `helpHint`, `helpItem`, `helpKey` and `helpExample` on the [`searchBox()` builder](/powergrid/extending/custom-theme).
 
 ## Laravel Scout
 

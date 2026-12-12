@@ -5,7 +5,7 @@ description: Learn how PowerGrid uses Livewire events to interact with built-in 
 
 # PowerGrid Events
 
-PowerGrid listens for Livewire events suffixed with [`$tableName`](/performance-and-look/table-reference-name.html). Set a unique table name so events hit the right instance.
+PowerGrid listens for Livewire events suffixed with [`$tableName`](/powergrid/performance-and-look/table-reference-name). Set a unique table name so events hit the right instance.
 
 [[toc]]
 
@@ -23,11 +23,11 @@ Plugin listeners are collected at runtime: each plugin method with `#[On]` is ma
 | `pg:eventRefresh-{tableName}` | `refresh`            |
 | `pg:softDeletes-{tableName}`  | `softDeletes`        |
 
-Editable, Toggleable, and Export call `onPluginUpdated()` on the table. See [Editing Data](/data-management/editing-data.html).
+Editable, Toggleable, and Export call `onPluginUpdated()` on the table. See [Editing Data](/powergrid/data-management/editing-data).
 
 ## Bulk Actions Events
 
-See [Handling the Bulk Event](/table-structure/bulk-actions.html#handling-the-bulk-event).
+See [Handling the Bulk Event](/powergrid/table-structure/bulk-actions#handling-the-bulk-event).
 
 ## Adding Custom Events
 

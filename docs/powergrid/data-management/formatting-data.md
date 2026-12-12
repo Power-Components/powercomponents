@@ -13,7 +13,7 @@ description: Transform datasource values with PowerGrid fields before they are r
 
 ## Security
 
-Never trust data being rendered. Field values are escaped with `e()` automatically. If a `fields()` closure returns HTML (badges, images, Blade), wrap it in `Illuminate\Support\HtmlString`. A plain string that contains tags is shown as text, unless [`escape_closure_fields`](/powergrid/configuration-options.html#escape-closure-fields) is `false`.
+Never trust data being rendered. Field values are escaped with `e()` automatically. If a `fields()` closure returns HTML (badges, images, Blade), wrap it in `Illuminate\Support\HtmlString`. A plain string that contains tags is shown as text, unless [`escape_closure_fields`](/powergrid/configuration-options#escape-closure-fields) is `false`.
 
 ```php [app/Livewire/ProductTable.php]
 use Illuminate\Support\HtmlString;
@@ -29,7 +29,7 @@ Use Laravel's [`e()` helper](https://laravel.com/docs/strings#method-e) on any u
 
 `PowerGrid::fields()` returns a `PowerGridFields` instance. `add($name)` copies the datasource attribute. `add($name, $closure)` stores the closure result on the row.
 
-Custom fields are used in columns like any other field. See [Defining Columns](/table-structure/columns.html#defining-columns).
+Custom fields are used in columns like any other field. See [Defining Columns](/powergrid/table-structure/columns#defining-columns).
 
 ```php [app/Livewire/ProductTable.php]
 use PowerComponents\LivewirePowerGrid\Facades\PowerGrid;
@@ -147,7 +147,7 @@ public function fields(): PowerGridFields
 }
 ```
 
-For character truncation in the cell, see `Column::limit()` in [Table Columns](/table-structure/columns.html).
+For character truncation in the cell, see `Column::limit()` in [Table Columns](/powergrid/table-structure/columns).
 
 ### Image
 

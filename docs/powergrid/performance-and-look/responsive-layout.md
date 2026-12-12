@@ -37,7 +37,7 @@ class ProductTable extends PowerGridComponent
 | `fixedColumns(string ...$columnNames)` | Columns that stay visible. **Replaces** the default list. Default: `id`, `checkbox`, `actions`. |
 | `sortOrder(string\|array ...$columnNames)` | Hide priority. Lower numbers stay visible longer. Pass names in order, or `['field' => int]`. |
 
-Match `field` or `dataField`. The actions column is also recognized as `actions`. A column with [`fixedOnResponsive()`](/table-structure/columns.html#fixed-on-responsive-mode) stays visible regardless of `fixedColumns()`.
+Match `field` or `dataField`. The actions column is also recognized as `actions`. A column with [`fixedOnResponsive()`](/powergrid/table-structure/columns#fixed-on-responsive-mode) stays visible regardless of `fixedColumns()`.
 
 ```php [app/Livewire/ProductTable.php]
 public function setUp(): array

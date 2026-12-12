@@ -7,7 +7,7 @@ description: Describe a grid once and drive it from a Livewire PowerGrid Table o
 
 [[toc]]
 
-If the table only lives in Livewire, skip this page. Keep using `PowerGridComponent` as shown in [Create a PowerGrid Table](/get-started/create-powergrid-table.html).
+If the table only lives in Livewire, skip this page. Keep using `PowerGridComponent` as shown in [Create a PowerGrid Table](/powergrid/get-started/create-powergrid-table).
 
 Use a portable definition when the same grid must also feed Inertia (React / Vue) or a REST endpoint. You write columns, fields, filters, and `setUp()` once. Livewire and Inertia only change the adapter.
 
@@ -105,4 +105,4 @@ class ProductGridController
 }
 ```
 
-`envelope()`, `toArray()`, `toResponse()`, and `toPaginator()` feed the request in. The JSON shape and the standalone builder are documented in the [Turbine README](https://github.com/power-components/turbine).
+`envelope()`, `toArray()`, `toResponse()`, and `toPaginator()` feed the request in. The JSON shape and standalone builder are documented in [Turbine Documentation](/turbine/) and [Request & Response Envelope](/turbine/request-and-response).

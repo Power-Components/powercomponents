@@ -39,7 +39,7 @@ class ProductTable extends PowerGridComponent
 }
 ```
 
-See [Editing Data](/data-management/editing-data.html) for the plugin update flow.
+See [Editing Data](/powergrid/data-management/editing-data) for the plugin update flow.
 
 ## Showing edit-on-click errors
 
@@ -53,7 +53,7 @@ That key is not in the published config by default. Enable it in `config/livewir
 
 ## Validating custom fields
 
-If you render a Blade component from a [custom field](/data-management/formatting-data.html#transforming-data), pass Livewire error messages into the view:
+If you render a Blade component from a [custom field](/powergrid/data-management/formatting-data#transforming-data), pass Livewire error messages into the view:
 
 ```php [app/Livewire/ProductTable.php]
 use PowerComponents\LivewirePowerGrid\Facades\PowerGrid;

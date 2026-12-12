@@ -33,10 +33,10 @@ Pass a custom stub with `--template` (path relative to the project root):
 php artisan powergrid:create --template=stubs/custom-component.stub
 ```
 
-The interactive flow, datasource types, and fillable vs table-schema import are in [Create a PowerGrid Table](/get-started/create-powergrid-table.html). For subdirectories, stubs, and namespace, see [Create PowerGrid Tables](/powergrid/create.html).
+The interactive flow, datasource types, and fillable vs table-schema import are in [Create a PowerGrid Table](/powergrid/get-started/create-powergrid-table). For subdirectories, stubs, and namespace, see [Create PowerGrid Tables](/powergrid/create).
 
 ::: tip
-To change where components are generated or which model directories are scanned, see [Application Structure](/powergrid/configuration-options.html#application-structure).
+To change where components are generated or which model directories are scanned, see [Application Structure](/powergrid/configuration-options#application-structure).
 :::
 
 ## Publish Config File
@@ -47,7 +47,7 @@ php artisan vendor:publish --tag=livewire-powergrid-config
 
 ## Publish Language Files
 
-Copies translations into your app so you can override labels. See [Internationalization](/powergrid/internationalization.html).
+Copies translations into your app so you can override labels. See [Internationalization](/powergrid/internationalization).
 
 ```bash
 php artisan vendor:publish --tag=livewire-powergrid-lang

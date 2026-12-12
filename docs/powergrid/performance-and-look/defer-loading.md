@@ -33,4 +33,4 @@ class ProductTable extends PowerGridComponent
 }
 ```
 
-You may also disable the header [Loading Icon](/table-structure/header-and-footer.html#loading-icon) with `PowerGrid::header()->withoutLoading()`.
+You may also disable the header [Loading Icon](/powergrid/table-structure/header-and-footer#loading-icon) with `PowerGrid::header()->withoutLoading()`.

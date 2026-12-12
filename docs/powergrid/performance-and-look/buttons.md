@@ -5,7 +5,7 @@ description: Add intuitive action buttons to your rows. Easily link to edit page
 
 # Buttons
 
-`PowerComponents\LivewirePowerGrid\Button` configures row actions (`actions()`) and header actions (`header()`). For placement, see [Row Buttons](/table-structure/row-buttons.html) and [Bulk Actions](/table-structure/bulk-actions.html).
+`PowerComponents\LivewirePowerGrid\Button` configures row actions (`actions()`) and header actions (`header()`). For placement, see [Row Buttons](/powergrid/table-structure/row-buttons) and [Bulk Actions](/powergrid/table-structure/bulk-actions).
 
 [[toc]]
 
@@ -367,7 +367,7 @@ Button::add('docs')
 
 ### toggleDetail()
 
-Toggles the [Detail Row](/table-structure/detail-row.html) for the given row id (`wire:click="toggleDetail('…')"`).
+Toggles the [Detail Row](/powergrid/table-structure/detail-row) for the given row id (`wire:click="toggleDetail('…')"`).
 
 | Parameter              | Description |
 | ---------------------- | ----------- |
@@ -420,7 +420,7 @@ Button::add('edit')
 
 ## Conditional Formatting
 
-See [Conditional Rules](/table-structure/conditional-rules.html).
+See [Conditional Rules](/powergrid/table-structure/conditional-rules).
 
 ## Extending the Button Class
 

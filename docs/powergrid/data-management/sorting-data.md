@@ -28,7 +28,7 @@ public function columns(): array
 }
 ```
 
-Pass `$dataField` for custom fields and joined relationships. See [Sortable Column](/table-structure/columns.html#sortable-column).
+Pass `$dataField` for custom fields and joined relationships. See [Sortable Column](/powergrid/table-structure/columns#sortable-column).
 
 ## Default field and direction
 

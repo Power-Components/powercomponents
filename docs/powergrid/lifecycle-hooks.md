@@ -64,7 +64,7 @@ public function transformQuery(mixed $query): mixed
 }
 ```
 
-The default implementation applies the active [tab](/table-structure/tabs.html) scope and, if `definition()` returns a portable grid, `$definition->transformQuery($query)`. Call `parent::transformQuery()` when you override it, or tabs stop filtering.
+The default implementation applies the active [tab](/powergrid/table-structure/tabs) scope and, if `definition()` returns a portable grid, `$definition->transformQuery($query)`. Call `parent::transformQuery()` when you override it, or tabs stop filtering.
 
 ## Before Search
 
@@ -81,7 +81,7 @@ public function beforeSearch(?string $field = null, ?string $search = null): ?st
 }
 ```
 
-See [Searching Data](/data-management/searching-data.html#before-search-hook).
+See [Searching Data](/powergrid/data-management/searching-data#before-search-hook).
 
 ## Transform Rows
 
@@ -122,7 +122,7 @@ public function transformActions(array $actionsByRow, Collection $rows): array
 }
 ```
 
-Overriding this method also makes PowerGrid collect `__turbine_actions` on rows. In tests they are always collected (used by [testing helpers](/powergrid/testing-tables.html)).
+Overriding this method also makes PowerGrid collect `__turbine_actions` on rows. In tests they are always collected (used by [testing helpers](/powergrid/testing-tables)).
 
 ## Other hooks
 

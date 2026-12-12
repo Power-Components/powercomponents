@@ -11,7 +11,7 @@ Use Action Rules to change a row, button, checkbox, radio, toggle switch, or det
 
 ## Defining Action Rules
 
-A Rule targets one element: [rows](/table-structure/rows.html), [buttons](/performance-and-look/buttons.html), [checkboxes](/table-structure/rows.html#checkboxes), or [radios](/table-structure/rows.html#radio-buttons). Start with `Rule::button()`, `Rule::rows()`, `Rule::checkbox()`, or `Rule::radio()`, then chain one condition and one or more [modifiers](#modifiers).
+A Rule targets one element: [rows](/powergrid/table-structure/rows), [buttons](/powergrid/performance-and-look/buttons), [checkboxes](/powergrid/table-structure/rows#checkboxes), or [radios](/powergrid/table-structure/rows#radio-buttons). Start with `Rule::button()`, `Rule::rows()`, `Rule::checkbox()`, or `Rule::radio()`, then chain one condition and one or more [modifiers](#modifiers).
 
 Each Rule accepts **one** condition: `when()`, or on `Rule::rows()` also `loop()`, `firstOnPage()`, `lastOnPage()`, or `alternating()`. Combining two conditions on the same Rule throws `InvalidArgumentException`. A Rule with no condition never applies.
 
@@ -54,7 +54,7 @@ class ProductTable extends PowerGridComponent
 }
 ```
 
-`actionRules()` applies to **row** buttons, not [header](/table-structure/header-and-footer.html) buttons. Hide a header button with [`Button::can()`](/performance-and-look/buttons.html#can).
+`actionRules()` applies to **row** buttons, not [header](/powergrid/table-structure/header-and-footer) buttons. Hide a header button with [`Button::can()`](/powergrid/performance-and-look/buttons#can).
 
 ## Modifiers
 
@@ -114,7 +114,7 @@ Rule::checkbox()
 
 ### hideToggleable()
 
-Hides every [Toggleable](/data-management/editing-data.html#toggleable) switch on the row and shows the Yes/No labels instead. See also [showToggleable()](#showtoggleable) and [Toggleable column](#toggleable-column).
+Hides every [Toggleable](/powergrid/data-management/editing-data#toggleable) switch on the row and shows the Yes/No labels instead. See also [showToggleable()](#showtoggleable) and [Toggleable column](#toggleable-column).
 
 ```php [app/Livewire/ProductTable.php]
 use PowerComponents\LivewirePowerGrid\Facades\Rule;
@@ -126,7 +126,7 @@ Rule::rows()
 
 ### showToggleable()
 
-Shows every [Toggleable](/data-management/editing-data.html#toggleable) switch on the row. See also [hideToggleable()](#hidetoggleable).
+Shows every [Toggleable](/powergrid/data-management/editing-data#toggleable) switch on the row. See also [hideToggleable()](#hidetoggleable).
 
 ```php [app/Livewire/ProductTable.php]
 use PowerComponents\LivewirePowerGrid\Facades\Rule;
@@ -218,7 +218,7 @@ public function actionRules($row): array
 
 ### hideToggleDetail() / showToggleDetail()
 
-Hides or shows the [Detail Row](/table-structure/detail-row.html) collapse icon on the row.
+Hides or shows the [Detail Row](/powergrid/table-structure/detail-row) collapse icon on the row.
 
 ```php [app/Livewire/ProductTable.php]
 use PowerComponents\LivewirePowerGrid\Facades\Rule;
@@ -230,7 +230,7 @@ Rule::rows()
 
 ### disableEditOnClick() / enableEditOnClick()
 
-Disables or enables every [Edit On Click](/data-management/editing-data.html#edit-on-click) cell on the row.
+Disables or enables every [Edit On Click](/powergrid/data-management/editing-data#edit-on-click) cell on the row.
 
 ```php [app/Livewire/ProductTable.php]
 use PowerComponents\LivewirePowerGrid\Facades\Rule;
@@ -242,7 +242,7 @@ Rule::rows()
 
 ### detailView()
 
-Overrides the [Detail Row](/table-structure/detail-row.html) view and options for the matching row.
+Overrides the [Detail Row](/powergrid/table-structure/detail-row) view and options for the matching row.
 
 ```php [app/Livewire/ProductTable.php]
 use PowerComponents\LivewirePowerGrid\Facades\Rule;
@@ -280,8 +280,8 @@ Rule::radio()
 
 ## Applying Conditional Data Formatting
 
-To change how a **value** is displayed (currency, labels, HTML), use [Custom Fields](/data-management/formatting-data.html#transforming-data) rather than Action Rules.
+To change how a **value** is displayed (currency, labels, HTML), use [Custom Fields](/powergrid/data-management/formatting-data#transforming-data) rather than Action Rules.
 
 ## Performance
 
-Rules run on the server for each row. For heavy per-row markup, prefer [Actions From Blade View](/table-structure/row-buttons.html#actions-from-blade-view) or [`Button::can()`](/performance-and-look/buttons.html#can) / [`Button::view()`](/table-structure/row-buttons.html#custom-button-view) instead of stacking many rules.
+Rules run on the server for each row. For heavy per-row markup, prefer [Actions From Blade View](/powergrid/table-structure/row-buttons#actions-from-blade-view) or [`Button::can()`](/powergrid/performance-and-look/buttons#can) / [`Button::view()`](/powergrid/table-structure/row-buttons#custom-button-view) instead of stacking many rules.

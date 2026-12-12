@@ -9,11 +9,11 @@ description: Learn how to add action buttons to each row in a PowerGrid Table.
 
 Add buttons to each row from `actions()`. PowerGrid renders them as Blade HTML on the server.
 
-Button appearance and behavior (`slot()`, `class()`, `dispatch()`, `route()`, `can()`, `confirm()`, …) live on the [`Button` class](/performance-and-look/buttons.html). This page covers how those buttons get onto rows.
+Button appearance and behavior (`slot()`, `class()`, `dispatch()`, `route()`, `can()`, `confirm()`, …) live on the [`Button` class](/powergrid/performance-and-look/buttons). This page covers how those buttons get onto rows.
 
 ## Actions Method
 
-Define row actions in `actions()`. You must also add an [Action Column](/table-structure/columns.html#action-column).
+Define row actions in `actions()`. You must also add an [Action Column](/powergrid/table-structure/columns#action-column).
 
 `$row` is the current record (`Model` or `array`). Use it to pass row-specific values into each `Button`.
 
@@ -33,7 +33,7 @@ class ProductTable extends PowerGridComponent
 
 ## Defining Row Buttons
 
-Return `Button` instances from `actions()`. Chain the methods you need from the [Button class](/performance-and-look/buttons.html#button-methods).
+Return `Button` instances from `actions()`. Chain the methods you need from the [Button class](/powergrid/performance-and-look/buttons#button-methods).
 
 ```php [app/Livewire/ProductTable.php]
 use PowerComponents\LivewirePowerGrid\PowerGridComponent;
@@ -53,7 +53,7 @@ class ProductTable extends PowerGridComponent
 }
 ```
 
-Hide a button for some rows with [`can()`](/performance-and-look/buttons.html#can) (bool or closure). For style, caption, or disable rules, see [Conditional Rules](/table-structure/conditional-rules.html).
+Hide a button for some rows with [`can()`](/powergrid/performance-and-look/buttons#can) (bool or closure). For style, caption, or disable rules, see [Conditional Rules](/powergrid/table-structure/conditional-rules).
 
 ```php [app/Livewire/ProductTable.php]
 Button::add('order')
@@ -74,7 +74,7 @@ Button::add('edit')
 
 ## Actions From Blade View
 
-To render a custom view for the whole [Action Column](/table-structure/columns.html#action-column) cell, add `actionsFromView()` and return a `View`. `$row` is the current record.
+To render a custom view for the whole [Action Column](/powergrid/table-structure/columns#action-column) cell, add `actionsFromView()` and return a `View`. `$row` is the current record.
 
 You can use this together with `actions()`, or on its own.
 
@@ -99,4 +99,4 @@ public function actionsFromView($row): View
 
 ## Bulk Actions Buttons
 
-See [Bulk Actions](/table-structure/bulk-actions.html) for header buttons that run on selected rows.
+See [Bulk Actions](/powergrid/table-structure/bulk-actions) for header buttons that run on selected rows.

@@ -9,7 +9,7 @@ Livewire PowerGrid is a data table for [Laravel Livewire](https://livewire.larav
 
 <TablePreview />
 
-Ready to build one? Go to [Install](/get-started/install).
+Ready to build one? Go to [Install](/powergrid/get-started/install).
 
 ## When to use it
 
@@ -25,11 +25,11 @@ PowerGrid is not an admin panel, a UI kit or a drag-and-drop builder. It renders
 
 | Area | What you get |
 | :--- | :--- |
-| Finding rows | [Search](/data-management/searching-data), [sorting](/data-management/sorting-data), [filters](/table-structure/filters) (inline, dropdown, flyout), [filter builder](/table-structure/filter-builder), [tabs](/table-structure/tabs), [pagination](/table-structure/pagination) |
-| Actions | [Inline editing](/data-management/editing-data), toggles, [row buttons](/table-structure/row-buttons), [bulk actions](/table-structure/bulk-actions), [conditional rules](/table-structure/conditional-rules) |
-| Data | [Summaries](/data-management/summarizing-data) with `summarize()` (sum, count, avg, min, max), [XLSX/CSV export](/data-management/exporting-data) via OpenSpout, queued for large datasets |
-| Look | Tailwind CSS 4, DaisyUI or Flux, [theme overrides](/performance-and-look/ui-theme-override), [responsive layout](/performance-and-look/responsive-layout) |
-| Architecture | Server-side actions in Blade, [Hot Zones](/extending/partials-and-hot-zones), [portable grid definitions](/extending/portable-grid-definitions), [PowerGrid Lite](/powergrid-lite/blade-components), [plugins](/extending/plugin-system) |
+| Finding rows | [Search](/powergrid/data-management/searching-data), [sorting](/powergrid/data-management/sorting-data), [filters](/powergrid/table-structure/filters) (inline, dropdown, flyout), [filter builder](/powergrid/table-structure/filter-builder), [tabs](/powergrid/table-structure/tabs), [pagination](/powergrid/table-structure/pagination) |
+| Actions | [Inline editing](/powergrid/data-management/editing-data), toggles, [row buttons](/powergrid/table-structure/row-buttons), [bulk actions](/powergrid/table-structure/bulk-actions), [conditional rules](/powergrid/table-structure/conditional-rules) |
+| Data | [Summaries](/powergrid/data-management/summarizing-data) with `summarize()` (sum, count, avg, min, max), [XLSX/CSV export](/powergrid/data-management/exporting-data) via OpenSpout, queued for large datasets |
+| Look | Tailwind CSS 4, DaisyUI or Flux, [theme overrides](/powergrid/performance-and-look/ui-theme-override), [responsive layout](/powergrid/performance-and-look/responsive-layout) |
+| Architecture | Server-side actions in Blade, [Hot Zones](/powergrid/extending/partials-and-hot-zones), [portable grid definitions](/powergrid/extending/portable-grid-definitions), [PowerGrid Lite](/powergrid/powergrid-lite/blade-components), [plugins](/powergrid/extending/plugin-system) |
 | Search engines | Laravel Scout macros when `laravel/scout` is installed |
 | Language | [20 translations](/powergrid/internationalization) |
 

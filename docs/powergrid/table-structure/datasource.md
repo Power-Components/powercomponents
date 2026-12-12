@@ -92,7 +92,7 @@ class ProductTable extends PowerGridComponent
 
 ### Scout
 
-When [Laravel Scout](https://laravel.com/docs/scout) is installed, return a Scout Builder. PowerGrid applies the table [Search Input](/table-structure/header-and-footer.html#search-input) to that builder — do not pass `$this->search` into `search()` yourself.
+When [Laravel Scout](https://laravel.com/docs/scout) is installed, return a Scout Builder. PowerGrid applies the table [Search Input](/powergrid/table-structure/header-and-footer#search-input) to that builder — do not pass `$this->search` into `search()` yourself.
 
 ```php [app/Livewire/ProductTable.php]
 use PowerComponents\LivewirePowerGrid\PowerGridComponent;
@@ -112,7 +112,7 @@ class ProductTable extends PowerGridComponent
 
 Some features, such as `sortable()` and column filters, need the related table's columns in the same result row. Join those tables in `datasource()`, or eager-load relations when you only need them for [custom fields](#retrieving-relationship-fields).
 
-To search related models without a join, see [`relationSearch()`](/data-management/searching-data.html#searching-with-relationships).
+To search related models without a join, see [`relationSearch()`](/powergrid/data-management/searching-data#searching-with-relationships).
 
 ### Loading Eloquent Relationships
 
@@ -258,7 +258,7 @@ class ProductTable extends PowerGridComponent
 
 ### Formatting Data
 
-To modify data before it is displayed, see [Formatting Data](/data-management/formatting-data.html).
+To modify data before it is displayed, see [Formatting Data](/powergrid/data-management/formatting-data).
 
 ## Custom Primary Key
 

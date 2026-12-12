@@ -13,7 +13,7 @@ Publish the file, then edit `config/livewire-powergrid.php`.
 php artisan vendor:publish --tag=livewire-powergrid-config
 ```
 
-Base JS/CSS setup is in [Configure PowerGrid](/get-started/configure-powergrid.html).
+Base JS/CSS setup is in [Configure PowerGrid](/powergrid/get-started/configure-powergrid).
 
 ## Core Settings
 
@@ -28,7 +28,7 @@ Themes: `Tailwind` (default), `DaisyUI`, and `Flux`. Value is a registered name 
 // 'theme' => \PowerComponents\LivewirePowerGrid\Themes\Tailwind::class,
 ```
 
-Register a custom name with `PowerGridManager::registerTheme()`. See [Custom Theme](/extending/custom-theme.html).
+Register a custom name with `PowerGridManager::registerTheme()`. See [Custom Theme](/powergrid/extending/custom-theme).
 
 ### Theme Overrides
 
@@ -62,7 +62,7 @@ Strings returned by `fields()` closures are escaped; return `Illuminate\Support\
 
 ### Persist Driver
 
-[Persist State](/performance-and-look/persist-state.html) saves columns, sorting, and filters.
+[Persist State](/powergrid/performance-and-look/persist-state) saves columns, sorting, and filters.
 
 | Driver    | Description                         |
 | --------- | ----------------------------------- |
@@ -79,7 +79,7 @@ When the driver is `cache`, set `persist_driver_store` to a cache store name (em
 
 ### Filter Position
 
-Global placement for [Filters](/table-structure/filters.html).
+Global placement for [Filters](/powergrid/table-structure/filters).
 
 | Filter     | Placement                                                               |
 | ---------- | ----------------------------------------------------------------------- |
@@ -102,7 +102,7 @@ When `filter` is `flyout`:
 ],
 ```
 
-Per-table position: [Filter Position](/table-structure/filters.html#filter-position). The v6 value `outside` is gone; use `dropdown` or `flyout`.
+Per-table position: [Filter Position](/powergrid/table-structure/filters#filter-position). The v6 value `outside` is gone; use `dropdown` or `flyout`.
 
 ### Filter Wire
 
@@ -143,7 +143,7 @@ A slot name outside those five throws `InvalidArgumentException`. Keys for filte
 
 TTL in seconds for cached **action-rule** resolution. `null` or `0` disables it (default).
 
-> **Note:** This key only affects action-rule caching. Query cache TTL is set per table with `PowerGrid::cache()->ttl()` (default 300 seconds). See [Cache](/performance-and-look/cache.html).
+> **Note:** This key only affects action-rule caching. Query cache TTL is set per table with `PowerGrid::cache()->ttl()` (default 300 seconds). See [Cache](/powergrid/performance-and-look/cache).
 
 ```php [config/livewire-powergrid.php]
 'cache_ttl' => null,
@@ -153,7 +153,7 @@ TTL in seconds for cached **action-rule** resolution. `null` or `0` disables it 
 
 ### OpenSpout
 
-Exports use OpenSpout v5, which is not installed with PowerGrid. Run `composer require openspout/openspout:^5.0` (see [Exporting Data](/data-management/exporting-data.html)).
+Exports use OpenSpout v5, which is not installed with PowerGrid. Run `composer require openspout/openspout:^5.0` (see [Exporting Data](/powergrid/data-management/exporting-data)).
 
 ```php [config/livewire-powergrid.php]
 'exportable' => [
@@ -167,7 +167,7 @@ Exports use OpenSpout v5, which is not installed with PowerGrid. Run `composer r
 
 ### Flatpickr
 
-Used by the [Datetime Picker Filter](/table-structure/filters.html#datetime-picker-filter) and [Date Picker Filter](/table-structure/filters.html#date-picker-filter).
+Used by the [Datetime Picker Filter](/powergrid/table-structure/filters#datetime-picker-filter) and [Date Picker Filter](/powergrid/table-structure/filters#date-picker-filter).
 
 ```bash
 npm i flatpickr --save
@@ -200,7 +200,7 @@ Locale options live under `plugins.flatpickr`:
 
 ### TomSelect
 
-Optional driver for the [Multi Select Filter](/table-structure/filters.html#multi-select-filter).
+Optional driver for the [Multi Select Filter](/powergrid/table-structure/filters#multi-select-filter).
 
 ```bash
 npm i tom-select
@@ -226,7 +226,7 @@ window.TomSelect = TomSelect
 
 ### SlimSelect
 
-Default driver for the [Multi Select Filter](/table-structure/filters.html#multi-select-filter).
+Default driver for the [Multi Select Filter](/powergrid/table-structure/filters#multi-select-filter).
 
 ```bash
 npm i slim-select
@@ -266,7 +266,7 @@ Components are generated under Livewire's `class_namespace` (not a PowerGrid con
 'class_namespace' => 'Domain',
 ```
 
-See [Create Command](/powergrid/artisan-commands.html#create-table).
+See [Create Command](/powergrid/artisan-commands#create-table).
 
 ### Auto-Discover Models
 

@@ -40,7 +40,7 @@ Set the active theme in `config/livewire-powergrid.php`. The value can be a regi
 // 'theme' => \PowerComponents\LivewirePowerGrid\Themes\Tailwind::class,
 ```
 
-See [Custom Theme](/extending/custom-theme.html) to register your own name or override tokens without a Theme class.
+See [Custom Theme](/powergrid/extending/custom-theme) to register your own name or override tokens without a Theme class.
 
 ### 3. Import Theme Assets
 
@@ -111,4 +111,4 @@ Override `--color-pg-secondary-*` the same way if you need to.
 
 ## More Configuration Options
 
-See the PowerGrid's [Configuration](/powergrid/configuration-options.html) section for more details.
+See the PowerGrid's [Configuration](/powergrid/configuration-options) section for more details.

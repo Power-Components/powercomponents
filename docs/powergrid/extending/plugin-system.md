@@ -72,7 +72,7 @@ public function onPluginUpdated(string $plugin, string $event, array $params): v
 }
 ```
 
-See [Editing Data](/data-management/editing-data.html).
+See [Editing Data](/powergrid/data-management/editing-data).
 
 ### ToggleablePlugin
 
@@ -104,7 +104,7 @@ public function onPluginUpdated(string $plugin, string $event, array $params): v
 
 Activates when the table uses `Filter::datepicker()` or `Filter::datetimepicker()`. It does not add a Column macro.
 
-Install Flatpickr and import its CSS. See [Flatpickr Configuration](/powergrid/configuration-options.html#flatpickr).
+Install Flatpickr and import its CSS. See [Flatpickr Configuration](/powergrid/configuration-options#flatpickr).
 
 ### MultiSelectPlugin
 
@@ -118,15 +118,15 @@ Activates when a declared filter's class name contains `FilterMultiSelect` (`Fil
 
 ### ExportPlugin
 
-Renders the header export menu when `PowerGrid::exportable()` is in `setUp()`. See [Exporting Data](/data-management/exporting-data.html).
+Renders the header export menu when `PowerGrid::exportable()` is in `setUp()`. See [Exporting Data](/powergrid/data-management/exporting-data).
 
 ### FilterBuilderPlugin
 
-Adds an AND / OR filter modal. Opt in with `PowerGrid::filterBuilder()`. Flux ships `powergrid-plugins::FilterBuilder.themes.flux`. Other themes render it when `header.filter_builder.view` points at a Blade view. If no view resolves, the plugin renders nothing. See [Filter Builder](/table-structure/filter-builder.html).
+Adds an AND / OR filter modal. Opt in with `PowerGrid::filterBuilder()`. Flux ships `powergrid-plugins::FilterBuilder.themes.flux`. Other themes render it when `header.filter_builder.view` points at a Blade view. If no view resolves, the plugin renders nothing. See [Filter Builder](/powergrid/table-structure/filter-builder).
 
 ### TabsPlugin
 
-Renders a tab strip above the toolbar when `PowerGrid::tabs()` is in `setUp()`. See [Tabs](/table-structure/tabs.html).
+Renders a tab strip above the toolbar when `PowerGrid::tabs()` is in `setUp()`. See [Tabs](/powergrid/table-structure/tabs).
 
 ### TruncatePlugin
 
@@ -266,4 +266,4 @@ Plugin blades load from the `powergrid-plugins` namespace (`src/Plugins` in the 
 
 `resources/views/vendor/powergrid-plugins/[PluginName]/index.blade.php`
 
-Laravel Boost includes the `create-powergrid-plugin` skill for scaffolding. See [AI Tools and Skills](/build-with-ai/tools-and-skills.html).
+Laravel Boost includes the `create-powergrid-plugin` skill for scaffolding. See [AI Tools and Skills](/powergrid/build-with-ai/tools-and-skills).

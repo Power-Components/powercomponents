@@ -9,10 +9,10 @@ description: Edit cells in place with click-to-edit inputs and boolean toggle sw
 
 ## Introduction
 
-`editOnClick()` and `toggleable()` are [plugins](/extending/plugin-system.html). They render in the cell and dispatch updates to `onPluginUpdated()`. They do not auto-save: you persist the value yourself, so they work with any datasource.
+`editOnClick()` and `toggleable()` are [plugins](/powergrid/extending/plugin-system). They render in the cell and dispatch updates to `onPluginUpdated()`. They do not auto-save: you persist the value yourself, so they work with any datasource.
 
 ::: tip
-To validate and save cells to the model for you, use [Inline Editing](/data-management/inline-editing.html) (`editable()`).
+To validate and save cells to the model for you, use [Inline Editing](/powergrid/data-management/inline-editing) (`editable()`).
 :::
 
 ## Edit on click
@@ -42,7 +42,7 @@ class ProductTable extends PowerGridComponent
 }
 ```
 
-If the column displays a [custom field](/data-management/formatting-data.html#transforming-data), the second argument to `field()` (or `editOnClick(dataField:)`) must be the database column that is saved:
+If the column displays a [custom field](/powergrid/data-management/formatting-data#transforming-data), the second argument to `field()` (or `editOnClick(dataField:)`) must be the database column that is saved:
 
 ```php [app/Livewire/ProductTable.php]
 use PowerComponents\LivewirePowerGrid\PowerGridComponent;
@@ -121,7 +121,7 @@ class ProductTable extends PowerGridComponent
 
 ## Handling updates
 
-Editable and Toggleable call **only** `onPluginUpdated()`. [Validate](/data-management/validating-data.html) input before persisting.
+Editable and Toggleable call **only** `onPluginUpdated()`. [Validate](/powergrid/data-management/validating-data) input before persisting.
 
 | Parameter | Type                                                  | Description                                                         |
 | --------- | ----------------------------------------------------- | ------------------------------------------------------------------- |
@@ -207,7 +207,7 @@ class ProductTable extends PowerGridComponent
 
 ## Reload data from another component
 
-Set a unique [table name](/performance-and-look/table-reference-name.html), then dispatch `pg:eventRefresh-{tableName}`:
+Set a unique [table name](/powergrid/performance-and-look/table-reference-name), then dispatch `pg:eventRefresh-{tableName}`:
 
 ```php [app/Livewire/SomeComponent.php]
 namespace App\Livewire;

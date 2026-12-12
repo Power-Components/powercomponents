@@ -9,7 +9,7 @@ description: Follow this straightforward walkthrough to generate your PowerGrid 
 
 ## Creating a PowerGrid Table
 
-After [base configuration](/get-started/configure-powergrid.html), run `php artisan powergrid:create`. This walkthrough creates a `ProductTable`. For flags and stubs, see [Create Table Command](/powergrid/artisan-commands.html#create-table).
+After [base configuration](/powergrid/get-started/configure-powergrid), run `php artisan powergrid:create`. This walkthrough creates a `ProductTable`. For flags and stubs, see [Create Table Command](/powergrid/artisan-commands#create-table).
 
 ### 1. Component name
 
@@ -32,7 +32,7 @@ Enter a name for your new PowerGrid Table: ProductTable
  └──────────────────────────────────────────────────────────────┘
 ```
 
-See [DataSource](/table-structure/datasource.html) for when to use each type. This example uses [Eloquent Builder](https://laravel.com/docs/eloquent).
+See [DataSource](/powergrid/table-structure/datasource) for when to use each type. This example uses [Eloquent Builder](https://laravel.com/docs/eloquent).
 
 ### 3. Model (Eloquent)
 
@@ -47,7 +47,7 @@ Eloquent asks for a Model. Collection skips this step. Query Builder asks for a 
  └──────────────────────────────────────────────────────────────┘
 ```
 
-By default, PowerGrid lists Models under `app/Models`. Change that in [Customizing the Creation Process](/powergrid/create.html#customizing-the-creation-process).
+By default, PowerGrid lists Models under `app/Models`. Change that in [Customizing the Creation Process](/powergrid/create#customizing-the-creation-process).
 
 ### 4. Auto-import fields
 

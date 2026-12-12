@@ -31,9 +31,9 @@ PowerGrid Tables are Livewire components. Render `ProductTable` (`app/Livewire/P
 </html>
 ```
 
-For multiple tables on one page, passing data, routes, and subfolders, see [Render PowerGrid Tables](/powergrid/render.html).
+For multiple tables on one page, passing data, routes, and subfolders, see [Render PowerGrid Tables](/powergrid/render).
 
 ## Next steps
 
-- [Datasource](/table-structure/datasource.html)
-- [Columns](/table-structure/columns.html)
+- [Datasource](/powergrid/table-structure/datasource)
+- [Columns](/powergrid/table-structure/columns)

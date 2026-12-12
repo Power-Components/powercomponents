@@ -11,7 +11,7 @@ description: Enhance row interactivity. Add expandable detail rows, checkboxes, 
 
 Call `showCheckBox()` in `setUp()`. By default it uses the field `id`. Pass another attribute name when needed.
 
-Selected values are in `$this->checkboxValues` (also via `checkedValues()`). For header buttons that act on the selection, see [Bulk Actions](/table-structure/bulk-actions.html).
+Selected values are in `$this->checkboxValues` (also via `checkedValues()`). For header buttons that act on the selection, see [Bulk Actions](/powergrid/table-structure/bulk-actions).
 
 ```php [app/Livewire/ProductTable.php]
 use PowerComponents\LivewirePowerGrid\PowerGridComponent;
@@ -55,40 +55,40 @@ $this->showRadioButton('uuid');
 
 ## Image in Cell
 
-See [Formatting Data - Image](/data-management/formatting-data.html#image).
+See [Formatting Data - Image](/powergrid/data-management/formatting-data#image).
 
 ## Cell Data Formatting
 
-See [Custom Fields](/data-management/formatting-data.html#transforming-data) and [Formatting Data Examples](/data-management/formatting-data.html#formatting-common-data-types).
+See [Custom Fields](/powergrid/data-management/formatting-data#transforming-data) and [Formatting Data Examples](/powergrid/data-management/formatting-data#formatting-common-data-types).
 
 ## Summary row
 
-See [Summarizing Data](/data-management/summarizing-data.html).
+See [Summarizing Data](/powergrid/data-management/summarizing-data).
 
 ## Toggle Switch
 
-See [Toggleable](/data-management/editing-data.html#toggleable).
+See [Toggleable](/powergrid/data-management/editing-data#toggleable).
 
 ## Inline Editing
 
-See [Edit On Click](/data-management/editing-data.html#edit-on-click).
+See [Edit On Click](/powergrid/data-management/editing-data#edit-on-click).
 
 ## Dropdown Menu
 
-See [Dropdown Menu](/data-management/formatting-data.html#dropdown-menu).
+See [Dropdown Menu](/powergrid/data-management/formatting-data#dropdown-menu).
 
 ## Buttons
 
-See [Row Buttons](/table-structure/row-buttons.html).
+See [Row Buttons](/powergrid/table-structure/row-buttons).
 
 ## Conditionally Show/Hide Controls
 
-See [Conditional Rules](/table-structure/conditional-rules.html).
+See [Conditional Rules](/powergrid/table-structure/conditional-rules).
 
 ## Collapsible Rows
 
-See [Detail Row](/table-structure/detail-row.html).
+See [Detail Row](/powergrid/table-structure/detail-row).
 
 ## Multi-row Bulk Actions
 
-See [Bulk Actions](/table-structure/bulk-actions.html).
+See [Bulk Actions](/powergrid/table-structure/bulk-actions).
