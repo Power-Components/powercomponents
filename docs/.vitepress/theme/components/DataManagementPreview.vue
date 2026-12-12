@@ -472,19 +472,42 @@ const emptyMode = ref('custom')
             <tr v-for="row in ieRows" :key="row.id">
               <td class="dm-ie-cell" :class="{ 'dm-flash': ieSavedKey === `${row.id}-name` }">
                 <button type="button" class="dm-cell-edit" @click="openInlinePopover(row, 'name')">{{ row.name }}</button>
-                <div v-if="ieOpen && ieOpen.id === row.id && ieOpen.field === 'name'" class="dm-popover">
-                  <input
-                    v-model="ieDraft"
-                    class="dm-input"
-                    @keydown.enter="saveInlinePopover(row)"
-                    @keydown.escape="ieOpen = null"
-                  />
-                  <div v-if="ieError" class="dm-err">{{ ieError }}</div>
-                  <div class="dm-pop-foot">
-                    <button type="button" class="dm-link-btn" @click="ieOpen = null">Cancel</button>
-                    <button type="button" class="dm-brand-btn" @click="saveInlinePopover(row)">Save</button>
+                <form
+                  v-if="ieOpen && ieOpen.id === row.id && ieOpen.field === 'name'"
+                  class="dm-popover"
+                  @submit.prevent="saveInlinePopover(row)"
+                >
+                  <div class="dm-pop-field-wrap">
+                    <input
+                      v-model="ieDraft"
+                      class="dm-pop-input"
+                      aria-label="Name"
+                      :aria-invalid="ieError ? 'true' : 'false'"
+                      @keydown.escape.prevent="ieOpen = null"
+                    />
+                    <div class="dm-pop-actions">
+                      <button type="button" class="dm-pop-icon" aria-label="Cancel" @click="ieOpen = null">
+                        <svg viewBox="0 0 20 20" width="14" height="14" fill="currentColor" aria-hidden="true">
+                          <path d="M6.28 5.22a.75.75 0 0 0-1.06 1.06L8.94 10l-3.72 3.72a.75.75 0 1 0 1.06 1.06L10 11.06l3.72 3.72a.75.75 0 1 0 1.06-1.06L11.06 10l3.72-3.72a.75.75 0 0 0-1.06-1.06L10 8.94 6.28 5.22Z" />
+                        </svg>
+                      </button>
+                      <button
+                        type="submit"
+                        class="dm-pop-confirm"
+                        :class="{ 'dm-pop-error-icon': ieError }"
+                        aria-label="Save"
+                      >
+                        <svg v-if="!ieError" viewBox="0 0 20 20" width="15" height="15" fill="currentColor" aria-hidden="true">
+                          <path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 0 1 .143 1.052l-8 10.5a.75.75 0 0 1-1.127.075l-4.5-4.5a.75.75 0 0 1 1.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 0 1 1.05-.143Z" clip-rule="evenodd" />
+                        </svg>
+                        <svg v-else viewBox="0 0 20 20" width="15" height="15" fill="currentColor" aria-hidden="true">
+                          <path fill-rule="evenodd" d="M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0Zm-8-5a.75.75 0 0 1 .75.75v4.5a.75.75 0 0 1-1.5 0v-4.5A.75.75 0 0 1 10 5Zm0 10a1 1 0 1 0 0-2 1 1 0 0 0 0 2Z" clip-rule="evenodd" />
+                        </svg>
+                      </button>
+                    </div>
                   </div>
-                </div>
+                  <p v-if="ieError" class="dm-pop-err" role="alert">{{ ieError }}</p>
+                </form>
               </td>
               <td class="dm-ie-cell" :class="{ 'dm-flash': ieSavedKey === `${row.id}-status` }">
                 <button type="button" class="dm-cell-edit" @click="openInlinePopover(row, 'status')">
@@ -493,7 +516,7 @@ const emptyMode = ref('custom')
                   </span>
                 </button>
                 <div v-if="ieOpen && ieOpen.id === row.id && ieOpen.field === 'status'" class="dm-popover">
-                  <select v-model="ieDraft" class="dm-select" @change="saveInlinePopover(row)">
+                  <select v-model="ieDraft" class="dm-pop-input" @change="saveInlinePopover(row)">
                     <option value="published">Published</option>
                     <option value="draft">Draft</option>
                   </select>
@@ -503,20 +526,43 @@ const emptyMode = ref('custom')
                 <button type="button" class="dm-cell-edit dm-mono" @click="openInlinePopover(row, 'price')">
                   $ {{ row.price.toFixed(2) }}
                 </button>
-                <div v-if="ieOpen && ieOpen.id === row.id && ieOpen.field === 'price'" class="dm-popover dm-popover-r">
-                  <input
-                    v-model="ieDraft"
-                    type="number"
-                    class="dm-input"
-                    @keydown.enter="saveInlinePopover(row)"
-                    @keydown.escape="ieOpen = null"
-                  />
-                  <div v-if="ieError" class="dm-err">{{ ieError }}</div>
-                  <div class="dm-pop-foot">
-                    <button type="button" class="dm-link-btn" @click="ieOpen = null">Cancel</button>
-                    <button type="button" class="dm-brand-btn" @click="saveInlinePopover(row)">Save</button>
+                <form
+                  v-if="ieOpen && ieOpen.id === row.id && ieOpen.field === 'price'"
+                  class="dm-popover dm-popover-r"
+                  @submit.prevent="saveInlinePopover(row)"
+                >
+                  <div class="dm-pop-field-wrap">
+                    <input
+                      v-model="ieDraft"
+                      type="number"
+                      step="any"
+                      class="dm-pop-input"
+                      aria-label="Price"
+                      @keydown.escape.prevent="ieOpen = null"
+                    />
+                    <div class="dm-pop-actions">
+                      <button type="button" class="dm-pop-icon" aria-label="Cancel" @click="ieOpen = null">
+                        <svg viewBox="0 0 20 20" width="14" height="14" fill="currentColor" aria-hidden="true">
+                          <path d="M6.28 5.22a.75.75 0 0 0-1.06 1.06L8.94 10l-3.72 3.72a.75.75 0 1 0 1.06 1.06L10 11.06l3.72 3.72a.75.75 0 1 0 1.06-1.06L11.06 10l3.72-3.72a.75.75 0 0 0-1.06-1.06L10 8.94 6.28 5.22Z" />
+                        </svg>
+                      </button>
+                      <button
+                        type="submit"
+                        class="dm-pop-confirm"
+                        :class="{ 'dm-pop-error-icon': ieError }"
+                        aria-label="Save"
+                      >
+                        <svg v-if="!ieError" viewBox="0 0 20 20" width="15" height="15" fill="currentColor" aria-hidden="true">
+                          <path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 0 1 .143 1.052l-8 10.5a.75.75 0 0 1-1.127.075l-4.5-4.5a.75.75 0 0 1 1.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 0 1 1.05-.143Z" clip-rule="evenodd" />
+                        </svg>
+                        <svg v-else viewBox="0 0 20 20" width="15" height="15" fill="currentColor" aria-hidden="true">
+                          <path fill-rule="evenodd" d="M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0Zm-8-5a.75.75 0 0 1 .75.75v4.5a.75.75 0 0 1-1.5 0v-4.5A.75.75 0 0 1 10 5Zm0 10a1 1 0 1 0 0-2 1 1 0 0 0 0 2Z" clip-rule="evenodd" />
+                        </svg>
+                      </button>
+                    </div>
                   </div>
-                </div>
+                  <p v-if="ieError" class="dm-pop-err" role="alert">{{ ieError }}</p>
+                </form>
               </td>
             </tr>
           </tbody>
@@ -784,7 +830,7 @@ const emptyMode = ref('custom')
 
 .dm-ie-card {
   overflow: visible;
-  min-height: 225px;
+  min-height: 175px;
 }
 
 .dm-exp-card {
@@ -1052,15 +1098,18 @@ const emptyMode = ref('custom')
 .dm-popover {
   position: absolute;
   left: 8px;
-  top: calc(100% + 2px);
+  top: calc(100% - 4px);
   z-index: 20;
-  min-width: 210px;
-  padding: 8px;
-  border-radius: 9px;
+  min-width: 225px;
+  border-radius: 8px;
+  border: 1px solid var(--vp-c-divider);
   background: var(--pc-card-bg);
-  box-shadow: var(--pc-card-ring), 0 12px 28px -8px rgba(0, 0, 0, 0.24);
-  display: grid;
-  gap: 6px;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.18), 0 4px 10px -6px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+}
+
+.dm-popover:focus-within {
+  box-shadow: 0 0 0 2px var(--vp-c-brand-3), 0 10px 25px -5px rgba(0, 0, 0, 0.18);
 }
 
 .dm-popover-r {
@@ -1068,18 +1117,74 @@ const emptyMode = ref('custom')
   right: 8px;
 }
 
-.dm-pop-foot {
-  display: flex;
-  justify-content: flex-end;
-  gap: 8px;
+.dm-pop-field-wrap {
+  position: relative;
 }
 
-.dm-link-btn {
+.dm-pop-input {
+  display: block;
+  width: 100%;
+  min-width: 0;
   border: 0;
   background: transparent;
-  color: var(--vp-c-text-2);
-  font-size: 12px;
+  padding: 7px 62px 7px 10px;
+  font-size: 13px;
+  color: var(--vp-c-text-1);
+  outline: none;
+}
+
+.dm-pop-actions {
+  position: absolute;
+  inset: 0 4px 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.dm-pop-icon,
+.dm-pop-confirm {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
   cursor: pointer;
+}
+
+.dm-pop-icon {
+  color: var(--vp-c-text-3);
+}
+
+.dm-pop-icon:hover {
+  background: var(--vp-c-bg-soft);
+  color: var(--vp-c-text-1);
+}
+
+.dm-pop-confirm {
+  color: var(--vp-c-brand-1);
+}
+
+.dm-pop-confirm:hover {
+  background: var(--vp-c-brand-soft);
+}
+
+.dm-pop-error-icon {
+  color: #ef4444;
+}
+
+.dm-pop-err {
+  margin: 0 !important;
+  padding: 2px 10px 8px;
+  font-size: 12px;
+  line-height: 1.4 !important;
+  color: #dc2626;
+}
+
+.dark .dm-pop-err {
+  color: #f87171;
 }
 
 .dm-brand-btn {
