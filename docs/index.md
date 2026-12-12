@@ -80,23 +80,24 @@ $envelope = Turbine::make()
   "meta": {
     "pagination": {
       "current_page": 1,
-      "per_page": 10,
+      "per_page": 15,
       "total": 42
     },
     "sort": { "field": "name", "direction": "asc" },
-    "search": "ada"
+    "search": "ada",
+    "filters": {}
   },
   "columns": [
     {
       "field": "name",
       "title": "Name",
-      "sortable": true
+      "sortable": true,
+      "searchable": true
     }
   ],
   "filters": [
-    { "field": "name", "key": "input_text" }
-  ],
-  "actions": {}
+    { "key": "input_text", "field": "name" }
+  ]
 }
 ```
 
@@ -104,20 +105,16 @@ $envelope = Turbine::make()
 <template #code-partials>
 
 ```html [resources/views/components/table/index.blade.php]
-<!-- Preserve focused inputs while updating -->
-<input
-  wire:model.live="search"
-  wire:partial.ignore="table-search"
-/>
+<div wire:partial="table-toolbar">
+  <!-- Preserve focused input inside partial -->
+  <div wire:partial.ignore="table-search">
+    <input wire:model.live="search" />
+  </div>
+</div>
 
 <table>
-  <thead wire:partial="table-thead">
-    <x-table.tr :__partial="$this" />
-  </thead>
-
-  <tbody wire:partial="table-tbody">
-    <x-table.tbody :__partial="$this" />
-  </tbody>
+  <x-table.thead :__partial="$this" />
+  <x-table.tbody :__partial="$this" />
 </table>
 ```
 
