@@ -1,0 +1,326 @@
+/* Brand amber #f69e08 is the accent; text-sized brand colors are darkened to pass WCAG AA.
+   Neutrals follow Tailwind zinc, like Filament panels. */
+:root {
+  --vp-c-bg: #ffffff;
+  --vp-c-bg-alt: #fafafa;
+  --vp-c-bg-soft: #f4f4f5;
+  --vp-c-bg-elv: #ffffff;
+  --vp-c-divider: #e4e4e7;
+  --vp-c-gutter: #e4e4e7;
+  --vp-c-text-1: #09090b;
+  --vp-c-text-2: #52525b;
+  --vp-c-text-3: #71717a;
+
+  /* amber-700 #b45309 = 5.0:1 on white */
+  --vp-c-brand-1: #b45309;
+  --vp-c-brand-2: #92400e;
+  --vp-c-brand-3: #f69e08;
+  --vp-c-brand-soft: rgba(246, 158, 8, 0.14);
+
+  --vp-button-brand-text: #14171d;
+  --vp-button-brand-bg: #f69e08;
+  --vp-button-brand-border: transparent;
+  --vp-button-brand-hover-text: #14171d;
+  --vp-button-brand-hover-bg: #f8ad2c;
+  --vp-button-brand-hover-border: transparent;
+  --vp-button-brand-active-text: #14171d;
+  --vp-button-brand-active-bg: #e08f00;
+  --vp-button-brand-active-border: transparent;
+
+  --vp-font-family-base: "Geist", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --vp-font-family-mono: "Geist Mono", ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+  --vp-code-color: var(--vp-c-text-1);
+  --vp-code-bg: var(--vp-c-bg-soft);
+
+  /* Filament-style surfaces: white card, hairline ring, soft shadow */
+  --pc-card-bg: #ffffff;
+  --pc-inset-bg: #fafafa;
+  --pc-card-ring: 0 0 0 1px rgb(9 9 11 / 0.06), 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --pc-radius: 12px;
+}
+
+/* Landing uses Filament's gray page with white cards */
+:root:not(.dark):has(.pc-landing) {
+  --vp-c-bg: #fafafa;
+}
+
+.dark {
+  --vp-c-bg: #09090b;
+  --vp-c-bg-alt: #111113;
+  --vp-c-bg-soft: #18181b;
+  --vp-c-bg-elv: #18181b;
+  --vp-c-divider: rgba(255, 255, 255, 0.1);
+  --vp-c-gutter: #000000;
+  --vp-c-text-1: #fafafa;
+  --vp-c-text-2: #a1a1aa;
+  /* zinc-400 at 5.4:1 on zinc-950; zinc-500 would fail AA */
+  --vp-c-text-3: #8b8b94;
+
+  --pc-card-bg: #18181b;
+  --pc-inset-bg: rgb(255 255 255 / 0.03);
+  --pc-card-ring: 0 0 0 1px rgb(255 255 255 / 0.1);
+
+  --vp-c-brand-1: #fbbf24;
+  --vp-c-brand-2: #f59e0b;
+  --vp-c-brand-3: #d97706;
+  --vp-c-brand-soft: rgba(245, 158, 11, 0.13);
+
+  --vp-code-block-bg: #111113;
+}
+
+/* ---------- Sidebar (Filament-style navigation) ---------- */
+.VPSidebarItem.level-0 > .item > .text {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--vp-c-text-3);
+}
+.VPSidebarItem.level-1 > .item {
+  margin: 1px -10px;
+  padding: 0 10px;
+  border-radius: 8px;
+  transition: background-color 0.15s;
+}
+.VPSidebarItem.level-1 > .item:hover {
+  background: var(--vp-c-bg-soft);
+}
+.VPSidebarItem.level-1.is-active > .item {
+  background: var(--vp-c-brand-soft);
+}
+.VPSidebarItem.level-1.is-active > .item .text {
+  font-weight: 600;
+}
+.VPSidebarItem .indicator {
+  display: none;
+}
+.VPSidebarItem.level-1 .link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+/* Heroicons (outline) picked by link target */
+.VPSidebarItem.level-1 .link::before {
+  content: "";
+  flex: none;
+  width: 18px;
+  height: 18px;
+  background: currentColor;
+  color: var(--vp-c-text-3);
+  -webkit-mask: var(--pc-icon) center / contain no-repeat;
+  mask: var(--pc-icon) center / contain no-repeat;
+  --pc-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke-width='1.5' stroke='black'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' d='M12 6.042A8.967 8.967 0 0 0 6 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 0 1 6 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 0 1 6-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0 0 18 18a8.967 8.967 0 0 0-6 2.292m0-14.25v14.25'/%3E%3C/svg%3E");
+}
+.VPSidebarItem.level-1 .link[href*="github.com"]::before {
+  --pc-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke-width='1.5' stroke='black'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' d='m20.25 7.5-.625 10.632a2.25 2.25 0 0 1-2.247 2.118H6.622a2.25 2.25 0 0 1-2.247-2.118L3.75 7.5M10 11.25h4M3.375 7.5h17.25c.621 0 1.125-.504 1.125-1.125v-1.5c0-.621-.504-1.125-1.125-1.125H3.375c-.621 0-1.125.504-1.125 1.125v1.5c0 .621.504 1.125 1.125 1.125Z'/%3E%3C/svg%3E");
+}
+.VPSidebarItem.level-1 .link[href*="how-it-fits"]::before {
+  --pc-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke-width='1.5' stroke='black'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' d='M6.429 9.75 2.25 12l4.179 2.25m0-4.5 5.571 3 5.571-3m-11.142 0L2.25 7.5 12 2.25l9.75 5.25-4.179 2.25m0 0L21.75 12l-4.179 2.25m0 0 4.179 2.25L12 21.75 2.25 16.5l4.179-2.25m11.142 0-5.571 3-5.571-3'/%3E%3C/svg%3E");
+}
+.VPSidebarItem.level-1.is-active .link::before {
+  color: var(--vp-c-brand-1);
+}
+
+/* ---------- Content ---------- */
+.vp-doc h1,
+.vp-doc h2 {
+  letter-spacing: -0.02em;
+}
+.vp-doc p,
+.vp-doc li {
+  line-height: 1.7;
+}
+.vp-doc :not(pre) > code {
+  font-size: 0.875em;
+  border-radius: 6px;
+  border: 1px solid var(--vp-c-divider);
+  padding: 1px 6px;
+}
+.vp-doc a > code {
+  color: var(--vp-c-brand-1);
+}
+
+.vp-doc table {
+  display: table;
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  border: 0;
+  border-radius: var(--pc-radius);
+  box-shadow: var(--pc-card-ring);
+  background: var(--pc-card-bg);
+  overflow: hidden;
+}
+.vp-doc th {
+  background: var(--vp-c-bg-alt);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--vp-c-text-1);
+}
+.vp-doc th,
+.vp-doc td {
+  border: 0;
+  border-bottom: 1px solid var(--vp-c-divider);
+  padding: 10px 14px;
+}
+.vp-doc tr:nth-child(2n) {
+  background: transparent;
+}
+.vp-doc tr:last-child td {
+  border-bottom: 0;
+}
+
+/* ---------- Code block file label (```php [file.php]) ---------- */
+.vp-doc [class*='language-'] > span.vp-code-file {
+  position: absolute;
+  top: 8px;
+  left: 12px;
+  z-index: 2;
+  max-width: calc(100% - 88px);
+  overflow: hidden;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--vp-code-lang-color);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  user-select: none;
+}
+.vp-doc [class*='language-']:has(> span.vp-code-file) pre {
+  padding-top: 36px;
+}
+
+/* ---------- Code block copy button ---------- */
+.vp-doc [class*='language-'] > button.copy {
+  top: 10px;
+  right: 10px;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  border: 1px solid var(--vp-c-divider);
+  background-color: var(--vp-c-bg-elv);
+  background-size: 16px;
+  background-position: 50%;
+  transition: border-color 0.15s, background-color 0.15s, opacity 0.2s;
+}
+.vp-doc [class*='language-'] > button.copy:hover {
+  border-color: var(--vp-c-brand-3);
+  background-color: var(--vp-c-bg-soft);
+}
+.vp-doc [class*='language-'] > button.copy.copied,
+.vp-doc [class*='language-'] > button.copy:hover.copied {
+  display: inline-flex;
+  align-items: center;
+  width: auto;
+  padding: 0 10px 0 30px;
+  border-radius: 8px;
+  border-color: color-mix(in srgb, var(--vp-c-brand-3) 45%, transparent);
+  background-color: var(--vp-c-brand-soft);
+  background-position: 8px 50%;
+  opacity: 1;
+}
+.vp-doc [class*='language-'] > button.copy.copied + span.lang {
+  opacity: 0;
+}
+.vp-doc [class*='language-'] > button.copy.copied::before,
+.vp-doc [class*='language-'] > button.copy:hover.copied::before {
+  position: static;
+  top: auto;
+  transform: none;
+  height: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background-color: transparent;
+  color: var(--vp-c-brand-1);
+  font-family: var(--vp-font-family-base);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1;
+}
+
+/* ---------- Announcement bar (AnnouncementBar.vue in layout-top) ---------- */
+:root {
+  --vp-layout-top-height: 36px;
+}
+:root.pc-no-banner {
+  --vp-layout-top-height: 0px;
+}
+
+/* ---------- Landing nav: transparent at the top, frosted once scrolled ---------- */
+@media (min-width: 960px) {
+  :root:has(.pc-landing) .VPNavBar.top {
+    background-color: transparent !important;
+  }
+  :root:has(.pc-landing) .VPNavBar:not(.top) {
+    background-color: color-mix(in srgb, var(--vp-c-bg) 78%, transparent) !important;
+    backdrop-filter: saturate(1.5) blur(12px);
+  }
+  :root:has(.pc-landing) .VPNavBar.top .divider-line,
+  :root:has(.pc-landing) .VPNavBar.top .divider {
+    background-color: transparent !important;
+  }
+}
+
+/* ---------- Packages menu: icon + name + hint (markup from navPackage in config.mts) ---------- */
+.pc-nav-pkg {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 0;
+}
+.pc-nav-pkg img {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  padding: 6px;
+  border-radius: 8px;
+  background: var(--vp-c-brand-soft);
+}
+.pc-nav-pkg > span {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.3;
+}
+.pc-nav-pkg strong {
+  font-weight: 600;
+  color: var(--vp-c-text-1);
+}
+.pc-nav-pkg small {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--vp-c-text-3);
+}
+.VPMenu:has(.pc-nav-pkg) {
+  min-width: 260px;
+}
+.VPMenuLink .link:has(.pc-nav-pkg) {
+  line-height: normal;
+  padding: 6px 10px;
+}
+
+/* ---------- Get started button in the nav ---------- */
+.pc-nav-cta {
+  display: none;
+  align-items: center;
+  height: 34px;
+  margin-left: 12px;
+  padding: 0 14px;
+  border-radius: 8px;
+  background: var(--vp-button-brand-bg);
+  color: var(--vp-button-brand-text) !important;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.15s;
+}
+.pc-nav-cta:hover {
+  background: var(--vp-button-brand-hover-bg);
+}
+@media (min-width: 768px) {
+  .pc-nav-cta {
+    display: inline-flex;
+  }
+}
+
+/* VitePress draws a divider under the nav title on sidebar pages; the package switcher card already separates it */
+.VPNavBarTitle.has-sidebar .title {
+  border-bottom-color: transparent !important;
+}

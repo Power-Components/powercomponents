@@ -1,0 +1,14 @@
+import DefaultTheme from 'vitepress/theme'
+import Layout from './Layout.vue'
+import LandingPage from './components/LandingPage.vue'
+import TablePreview from './components/TablePreview.vue'
+import './custom.css'
+
+export default {
+  extends: DefaultTheme,
+  Layout,
+  enhanceApp({ app }) {
+    app.component('LandingPage', LandingPage)
+    app.component('TablePreview', TablePreview)
+  },
+}
