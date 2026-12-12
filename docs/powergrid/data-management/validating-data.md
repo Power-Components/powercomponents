@@ -1,95 +1,54 @@
 ---
 title: Validating Data
-description: Validate inline edits with Livewire rules before persisting PowerGrid table updates.
+description: Validate editOnClick() updates with Livewire rules() and display field errors in PowerGrid tables.
 ---
 
 # Validating Data
 
 [[toc]]
 
-## Introduction
+Define Livewire `rules()` on your table component and call `$this->validate()` inside [`onPluginUpdated()`](/powergrid/data-management/editing-data#handling-updates) before persisting changes.
 
-PowerGrid uses [Livewire Validation](https://livewire.laravel.com/docs/validation#real-time-validation). Define rules on the table component and call `$this->validate()` in `onPluginUpdated()` before you persist.
+Because the Editable plugin stores submitted values at `$this->{$field}[$id]`, rules target `{field}.*` (e.g. `name.*`).
 
-The Editable plugin writes the submitted value onto the component as `$this->{$field}[$id]` before it calls `onPluginUpdated()`. Rules therefore target `{field}.*` (for example `name.*`).
+<DataManagementPreview demo="validating" />
 
-## Defining validation rules
+## Rules & Error Display
 
 ```php [app/Livewire/ProductTable.php]
-use PowerComponents\LivewirePowerGrid\PowerGridComponent;
-use App\Models\Product;
-
-class ProductTable extends PowerGridComponent
+public function rules(): array
 {
-    public function rules() // [!code ++:6]
-    {
-        return [
-            'name.*' => ['required', 'string', 'max:130'],
-        ];
-    }
+    return [
+        'name.*' => ['required', 'string', 'max:130'],
+    ];
+}
 
-    public function onPluginUpdated(string $plugin, string $event, array $params): void
-    {
-        $this->validate(); // [!code ++]
+public function onPluginUpdated(string $plugin, string $event, array $params): void
+{
+    $this->validate();
 
-        Product::query()->find($params['id'])->update([
-            $params['field'] => $params['value'],
-        ]);
-    }
+    Product::query()->find($params['id'])->update([
+        $params['field'] => $params['value'],
+    ]);
 }
 ```
 
-See [Editing Data](/powergrid/data-management/editing-data) for the plugin update flow.
-
-## Showing edit-on-click errors
-
-The Editable plugin renders `@error($field.'.'.$id)` next to the cell when `config('livewire-powergrid.show_error_bag')` is truthy.
-
-That key is not in the published config by default. Enable it in `config/livewire-powergrid.php`:
+To render `@error($field . '.' . $id)` next to `editOnClick()` cells, enable `show_error_bag` in `config/livewire-powergrid.php`:
 
 ```php [config/livewire-powergrid.php]
 'show_error_bag' => true,
 ```
 
-## Validating custom fields
+## Validating Custom Field Components
 
-If you render a Blade component from a [custom field](/powergrid/data-management/formatting-data#transforming-data), pass Livewire error messages into the view:
+If you render a Blade component inside a [custom field](/powergrid/data-management/formatting-data#transforming-data), pass the bag error directly into the component:
 
 ```php [app/Livewire/ProductTable.php]
-use PowerComponents\LivewirePowerGrid\Facades\PowerGrid;
-use PowerComponents\LivewirePowerGrid\PowerGridFields;
-use PowerComponents\LivewirePowerGrid\PowerGridComponent;
-use Illuminate\Support\Facades\Blade;
-use Illuminate\Support\HtmlString;
+->add('product_review', function ($product) {
+    $error = $this->getErrorBag()->getMessages()['product_review.' . $product->id][0] ?? null;
 
-class ProductTable extends PowerGridComponent
-{
-    public function fields(): PowerGridFields // [!code ++:12]
-    {
-        return PowerGrid::fields()
-            ->add('id')
-            ->add('product_review', function ($product) {
-                $error = $this->getErrorBag()->getMessages()['product_review.'.$product->id][0] ?? null;
-
-                return new HtmlString(
-                    Blade::render('<x-editable :id="'.$product->id.'" errors="'.$error.'" />')
-                );
-            });
-    }
-}
-```
-
-```php [app/View/Components/Editable.php]
-@props([
-    'id' => null,
-    'errors' => null
-])
-<div>
-    <input wire:model="product_review.{{ $id }}" type="text" class="form-control" placeholder="Enter your review">
-    @if($errors)
-        <div class="text-red-800">
-            {!! $errors !!}
-        </div>
-    @endif
-</div>
+    return new HtmlString(
+        Blade::render('<x-editable :id="$id" :error="$error" />', ['id' => $product->id, 'error' => $error])
+    );
+});
 ```
