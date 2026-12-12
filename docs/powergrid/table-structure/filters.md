@@ -47,7 +47,7 @@ public function filterWire(): array
 | **Number** | `Filter::number($field, $dataField)` | `thousands($sep)`, `decimal($sep)`, `placeholder($min, $max)` |
 | **Boolean** | `Filter::boolean($field, $dataField)` | `label($trueLabel, $falseLabel)` |
 | **Select** | `Filter::select($field, $dataField)` | `datasource($src)`, `computedDatasource($method)`, `optionValue($k)`, `optionLabel($k)`, `depends([...])` |
-| **Multi-Select** | `Filter::multiSelect($field, $dataField)` | Same as `select` (requires [TomSelect](/powergrid/configuration-options#tomselect) or [SlimSelect](/powergrid/configuration-options#slimselect)) |
+| **Multi-Select** | `Filter::multiSelect($field, $dataField)` | `datasource($src)`, `optionValue($k)`, `optionLabel($k)`, `depends([...])` (requires [TomSelect](/powergrid/configuration-options#tomselect) or [SlimSelect](/powergrid/configuration-options#slimselect)) |
 | **Multi-Select Async** | `Filter::multiSelectAsync($field, $dataField)` | `url($url)`, `method('POST')`, `parameters([])`, `optionValue()`, `optionLabel()` (requires TomSelect) |
 | **Enum Select** | `Filter::enumSelect($field, $dataField)` | `datasource(MyEnum::cases())`, `optionValue()`, `optionLabel()` |
 | **Datetime / Date** | `Filter::datetimepicker()` / `Filter::datepicker()` | `params(['timezone' => ..., 'only_future' => true, 'no_weekends' => true])` (requires [Flatpickr](/powergrid/configuration-options#flatpickr)) |

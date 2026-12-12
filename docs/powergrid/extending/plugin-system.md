@@ -1,6 +1,6 @@
 ---
 title: Plugins
-description: PowerGrid plugins extend columns and header UI. Eight plugins ship by default. You can add your own without replacing the built-ins.
+description: PowerGrid plugins extend columns and header UI. Nine plugins ship by default. You can add your own without replacing the built-ins.
 ---
 
 # Plugins
@@ -9,24 +9,25 @@ description: PowerGrid plugins extend columns and header UI. Eight plugins ship 
 
 Plugins add macros to `Column`, render custom cell content, inject header UI, and can contribute theme tokens.
 
-Eight plugins ship by default. PowerGrid's service provider boots them. You do **not** register them in `AppServiceProvider`.
+Nine plugins ship by default. PowerGrid's service provider boots them. You do **not** register them in `AppServiceProvider`.
 
 | Plugin                | Column macro / trigger                    | Active when                                              |
 | --------------------- | ----------------------------------------- | -------------------------------------------------------- |
 | `EditablePlugin`      | `Column::editOnClick()`                   | A declared column has `pluginData.editable`              |
-| `ToggleablePlugin`    | `Column::toggleable()`                    | A declared column has `pluginData.toggleable`            |
-| `FlatpickrPlugin`     | Date filters                              | `FilterDatePicker` / `FilterDateTimePicker` is declared  |
-| `MultiSelectPlugin`   | `Filter::multiSelect()`                   | A declared filter class name contains `FilterMultiSelect` |
 | `ExportPlugin`        | `PowerGrid::exportable()` in `setUp()`    | `setUp.exportable` is filled                             |
 | `FilterBuilderPlugin` | `PowerGrid::filterBuilder()` in `setUp()` | `setUp.filterBuilder` is filled and filters exist        |
+| `FlatpickrPlugin`     | Date filters                              | `FilterDatePicker` / `FilterDateTimePicker` is declared  |
+| `InlineEditPlugin`    | `Column::editable()` / `editableAs*()`    | A declared column has `pluginData.inlineEdit`            |
+| `MultiSelectPlugin`   | `Filter::multiSelect()`                   | A declared filter class name contains `FilterMultiSelect` |
 | `TabsPlugin`          | `PowerGrid::tabs()` in `setUp()`          | `hasTabs()` is true                                      |
+| `ToggleablePlugin`    | `Column::toggleable()`                    | A declared column has `pluginData.toggleable`            |
 | `TruncatePlugin`      | `Column::limit()` / `Column::tooltip()`   | A declared column has `pluginData.truncate`              |
 
 A plugin is used on a given table only when `isEnabled()` returns true.
 
 ## How Registration Works
 
-`PowerGridManager::DEFAULT_PLUGINS` always stays registered. `PowerGrid::plugins()` **merges** your classes on top. It does not replace the list, so omitting `ExportPlugin` from your array will not disable export, and skipping the call keeps the eight built-ins.
+`PowerGridManager::DEFAULT_PLUGINS` always stays registered. `PowerGrid::plugins()` **merges** your classes on top. It does not replace the list, so omitting `ExportPlugin` from your array will not disable export, and skipping the call keeps the nine built-ins.
 
 `PowerGrid::plugins()` does **not** call `boot()`. Call `YourPlugin::boot()` yourself so Column macros register. See [Step 2](#step-2-register-it).
 

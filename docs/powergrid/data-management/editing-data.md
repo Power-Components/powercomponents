@@ -63,7 +63,7 @@ public function onPluginUpdated(string $plugin, string $event, array $params): v
         $params['field'] => $params['value'],
     ]);
 
-    // Optional: call $this->fetchDatasource() to reload rows, or $this->skipRender() to skip re-render
+    // Optional: call $this->skipRender() if the UI does not need re-rendering
 }
 ```
 

@@ -43,4 +43,4 @@ Column::make('Image', 'image')
 
 ## Multi-Column Sorting
 
-Set `public bool $multiSort = true;` to keep multiple columns in `$sortArray` (`asc` → `desc` → removed). Even when `$multiSort` is `false`, holding <kbd>Shift</kbd> while clicking a header adds that column to `$sortArray`; a plain click returns to single-column sorting.
+Set `public bool $multiSort = true;` to initialize multi-column sorting via `$sortArray` (`asc` → `desc` → removed). In the UI, holding <kbd>Shift</kbd> while clicking a sortable header activates multi-sort and adds that column to `$sortArray`; clicking a header without <kbd>Shift</kbd> sets `$multiSort` back to `false` and switches to single-column sorting.

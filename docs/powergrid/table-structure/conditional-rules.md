@@ -48,7 +48,8 @@ public function actionRules($row): array
 
 | Target | Modifier | Effect |
 | --- | --- | --- |
-| `button`, `checkbox`, `radio`, `toggleable` | `hide()` / `disable()` | Hides or disables the element (skipped by "Select all") |
+| `button`, `checkbox`, `radio` | `hide()` / `disable()` | Hides or disables the element (skipped by "Select all") |
+| `toggleable` | `hide()` / `show()` | Hides or shows a single toggleable switch |
 | `button` | `slot(string $text)` | Replaces button label |
 | `button` | `dispatch(string $event, array $params)` | Sets `wire:click="$dispatch(...)"` |
 | `button` | `bladeComponent(string $view, array $params)` | Replaces button with a Blade component |

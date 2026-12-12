@@ -64,7 +64,7 @@ PowerGrid::exportable('export')
 
 | Method | Description |
 | --- | --- |
-| `queues(int $count)` | Number of batch jobs (`0` disables queuing) |
+| `queues(int\|string $queues)` | Number of batch jobs (`0` disables queuing) |
 | `onQueue($name)` / `onConnection($conn)` | Laravel queue and connection |
 | `batchName($name)` / `jobClass($class)` | Custom batch name or `ExportJob` subclass |
 | `disk($disk)` / `directory($dir)` | Storage target for generated files (default `local`) |

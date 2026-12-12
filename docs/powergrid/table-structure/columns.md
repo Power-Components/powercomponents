@@ -75,7 +75,7 @@ See [Formatting Data](/powergrid/data-management/formatting-data) for more ways 
 
 | Category | Methods |
 | --- | --- |
-| **Search & Sort** | `searchable()`, `searchableRaw($sql)`, `searchableJson($table)`, `sortable()`, `sortUsing($fn)`, `naturalSort()` |
+| **Search & Sort** | `searchable()`, `searchableRaw($sql)`, `searchableJson($table)`, `sortable()`, `sortUsing($fn)`, `naturalSort(true)` |
 | **Layout & Text** | `align($dir)`, `index()`, `limit($chars, $end)`, `tooltip($enabled, $pos)`, `placeholder($text)` |
 | **Visibility & Export** | `hidden($isHidden, $isForceHidden)`, `visibleInExport($bool)` |
 | **Styling & Templates** | `headerAttribute($class, $style)`, `bodyAttribute($class, $style)`, `contentClasses($map)`, `contentClassField($field)`, `template()` |
@@ -283,4 +283,4 @@ Column::macro('searchableDateFormat', function () {
 });
 ```
 
-Then chain `->searchableDateFormat()` on any column. Available raw-query keys: `method`, `sql` (`{sortDirection}` and `{placeholders}`), `bindings` (strings or closures), and `enabled` (`bool` or closure).
+Then chain `->searchableDateFormat()` on any column. Available raw-query keys: `method`, `sql` (replaces `{sortDirection}`), `bindings` (strings with component `{placeholders}` like `{search}`, or closures), and `enabled` (`bool` or closure).

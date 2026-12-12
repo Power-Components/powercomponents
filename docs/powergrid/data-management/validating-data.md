@@ -33,7 +33,7 @@ public function onPluginUpdated(string $plugin, string $event, array $params): v
 }
 ```
 
-To render `@error($field . '.' . $id)` next to `editOnClick()` cells, enable `show_error_bag` in `config/livewire-powergrid.php`:
+To render `@error($field . '.' . $id)` next to `editOnClick()` cells, add `'show_error_bag' => true` to `config/livewire-powergrid.php` (this key is not included in the published config file by default):
 
 ```php [config/livewire-powergrid.php]
 'show_error_bag' => true,

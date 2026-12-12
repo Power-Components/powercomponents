@@ -44,7 +44,7 @@ public function columns(): array
 
 ## Validation, Saving & Permissions
 
-- **Validation (`rules()`):** accepts an array, `|` string, or `fn ($model) => [...]`. Each editor also checks its built-in type unless you call `withoutEditorRules()`. Empty values save as `null` when `required` is omitted.
+- **Validation (`rules()`):** accepts an array, `|` string, or `fn ($model) => [...]`. Each editor also checks its built-in type unless you call `withoutEditorRules()`. When `required` is omitted, empty values save as `null` for non-text editors (while `editable()` / `editableAsText()` and `editableAsTextarea()` save empty strings `''`).
 - **Saving (`saveUsing()`):** Eloquent loads the record through the table's `datasource()` and calls `save()`. Use `saveUsing(fn ($model, $value) => ...)` for relations or computed columns; Collections fall back to [`onPluginUpdated()`](/powergrid/data-management/editing-data#handling-updates) with `$plugin = 'inlineEdit'`.
 - **Hooks (`afterEdit()`):** chain `afterEdit(fn ($model, $value) => ...)` on a column, or override `afterEdit($record, $field, $value)` on the component. Chain `refreshRowOnEdit()` when other columns depend on the edited value.
-- **Permissions:** pass a `bool` or `fn ($row) => bool` as the first argument to any `editable*()` method, or disable via `Rule::editOnClick($field)->when(...)->disable()`.
+- **Permissions:** pass a `bool` or `fn ($row) => bool` as the first argument to text/number/date/checkbox/toggle editors, or as the **second** argument (after `$options`) to `editableAsDropdown($options, $when)` and `editableAsMultiSelect($options, $when)`, or disable via `Rule::editOnClick($field)->when(...)->disable()`.

@@ -38,7 +38,7 @@ public function setUp(): array
 | Method | Description |
 | --- | --- |
 | `view(string $view)` | Blade view rendered inside the expanded row |
-| `showCollapseIcon(?string $viewIcon = null)` | Shows the toggle chevron column (or a custom icon view) |
+| `showCollapseIcon(string $viewIcon = '')` | Shows the toggle chevron column (or a custom icon view) |
 | `params(array $params)` | Extra data injected into the view as `$options` |
 | `singleExpand()` | Allows only one expanded row at a time |
 
