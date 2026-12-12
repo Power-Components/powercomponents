@@ -1,117 +1,55 @@
 ---
 title: Filter Builder
-description: Let users compose multi-condition filters from your existing filters() definitions, without writing extra query code.
+description: Let users compose multi-condition AND / OR filter rules from your existing filters() definitions.
 ---
 
 # Filter Builder
 
 [[toc]]
 
-## Introduction
+The Filter Builder (`FilterBuilderPlugin`) adds a header button that opens a modal where users stack **AND** / **OR** conditions from your existing `filters()` definitions. Conditions are validated against that allowlist and work across Eloquent, Query Builder, and Collection datasources.
 
-The Filter Builder is a plugin (`FilterBuilderPlugin`). It adds a header button that opens a modal where users stack conditions from your `filters()` definitions. Conditions are validated against that allowlist and applied to Eloquent, Query Builder, and Collection datasources.
+<TableStructurePreview demo="filter-builder" />
 
-You do not redeclare columns for the builder. Types and operators in the modal come from `filters()`. The plugin is disabled when `filters()` is empty.
+- Supported `filters()` types: `inputText`, `number`, `select`, `enumSelect`, `boolean`, `datepicker`, `datetimepicker` (`multiSelect` and `dynamic` are skipped).
+- Disabled automatically if `filters()` is empty.
+- Renders on Flux (`<flux:modal>`) or any theme with a `header.filter_builder.view` Blade template.
 
-Additional rows can be joined with **AND** or **OR**. There is no nested grouping. `match()` only sets the default connector when the modal opens.
+## Setup & Configuration
 
-Supported `filters()` types: `inputText`, `number`, `select` / `enumSelect`, `boolean`, `datepicker`, `datetimepicker`. Multi-select and dynamic filters are skipped.
-
-## Theme Support
-
-The plugin renders when a view exists for the active theme.
-
-- Flux ships a `<flux:modal>` view
-- Other themes render the builder when `header.filter_builder.view` points at a Blade view, or when a packaged variant exists
-
-If no view resolves, the plugin renders nothing and the table is unchanged.
-
-## Setup
-
-Opt in from `setUp()` and keep `filters()`:
+Add `PowerGrid::filterBuilder()` inside `setUp()`:
 
 ```php [app/Livewire/ProductTable.php]
-use PowerComponents\LivewirePowerGrid\Facades\PowerGrid;
-use PowerComponents\LivewirePowerGrid\Facades\Filter;
-
 public function setUp(): array
 {
     return [
         PowerGrid::header()->showSearchInput(),
-        PowerGrid::filterBuilder(),
-    ];
-}
-
-public function filters(): array
-{
-    return [
-        Filter::inputText('name'),
-        Filter::number('price'),
-        Filter::datepicker('created_at'),
-        Filter::boolean('in_stock'),
-    ];
-}
-```
-
-## Configuration
-
-All methods are chainable on `PowerGrid::filterBuilder()`.
-
-| Method                                  | Description                                                                                             | Default |
-| --------------------------------------- | ------------------------------------------------------------------------------------------------------- | ------- |
-| `match(string $match)`                  | Default connector for additional rows when the modal opens (`and` or `or`).                             | `and`   |
-| `maxConditions(int $max)`               | Hard cap on how many conditions may be applied.                                                         | `30`    |
-| `hideDefaultFilters(bool $hide = true)` | Hide inline / dropdown / flyout filters so the builder is the only filtering UI. Pills stay visible.    | `false` |
-| `only(array $fields)`                   | Restrict which `filters()` columns appear (empty = all). Matches field or column.                       | `[]`    |
-| `except(array $fields)`                 | Hide specific `filters()` columns from the builder.                                                     | `[]`    |
-| `persist(bool $persist = true)`         | Persist applied conditions across requests.                                                             | `false` |
-| `title(string $title)`                  | Header button title.                                                                                    | —       |
-| `icon(string $icon)`                    | Header button icon.                                                                                     | —       |
-
-```php [app/Livewire/ProductTable.php]
-public function setUp(): array
-{
-    return [
         PowerGrid::filterBuilder()
             ->match('or')
             ->maxConditions(10)
             ->only(['name', 'price', 'created_at'])
             ->hideDefaultFilters()
+            ->persist()
             ->title('Filter')
             ->icon('funnel'),
     ];
 }
 ```
 
-## Before Query Hook
+| Method | Description | Default |
+| --- | --- | --- |
+| `match('and' \| 'or')` | Default connector when the modal opens | `and` |
+| `maxConditions(int $max)` | Maximum number of stacked conditions | `30` |
+| `hideDefaultFilters(bool $hide = true)` | Hide inline/dropdown/flyout UI (pills stay visible) | `false` |
+| `only(array $fields)` / `except(array $fields)` | Restrict or exclude `filters()` fields | `[]` |
+| `persist(bool $persist = true)` | Save conditions independently across requests | `false` |
+| `title(string $title)` / `icon(string $icon)` | Header button label and icon | — |
 
-Override `beforeFilterBuilderApply()` to run right before the builder applies conditions. It receives the query (or collection) plus the validated `{ match, rows }` payload. Return the (optionally modified) query.
+## Hooks, Validation & Persistence
 
-```php [app/Livewire/ProductTable.php]
-public function beforeFilterBuilderApply(mixed $query, array $conditions): mixed
-{
-    logger()->info('Filter Builder applied', $conditions);
-
-    return $query->where('tenant_id', auth()->user()->tenant_id);
-}
-```
-
-The `$conditions` shape:
-
-```php [app/Livewire/ProductTable.php]
-[
-    'match' => 'and',
-    'rows' => [
-        ['column' => 'name', 'operator' => 'contains', 'value' => 'a', 'value2' => '', 'boolean' => 'and'],
-    ],
-]
-```
-
-`boolean` on each row after the first is the AND / OR connector used in the query. The hook fires only when there is at least one applied condition.
-
-## Validating Before Apply
-
-Override `validateFilterBuilder()` to reject a submission. Throw to keep the previous state. Conditions have already been validated against your `filters()` allowlist.
+- **`beforeFilterBuilderApply($query, array $conditions)`:** runs right before conditions apply (`$conditions` holds `match` and `rows` with `column`, `operator`, `value`, `value2`, `boolean`).
+- **`validateFilterBuilder(array $conditions)`:** throw an exception to reject invalid submissions and keep the previous state.
+- **Persistence:** stored alongside regular filters when `$this->persist(['filters'])` is enabled, or standalone via `PowerGrid::filterBuilder()->persist()`. See [Persist State](/powergrid/performance-and-look/persist-state).
 
 ```php [app/Livewire/ProductTable.php]
 public function validateFilterBuilder(array $conditions): void
@@ -123,33 +61,3 @@ public function validateFilterBuilder(array $conditions): void
     }
 }
 ```
-
-## Persistence
-
-The builder uses the same persist driver as the rest of PowerGrid (`cookies`, `session`, or `cache`). Builder conditions are stored with regular filters when `'filters'` is persisted, or on their own via `PowerGrid::filterBuilder()->persist()`.
-
-```php [app/Livewire/ProductTable.php]
-public function setUp(): array
-{
-    $this->persist(['filters']);
-
-    return [
-        PowerGrid::filterBuilder(),
-    ];
-}
-```
-
-Builder only:
-
-```php [app/Livewire/ProductTable.php]
-public function setUp(): array
-{
-    return [
-        PowerGrid::filterBuilder()->persist(),
-    ];
-}
-```
-
-When only the builder is persisted, its enabled-filter pills are rebuilt from the restored conditions.
-
-See [Persist State](/powergrid/performance-and-look/persist-state).
