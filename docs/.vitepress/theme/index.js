@@ -1,6 +1,7 @@
 import DefaultTheme from 'vitepress/theme'
 import Layout from './Layout.vue'
 import ColumnPreview from './components/ColumnPreview.vue'
+import DetailRowPreview from './components/DetailRowPreview.vue'
 import LandingPage from './components/LandingPage.vue'
 import TablePreview from './components/TablePreview.vue'
 import './custom.css'
@@ -10,6 +11,7 @@ export default {
   Layout,
   enhanceApp({ app }) {
     app.component('ColumnPreview', ColumnPreview)
+    app.component('DetailRowPreview', DetailRowPreview)
     app.component('LandingPage', LandingPage)
     app.component('TablePreview', TablePreview)
   },
