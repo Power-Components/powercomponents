@@ -377,24 +377,28 @@ async function copyInstall() {
       </div>
     </section>
 
-    <!-- 6. STACK STRIP + MAINTAINERS -->
-    <section class="pc-section pc-bottom-grid" aria-label="Compatibility and maintainers">
-      <div class="pc-specs-strip">
-        <div><span>PHP</span><strong>8.3+</strong></div>
-        <div><span>Laravel</span><strong>12 &amp; 13</strong></div>
-        <div><span>Livewire</span><strong>4.0+</strong></div>
-        <div><span>CSS</span><strong>Tailwind 4</strong></div>
-        <div><span>License</span><strong>MIT</strong></div>
-      </div>
-
-      <div class="pc-sponsors-bar">
-        <div class="pc-sponsors-meta">
-          <span class="pc-mono-kicker">Open source</span>
-          <p>
-            Maintained by <a href="https://github.com/luanfreitasdev" target="_blank" rel="noopener">Luan Freitas</a>,
+    <!-- 6. COMPATIBILITY & COMMUNITY FOOTER CARD -->
+    <section class="pc-section" aria-label="Compatibility and open source">
+      <div class="pc-bottom-card" data-reveal>
+        <div class="pc-bottom-info">
+          <div class="pc-bottom-pills">
+            <span>PHP <strong>8.3+</strong></span>
+            <span>Laravel <strong>12 &amp; 13</strong></span>
+            <span>Livewire <strong>4.0+</strong></span>
+            <span>Inertia <strong>React / Vue</strong></span>
+            <span>License <strong>MIT</strong></span>
+          </div>
+          <p class="pc-bottom-maintainers">
+            Open source &amp; maintained by
+            <a href="https://github.com/luanfreitasdev" target="_blank" rel="noopener">Luan Freitas</a>,
             <a href="https://github.com/dansysanalyst" target="_blank" rel="noopener">@DanSysAnalyst</a>
-            and 100+ contributors.
+            and <a href="https://github.com/Power-Components/livewire-powergrid/graphs/contributors" target="_blank" rel="noopener">100+ contributors</a>.
           </p>
+        </div>
+
+        <div class="pc-bottom-actions">
+          <a class="pc-btn pc-btn-primary" href="/how-it-fits">Read architecture</a>
+          <a class="pc-btn pc-btn-ghost" href="https://github.com/Power-Components" target="_blank" rel="noopener">GitHub ↗</a>
         </div>
       </div>
     </section>
@@ -1106,72 +1110,73 @@ async function copyInstall() {
   box-shadow: var(--pc-card-ring);
 }
 
-/* ---------- Bottom Specs & Sponsors ---------- */
-.pc-bottom-grid {
-  display: grid;
-  gap: 20px;
-}
-
-.pc-specs-strip {
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  border: 1px solid var(--vp-c-divider);
-  border-radius: 12px;
-  background: var(--vp-c-bg-alt);
-  overflow: hidden;
-}
-
-@media (max-width: 720px) {
-  .pc-specs-strip {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-.pc-specs-strip > div {
-  padding: 14px 16px;
-  border-right: 1px solid var(--vp-c-divider);
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-
-.pc-specs-strip > div:last-child {
-  border-right: 0;
-}
-
-.pc-specs-strip span {
-  font-family: var(--vp-font-family-mono);
-  font-size: 11px;
-  color: var(--vp-c-text-3);
-}
-
-.pc-specs-strip strong {
-  font-size: 15px;
-  color: var(--vp-c-text-1);
-}
-
-.pc-sponsors-bar {
+/* ---------- Bottom Compatibility & Open Source Card ---------- */
+.pc-bottom-card {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 20px;
-  padding: 20px 24px;
-  border: 1px solid var(--vp-c-divider);
-  border-radius: 12px;
-  background: var(--vp-c-bg-alt);
+  gap: 24px;
+  padding: 22px 24px;
+  border-radius: var(--pc-radius);
+  background: var(--pc-card-bg);
+  box-shadow: var(--pc-card-ring);
 }
 
-.pc-sponsors-meta p {
-  margin: 4px 0 0;
+.pc-bottom-info {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+}
+
+.pc-bottom-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.pc-bottom-pills span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 7px;
+  border: 1px solid var(--vp-c-divider);
+  background: var(--pc-inset-bg);
+  font-family: var(--vp-font-family-mono);
+  font-size: 11.5px;
+  color: var(--vp-c-text-3);
+}
+
+.pc-bottom-pills strong {
+  color: var(--vp-c-text-1);
+  font-weight: 600;
+}
+
+.pc-bottom-maintainers {
+  margin: 0;
   font-size: 13.5px;
+  line-height: 1.5;
   color: var(--vp-c-text-2);
 }
 
-.pc-sponsors-meta a {
+.pc-bottom-maintainers a {
   color: var(--vp-c-text-1);
+  font-weight: 500;
   text-decoration: underline;
   text-decoration-color: var(--vp-c-divider);
+  text-underline-offset: 3px;
+}
+
+.pc-bottom-maintainers a:hover {
+  text-decoration-color: var(--vp-c-brand-3);
+}
+
+.pc-bottom-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
 }
 
 @media (max-width: 600px) {
@@ -1213,8 +1218,6 @@ async function copyInstall() {
 .pc-workbench,
 .pc-cell,
 .pc-bench-card,
-.pc-specs-strip,
-.pc-sponsors-bar,
 .pc-flow-list > div,
 .pc-install-bar,
 .pc-btn-ghost,
@@ -1225,9 +1228,7 @@ async function copyInstall() {
 }
 
 .pc-workbench,
-.pc-cell,
-.pc-specs-strip,
-.pc-sponsors-bar {
+.pc-cell {
   border-radius: var(--pc-radius);
 }
 
