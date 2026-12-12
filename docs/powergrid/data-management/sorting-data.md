@@ -1,118 +1,46 @@
 ---
 title: Sorting Data
-description: Enable column sorting, custom sort callbacks, natural order, and multi-column sort.
+description: Enable column sorting, default sort order, custom callbacks, natural alphanumeric sorting, and multi-column sorting.
 ---
 
 # Sorting Data
 
 [[toc]]
 
-## Introduction
+Chain `sortable()` onto columns to let users sort by clicking column headers.
 
-Users sort by clicking a column header. Enable that control with `sortable()`. Set the initial field and direction on the component. Custom order uses `sortUsing()`.
+<DataManagementPreview demo="sorting" />
 
-## Sortable columns
+## Basic & Default Sort
+
+Pass `$dataField` for [custom fields and relationships](/powergrid/table-structure/columns#sortable-column), and set initial `$sortField` / `$sortDirection` (`'id'` and `'asc'` by default):
 
 ```php [app/Livewire/ProductTable.php]
-use PowerComponents\LivewirePowerGrid\Column;
+public string $sortField = 'name';
+public string $sortDirection = 'desc';
 
 public function columns(): array
 {
     return [
-        Column::make('Product name', 'name')
-            ->sortable(),
-
-        Column::make('Category', 'category_name', 'categories.name')
-            ->sortable(),
+        Column::make('Product name', 'name')->sortable(),
+        Column::make('Category', 'category_name', 'categories.name')->sortable(),
     ];
 }
 ```
 
-Pass `$dataField` for custom fields and joined relationships. See [Sortable Column](/powergrid/table-structure/columns#sortable-column).
+## Custom Sort & Natural Sort {#natural-sorting-string-as-number}
 
-## Default field and direction
+- **`sortUsing()`** enables sorting and runs a custom callback (receives `$query` or `Collection`, plus `'asc'|'desc'` — Collections must return the sorted collection).
+- **`naturalSort(true)`** enables sorting in natural alphanumeric order (`img1.png, img2.png, img10.png` instead of `img1.png, img10.png, img2.png`). Pass a second argument to qualify the table name.
 
-Declare `$sortField` and `$sortDirection` (`asc` / `desc`):
-
-```php [app/Livewire/ProductTable.php]
-use PowerComponents\LivewirePowerGrid\PowerGridComponent;
-
-class ProductTable extends PowerGridComponent
-{
-    public string $sortField = 'name'; // [!code ++:3]
-
-    public string $sortDirection = 'desc';
-}
-```
-
-Defaults are `id` and `asc`.
-
-## Custom sort
-
-`sortUsing()` enables sort on the column and runs your callback instead of a plain `orderBy`.
-
-For Eloquent / Query Builder, the callback receives the query and `'asc'` or `'desc'`:
-
-```php [app/Livewire/ProductTable.php]
-use PowerComponents\LivewirePowerGrid\Column;
-use Illuminate\Database\Eloquent\Builder;
-
-Column::make('Name', 'name')
-    ->sortUsing(function (Builder $query, string $direction) {
-        $query->orderByRaw('LENGTH(name) '.$direction);
-    }),
-```
-
-For a Collection datasource, the callback receives the collection and must return it:
-
-```php [app/Livewire/ProductTable.php]
-use Illuminate\Support\Collection;
-use PowerComponents\LivewirePowerGrid\Column;
-
+```php
 Column::make('Price', 'price')
-    ->sortUsing(function (Collection $collection, string $direction) {
-        return $collection->sortBy(
-            fn ($item) => round(data_get($item, 'price') / 50) * 50,
-            SORT_REGULAR,
-            $direction === 'desc',
-        );
-    }),
+    ->sortUsing(fn (Builder $q, string $dir) => $q->orderByRaw("price IS NULL, price {$dir}")),
+
+Column::make('Image', 'image')
+    ->naturalSort(true),
 ```
 
-## Natural sorting (string as number)
+## Multi-Column Sorting
 
-Sort alphanumeric strings in natural order, like PHP [`natsort()`](https://www.php.net/manual/en/function.natsort.php).
-
-| Type     | Example                                  |
-| -------- | ---------------------------------------- |
-| Standard | img1.png, img10.png, img12.png, img2.png |
-| Natural  | img1.png, img2.png, img10.png, img12.png |
-
-`naturalSort(true)` also enables the column as sortable. Optional second argument qualifies the column by table name.
-
-```php [app/Livewire/ProductTable.php]
-use PowerComponents\LivewirePowerGrid\Column;
-
-public function columns(): array
-{
-    return [
-        Column::make('Image', 'image')
-            ->naturalSort(true), // [!code ++]
-    ];
-}
-```
-
-## Multi-column sorting
-
-Set `$multiSort` to `true` to keep several columns in `$sortArray`. Clicking a sorted column cycles `asc` → `desc` → removed.
-
-```php [app/Livewire/ProductTable.php]
-use PowerComponents\LivewirePowerGrid\PowerGridComponent;
-
-class ProductTable extends PowerGridComponent
-{
-    public bool $multiSort = true; // [!code ++]
-}
-```
-
-Each click on a sortable header sets `multiSort` to whether `Shift` is held. `Shift`+click adds the column to the multi-sort; a plain click switches back to single-column sort, even when `$multiSort` is declared `true`.
+Set `public bool $multiSort = true;` to keep multiple columns in `$sortArray` (`asc` → `desc` → removed). Even when `$multiSort` is `false`, holding <kbd>Shift</kbd> while clicking a header adds that column to `$sortArray`; a plain click returns to single-column sorting.
