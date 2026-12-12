@@ -1,91 +1,19 @@
 ---
 title: Conditional Rules
-description: Make important data stand out automatically. Apply custom styles, colors, or hide buttons dynamically based on the data values in each row.
+description: Apply server-side conditional styles, visibility, disabled states, and overrides per row, button, checkbox, radio, or toggleable cell.
 ---
 
 # Conditional Action Rules
 
 [[toc]]
 
-Use Action Rules to change a row, button, checkbox, radio, toggle switch, or detail toggle when a condition matches. Register them in `actionRules()`. Rules run on the server while PowerGrid renders the rows.
+Use `actionRules()` to dynamically style, hide, disable, or customize rows, row buttons, checkboxes, radios, toggle switches, and detail toggles based on row or loop state.
 
-## Defining Action Rules
+<TableStructurePreview demo="conditional-rules" />
 
-A Rule targets one element: [rows](/powergrid/table-structure/rows), [buttons](/powergrid/performance-and-look/buttons), [checkboxes](/powergrid/table-structure/rows#checkboxes), or [radios](/powergrid/table-structure/rows#radio-buttons). Start with `Rule::button()`, `Rule::rows()`, `Rule::checkbox()`, or `Rule::radio()`, then chain one condition and one or more [modifiers](#modifiers).
+## Defining Rules
 
-Each Rule accepts **one** condition: `when()`, or on `Rule::rows()` also `loop()`, `firstOnPage()`, `lastOnPage()`, or `alternating()`. Combining two conditions on the same Rule throws `InvalidArgumentException`. A Rule with no condition never applies.
-
-`actionRules()` may receive the current `$row`. Closures passed to `when()` always receive it.
-
-In the example below:
-
-- The **Order** button text and style change when the product price is below 100.
-- The **Order** button is hidden when the product is out of stock.
-- Checkboxes are hidden when the product is out of stock.
-- The row background changes when the product is out of stock.
-
-```php [app/Livewire/ProductTable.php]
-use PowerComponents\LivewirePowerGrid\PowerGridComponent;
-use PowerComponents\LivewirePowerGrid\Facades\Rule; // [!code ++]
-
-class ProductTable extends PowerGridComponent
-{
-    public function actionRules(): array // [!code ++:21]
-    {
-        return [
-            Rule::button('order-product')
-                ->when(fn ($product) => $product->price < 100)
-                ->slot('Order NOW! 🔥')
-                ->setAttribute('class', '!bg-orange-400'),
-
-            Rule::button('order-product')
-                ->when(fn ($product) => $product->in_stock === false)
-                ->hide(),
-
-            Rule::checkbox()
-                ->when(fn ($product) => $product->in_stock === false)
-                ->hide(),
-
-            Rule::rows()
-                ->when(fn ($product) => $product->in_stock === false)
-                ->setAttribute('class', '!bg-red-200'),
-        ];
-    }
-}
-```
-
-`actionRules()` applies to **row** buttons, not [header](/powergrid/table-structure/header-and-footer) buttons. Hide a header button with [`Button::can()`](/powergrid/performance-and-look/buttons#can).
-
-## Modifiers
-
-Modifiers run when the Rule condition is true.
-
-[[sub-toc]]
-
-### disable()
-
-Disables the target (buttons, checkboxes, and radios). On a button this sets the HTML `disabled` attribute. Disabled checkboxes are skipped by "select all".
-
-```php [app/Livewire/ProductTable.php]
-use PowerComponents\LivewirePowerGrid\Facades\Rule;
-
-Rule::button('order-product')
-    ->when(fn ($product) => $product->in_stock === false)
-    ->disable(),
-```
-
-### dispatch()
-
-Sets the Livewire event dispatched by a **button** (`wire:click="$dispatch(...)"`). Parameters are JSON-encoded as you pass them — use `$row` for row values.
-
-| Parameter       | Description   |
-| --------------- | ------------- |
-| (string) $event | Name of event |
-| (array) $params | Parameters    |
-
-::: tip
-See [Dispatch](https://livewire.laravel.com/docs/events#dispatching-events) in the Livewire documentation.
-:::
+Each Rule targets one element (`Rule::button($name)`, `Rule::rows()`, `Rule::checkbox()`, `Rule::radio()`, `Rule::toggleable($field)`), takes **one** condition (`when()` — or `loop()`, `firstOnPage()`, `lastOnPage()`, `alternating()` on `Rule::rows()`), and chains one or more modifiers:
 
 ```php [app/Livewire/ProductTable.php]
 use PowerComponents\LivewirePowerGrid\Facades\Rule;
@@ -94,194 +22,64 @@ public function actionRules($row): array
 {
     return [
         Rule::button('order-product')
-            ->when(fn ($product) => $product->is_spicy === true)
-            ->dispatch('showSpiceAlert', ['id' => $row->id]),
-    ];
-}
-```
+            ->when(fn ($p) => $p->price < 100)
+            ->slot('Order NOW!')
+            ->setAttribute('class', '!bg-amber-400'),
 
-### hide()
-
-Hides the target (buttons, checkboxes, and radios). Hidden checkboxes are also skipped by "select all".
-
-```php [app/Livewire/ProductTable.php]
-use PowerComponents\LivewirePowerGrid\Facades\Rule;
-
-Rule::checkbox()
-    ->when(fn ($product) => $product->in_stock === false)
-    ->hide(),
-```
-
-### hideToggleable()
-
-Hides every [Toggleable](/powergrid/data-management/editing-data#toggleable) switch on the row and shows the Yes/No labels instead. See also [showToggleable()](#showtoggleable) and [Toggleable column](#toggleable-column).
-
-```php [app/Livewire/ProductTable.php]
-use PowerComponents\LivewirePowerGrid\Facades\Rule;
-
-Rule::rows()
-    ->when(fn ($product) => $product->trashed())
-    ->hideToggleable(),
-```
-
-### showToggleable()
-
-Shows every [Toggleable](/powergrid/data-management/editing-data#toggleable) switch on the row. See also [hideToggleable()](#hidetoggleable).
-
-```php [app/Livewire/ProductTable.php]
-use PowerComponents\LivewirePowerGrid\Facades\Rule;
-
-Rule::rows()
-    ->when(fn ($product) => ! $product->trashed())
-    ->showToggleable(),
-```
-
-### loop()
-
-A condition (not a modifier) for `Rule::rows()`: tests the current page's loop (`index`, `first`, `last`, `even`, `odd`, …) instead of the row. Same one-condition limit as `when()`.
-
-Shortcuts: `firstOnPage()`, `lastOnPage()`, and `alternating()` (even rows).
-
-```php [app/Livewire/ProductTable.php]
-use PowerComponents\LivewirePowerGrid\Facades\Rule;
-
-Rule::rows()
-    ->loop(fn ($loop) => $loop->index % 2)
-    ->setAttribute('class', '!bg-gunmetal-100'),
-
-Rule::rows()
-    ->alternating()
-    ->setAttribute('class', '!bg-gunmetal-100'),
-```
-
-### slot()
-
-Replaces the button caption.
-
-| Parameter      |
-| -------------- |
-| (string) $slot |
-
-```php [app/Livewire/ProductTable.php]
-use PowerComponents\LivewirePowerGrid\Facades\Rule;
-
-Rule::button('order-product')
-    ->when(fn ($product) => $product->on_sale === true)
-    ->slot('Order 💰 ON SALE 💰'),
-```
-
-### setAttribute()
-
-Sets an HTML attribute on the target.
-
-On **buttons**, you may chain several `setAttribute()` calls. On **rows**, each call replaces the previous one — use a second `Rule::rows()` for another attribute.
-
-| Parameter           | Description                               |
-| ------------------- | ----------------------------------------- |
-| (string) $attribute | HTML attribute (class, id, x-on:click …)  |
-| (string) $value     | Attribute value                           |
-
-```php [app/Livewire/ProductTable.php]
-use PowerComponents\LivewirePowerGrid\Facades\Rule;
-
-Rule::rows()
-    ->when(fn ($product) => $product->in_stock === false)
-    ->setAttribute('class', '!bg-red-200'),
-
-Rule::button('order-product')
-    ->when(fn ($product) => $product->in_stock === false)
-    ->setAttribute('class', '!bg-red-200')
-    ->setAttribute('title', 'Out of stock'),
-```
-
-### bladeComponent()
-
-Replaces the button with a Blade component. Pass concrete values (use `$row`); field-name placeholders are not interpolated.
-
-| Parameter           | Description                 |
-| ------------------- | --------------------------- |
-| (string) $component | View component path (Blade) |
-| (array) $params     | Component attributes        |
-
-```php [app/Livewire/ProductTable.php]
-use PowerComponents\LivewirePowerGrid\Facades\Rule;
-
-public function actionRules($row): array
-{
-    return [
         Rule::button('order-product')
-            ->when(fn ($product) => $product->in_stock === false)
-            ->bladeComponent('another-custom-button', ['productId' => $row->id]),
+            ->when(fn ($p) => $p->in_stock === false)
+            ->hide(),
+
+        Rule::checkbox()
+            ->when(fn ($p) => $p->in_stock === false)
+            ->hide(),
+
+        Rule::rows()
+            ->when(fn ($p) => $p->in_stock === false)
+            ->setAttribute('class', '!bg-red-50'),
     ];
 }
 ```
 
-### hideToggleDetail() / showToggleDetail()
+- Combining two conditions on the same Rule throws `InvalidArgumentException`.
+- `actionRules()` only applies to **row** buttons. Hide header buttons with [`Button::can()`](/powergrid/performance-and-look/buttons#can).
 
-Hides or shows the [Detail Row](/powergrid/table-structure/detail-row) collapse icon on the row.
+## Modifiers {#modifiers}
 
-```php [app/Livewire/ProductTable.php]
-use PowerComponents\LivewirePowerGrid\Facades\Rule;
+| Target | Modifier | Effect |
+| --- | --- | --- |
+| `button`, `checkbox`, `radio`, `toggleable` | `hide()` / `disable()` | Hides or disables the element (skipped by "Select all") |
+| `button` | `slot(string $text)` | Replaces button label |
+| `button` | `dispatch(string $event, array $params)` | Sets `wire:click="$dispatch(...)"` |
+| `button` | `bladeComponent(string $view, array $params)` | Replaces button with a Blade component |
+| `button`, `rows`, `checkbox`, `radio` | `setAttribute(string $attr, string $val)` | Sets HTML attribute (stackable on buttons; use separate `Rule::rows()` for multiple row attributes) |
+| `rows` | `hideToggleable()` / `showToggleable()` {#hidetoggleable} | Shows or hides [Toggleable](/powergrid/data-management/editing-data#toggleable) switches on the row |
+| `rows` | `disableEditOnClick()` / `enableEditOnClick()` | Enables or disables [Edit On Click](/powergrid/data-management/editing-data#edit-on-click) on the row |
+| `rows` | `hideToggleDetail()` / `showToggleDetail()` | Shows or hides the [Detail Row](/powergrid/table-structure/detail-row) icon |
+| `rows` | `detailView(string $view, array $options)` {#detailview} | Overrides the Detail Row view and options for matching rows |
 
+<a id="showtoggleable"></a>
+
+### Loop Conditions & Targeted Helpers {#toggleable-column}
+
+```php
+// Style alternating rows on the current page
 Rule::rows()
-    ->when(fn ($product) => $product->trashed())
-    ->hideToggleDetail(),
-```
+    ->alternating() // or firstOnPage(), lastOnPage(), loop(fn ($loop) => $loop->index % 2)
+    ->setAttribute('class', '!bg-zinc-50');
 
-### disableEditOnClick() / enableEditOnClick()
-
-Disables or enables every [Edit On Click](/powergrid/data-management/editing-data#edit-on-click) cell on the row.
-
-```php [app/Livewire/ProductTable.php]
-use PowerComponents\LivewirePowerGrid\Facades\Rule;
-
-Rule::rows()
-    ->when(fn ($product) => $product->trashed())
-    ->disableEditOnClick(),
-```
-
-### detailView()
-
-Overrides the [Detail Row](/powergrid/table-structure/detail-row) view and options for the matching row.
-
-```php [app/Livewire/ProductTable.php]
-use PowerComponents\LivewirePowerGrid\Facades\Rule;
-
-Rule::rows()
-    ->when(fn ($product) => $product->has_extras)
-    ->detailView('components.product-detail', ['showCalories' => true]),
-```
-
-## Toggleable column
-
-Hide or show a **single** Toggleable column. `Rule::rows()->hideToggleable()` still hides every switch on the row.
-
-```php [app/Livewire/ProductTable.php]
-use PowerComponents\LivewirePowerGrid\Facades\Rule;
-
+// Hide a single toggleable column (use ->show() to reveal)
 Rule::toggleable('in_stock')
-    ->when(fn ($product) => $product->trashed())
-    ->hide(),
-```
+    ->when(fn ($p) => $p->trashed())
+    ->hide();
 
-`show()` is the counterpart.
-
-## Radio
-
-Same modifiers as checkboxes: `hide()`, `disable()`, `setAttribute()`.
-
-```php [app/Livewire/ProductTable.php]
-use PowerComponents\LivewirePowerGrid\Facades\Rule;
-
+// Disable radio buttons for unavailable rows
 Rule::radio()
-    ->when(fn ($product) => $product->in_stock === false)
-    ->disable(),
+    ->when(fn ($p) => ! $p->in_stock)
+    ->disable();
 ```
 
-## Applying Conditional Data Formatting
+## Performance & Formatting
 
-To change how a **value** is displayed (currency, labels, HTML), use [Custom Fields](/powergrid/data-management/formatting-data#transforming-data) rather than Action Rules.
-
-## Performance
-
-Rules run on the server for each row. For heavy per-row markup, prefer [Actions From Blade View](/powergrid/table-structure/row-buttons#actions-from-blade-view) or [`Button::can()`](/powergrid/performance-and-look/buttons#can) / [`Button::view()`](/powergrid/table-structure/row-buttons#custom-button-view) instead of stacking many rules.
+- To format cell **values** (currency, labels, HTML), use [Custom Fields](/powergrid/data-management/formatting-data#transforming-data) instead of Action Rules.
+- For heavy per-row button markup, prefer [`actionsFromView()`](/powergrid/table-structure/row-buttons#actions-from-blade-view), [`Button::can()`](/powergrid/performance-and-look/buttons#can), or [`Button::view()`](/powergrid/table-structure/row-buttons#custom-button-view).
