@@ -4,6 +4,7 @@ import ColumnPreview from './components/ColumnPreview.vue'
 import DetailRowPreview from './components/DetailRowPreview.vue'
 import LandingPage from './components/LandingPage.vue'
 import TablePreview from './components/TablePreview.vue'
+import TableStructurePreview from './components/TableStructurePreview.vue'
 import './custom.css'
 
 export default {
@@ -14,5 +15,6 @@ export default {
     app.component('DetailRowPreview', DetailRowPreview)
     app.component('LandingPage', LandingPage)
     app.component('TablePreview', TablePreview)
+    app.component('TableStructurePreview', TableStructurePreview)
   },
 }
