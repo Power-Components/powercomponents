@@ -1,114 +1,51 @@
 ---
 title: Searching Data
-description: Configure header search across columns, JSON, raw SQL, relationships, Scout, and custom handlers.
+description: Configure header search across columns, raw SQL, JSON, relationships, Power Search tokens, Laravel Scout, and custom handlers.
 ---
 
 # Searching Data
 
 [[toc]]
 
-## Introduction
+Header search filters rows across columns marked [`searchable()`](/powergrid/table-structure/columns#searchable-column). Enable the input via [`PowerGrid::header()->showSearchInput()`](/powergrid/table-structure/header-and-footer#search-input).
 
-Header search filters rows across columns marked `searchable()`. Enable the input in [Header Elements - Search Input](/powergrid/table-structure/header-and-footer#search-input). Column filters are separate; see [Filters](/powergrid/table-structure/filters).
+<DataManagementPreview demo="searching" />
 
-The default LIKE search uses only `searchable()` columns from the server-declared `columns()` method. `searchableRaw()` and `searchableJson()` add extra `orWhereRaw` clauses when the search box is filled.
-
-## Searchable columns
+## Searchable Columns, Raw SQL & JSON
 
 ```php [app/Livewire/ProductTable.php]
-use PowerComponents\LivewirePowerGrid\Column;
-
 public function columns(): array
 {
     return [
-        Column::make('Product name', 'name')
-            ->searchable(),
+        Column::make('Name', 'name')->searchable(),
 
-        Column::make('Category', 'category_name', 'categories.name')
-            ->searchable(),
+        // Always pass $dataField for custom fields and joined columns
+        Column::make('Category', 'category_name', 'categories.name')->searchable(),
+
+        // Raw SQL LIKE (? receives %{search}%)
+        Column::make('Produced', 'produced_at_formatted', 'produced_at')
+            ->searchableRaw('DATE_FORMAT(products.produced_at, "%d/%m/%Y") like ?'),
+
+        // Case-insensitive LIKE on JSON columns (SQLite / MySQL / PostgreSQL)
+        Column::make('Additional', 'additional')->searchableJson('products'),
     ];
 }
 ```
 
-Pass `$dataField` for custom fields and joined relationships so the query hits a real column. See [Searchable Column](/powergrid/table-structure/columns#searchable-column).
+## Before Search Hook {#before-search-hook}
 
-## Raw SQL search
-
-Use `searchableRaw()` when the displayed value does not match the stored column (dates, formatted numbers). The SQL is applied as `orWhereRaw` with a `LIKE` binding of `%{search}%`. `beforeSearch` still runs on the term.
+Transform the search term per field before the query runs (useful for phone masks, formatted currency, or boolean words). A StudlyCase `beforeSearch{Field}()` method takes precedence over `beforeSearch($field, $search)`:
 
 ```php [app/Livewire/ProductTable.php]
-Column::make('Production date', 'produced_at_formatted', 'produced_at')
-    ->searchableRaw('DATE_FORMAT(products.produced_at, "%d/%m/%Y") like ?'),
-```
-
-## JSON search
-
-`searchableJson($tableName)` lowercases the JSON column and runs `LIKE`. Supported for SQLite and MySQL.
-
-```php [app/Livewire/ProductTable.php]
-Column::make('Additional', 'additional')
-    ->searchableJson('products'),
-```
-
-`$tableName` is quoted into `LOWER("table"."field")` (PostgreSQL) or `LOWER(\`table\`.\`field\`)` (other drivers). Pass `''` to omit the table prefix.
-
-## Before search hook
-
-Intercept the search string before the query. Useful for currency, booleans, and phone numbers.
-
-```php [app/Livewire/ProductTable.php]
-use PowerComponents\LivewirePowerGrid\PowerGridComponent;
-
-class ProductTable extends PowerGridComponent
+public function beforeSearchPhone(string $search): string
 {
-    public function beforeSearch(?string $field = null, ?string $search = null) // [!code ++:9]
-    {
-        if ($field === 'phone') {
-            return str($search)->replaceMatches('/[^0-9]+/', '')->toString();
-        }
-
-        return $search;
-    }
+    return str($search)->replaceMatches('/[^0-9]+/', '')->toString();
 }
-```
 
-A per-field method named `beforeSearch` + field in StudlyCase takes precedence. Example: field `phone` → `beforeSearchPhone()`:
-
-```php [app/Livewire/ProductTable.php]
-use PowerComponents\LivewirePowerGrid\PowerGridComponent;
-
-class ProductTable extends PowerGridComponent
+public function beforeSearch(?string $field = null, ?string $search = null): ?string
 {
-    public function beforeSearchPhone($search): string // [!code ++:4]
-    {
-        return str($search)->replaceMatches('/[^0-9]+/', '')->toString();
-    }
-}
-```
-
-### Currency
-
-```php [app/Livewire/ProductTable.php]
-public function beforeSearch(?string $field = null, ?string $search = null)
-{
-    if ($field === 'price') { // [!code ++:6]
-        $parsedCurrency = (new \NumberFormatter('pt-PT', \NumberFormatter::CURRENCY))
-            ->parse(preg_replace('/\s+/', "\u{A0}", $search));
-
-        return $parsedCurrency == false ? floatval($search) : $parsedCurrency;
-    }
-
-    return $search;
-}
-```
-
-### Boolean
-
-```php [app/Livewire/ProductTable.php]
-public function beforeSearch(?string $field = null, ?string $search = null)
-{
-    if ($field === 'in_stock') { // [!code ++:7]
-        return match (strtolower(trim($search))) {
+    if ($field === 'in_stock') {
+        return match (strtolower(trim((string) $search))) {
             'yes' => '1',
             'no' => '0',
             default => $search,
@@ -119,157 +56,62 @@ public function beforeSearch(?string $field = null, ?string $search = null)
 }
 ```
 
-### Date
-
-Use [`searchableRaw()`](#raw-sql-search).
-
-### Enum
+### Enums {#enum}
 
 Header search does not match Enum labels. Use a [Filter Enum Select](/powergrid/table-structure/filters#enum-select-filter).
 
-## Searching with relationships
+## Searching Relationships {#searching-with-relationships}
 
-Return an associative array from `relationSearch()`: `relation => columns`. Nested relations are nested arrays. Requires Eloquent relationships on the model.
+Return `relation => columns` from `relationSearch()` (nested arrays supported) to search Eloquent relationships without manual joins:
 
-```php [app/Livewire/ProductTable.php]
-use PowerComponents\LivewirePowerGrid\PowerGridComponent;
-
-class ProductTable extends PowerGridComponent
-{
-    public function relationSearch(): array
-    {
-        return [ // [!code highlight:2]
-            'kitchen' => [
-                'name',
-                'chef' => ['name'],
-            ],
-        ];
-    }
-}
-```
-
-## Power search
-
-Give a filter a search key with `searchKey()` and users can apply it straight from the search input, e.g. `pizza price:>20 -stock:false`. Tokens with a declared key run through that filter, including its custom `builder()` closure and relation. The rest of the term stays a normal header search.
-
-```php [app/Livewire/ProductTable.php]
-use PowerComponents\LivewirePowerGrid\Facades\Filter;
-
-public function filters(): array
+```php
+public function relationSearch(): array
 {
     return [
-        Filter::select('category_name', 'category_id')
-            ->dataSource(Category::all())
-            ->optionValue('id')
-            ->optionLabel('name')
-            ->searchKey('category'),
-
-        Filter::number('price')->searchKey('price'),
-
-        Filter::boolean('in_stock')->searchKey('stock'),
-
-        Filter::datepicker('created_at')->searchKey('created'),
-
-        Filter::inputText('name')->searchKey('name', ['name:pizza', '-name:"two words"']), // [!code highlight]
+        'kitchen' => [
+            'name',
+            'chef' => ['name'],
+        ],
     ];
 }
 ```
 
-| Syntax | Meaning | Filter types |
-|---|---|---|
-| `key:value` | Equals (input text: contains) | all |
-| `key:a,b` | Any of | all |
-| `key:>n` `key:>=n` `key:<n` `key:<=n` | Comparison | number, date, datetime |
-| `key:a..b`, `key:a..`, `key:..b` | Inclusive range, either side open | number, date, datetime |
-| `-key:value` | Exclude | all |
-| `key:"two words"` | Quoted value, read literally | all |
+## Power Search
 
-- Keys are case-insensitive and may contain letters, numbers, dots and underscores. `searchKey()` throws for anything else.
-- A date without a time covers its whole day.
-- A token with an unknown key, or a value the filter type cannot express (`stock:>1`), stays part of the text search.
-- One search applies at most 20 values across all its tokens (`key:a,b` counts two); a token past that limit stays part of the text search.
-- Works with Eloquent, Query Builder and Collection datasources. With [Laravel Scout](#laravel-scout) the whole term still goes to the engine.
+Chain `searchKey()` on any filter so users can type tokens like `pizza price:>20 -stock:false` directly in the search input. Matched tokens run through that filter's builder; remaining words run as normal global search.
 
-### Search help panel
-
-When at least one filter has a search key, a help button appears next to the search input. Its panel lists each key with clickable examples that are added to the search. Pass examples as the second argument of `searchKey()`; without them PowerGrid derives two from the filter type.
-
-The panel text comes from the `power_search.help` and `power_search.hint` translation keys. Restyle it with the `header.search_box.help_*` theme tokens: `helpWrapper`, `helpButton`, `helpPanel`, `helpHint`, `helpItem`, `helpKey` and `helpExample` on the [`searchBox()` builder](/powergrid/extending/custom-theme).
-
-## Laravel Scout
-
-If `datasource()` returns a `Laravel\Scout\Builder`, PowerGrid prepends the header search term to the Scout query (`"{search},{existingQuery}"`). Column `searchable()` is not used for that path; Scout uses the model's index.
-
-```php [app/Livewire/ProductTable.php]
-use Laravel\Scout\Builder as ScoutBuilder;
-use App\Models\Product;
-
-public function datasource(): ScoutBuilder
+```php
+public function filters(): array
 {
-    return Product::search();
+    return [
+        Filter::select('category_name', 'category_id')->dataSource(Category::all())->optionValue('id')->optionLabel('name')->searchKey('category'),
+        Filter::number('price')->searchKey('price'),
+        Filter::boolean('in_stock')->searchKey('stock'),
+        Filter::datepicker('created_at')->searchKey('created'),
+        Filter::inputText('name')->searchKey('name', ['name:pizza', '-name:"two words"']),
+    ];
 }
 ```
 
-## Custom search handler
+| Syntax | Meaning | Filter Types |
+| --- | --- | --- |
+| `key:value` / `key:a,b` | Equals (`contains` for text) / Any of | All |
+| `key:>n`, `key:>=n`, `key:<n`, `key:<=n` | Comparison | `number`, `date`, `datetime` |
+| `key:a..b`, `key:a..`, `key:..b` | Inclusive range (open sides allowed) | `number`, `date`, `datetime` |
+| `-key:value` | Exclude / negate | All |
+| `key:"two words"` | Quoted literal | All |
 
-Database header search is resolved from the container as `SearchHandlerContract`. Bind your own implementation in a service provider.
+- When any filter defines `searchKey()`, a `?` help panel appears beside the search box with clickable examples (customizable via `header.search_box.help_*` theme tokens).
+- Keys allow letters, numbers, dots, and underscores; at most 20 token values apply per search; unsupported operators stay in free text. Works on Eloquent, Query Builder, and Collections.
 
-```php [vendor/power-components/turbine/...]
-namespace PowerComponents\Turbine\DataSource\Processors\Database\Handlers;
+## Laravel Scout {#laravel-scout}
 
-use Illuminate\Database\Eloquent\Builder as EloquentBuilder;
-use Illuminate\Database\Query\Builder as QueryBuilder;
+Return `Product::search()` from `datasource()`. PowerGrid prepends the search term to the Scout query (`"{search},{existingQuery}"`) instead of using column `searchable()`.
 
-interface SearchHandlerContract
-{
-    public function apply(EloquentBuilder|QueryBuilder $query): EloquentBuilder|QueryBuilder;
-}
-```
+## Custom Search Handler
+
+Bind `PowerComponents\Turbine\DataSource\Processors\Database\Handlers\SearchHandlerContract` in `AppServiceProvider::register()` (or extend `SearchHandler`). Use `PowerSearch::for($this->component)->text` to read the free-text search term without Power Search tokens:
 
 ```php [app/Providers/AppServiceProvider.php]
-use PowerComponents\Turbine\DataSource\Processors\Database\Handlers\SearchHandlerContract;
-use App\Support\PowerGrid\Handlers\SearchHandler;
-
-public function register(): void
-{
-    $this->app->bind(SearchHandlerContract::class, function ($app, array $params) {
-        return new SearchHandler($params['component']);
-    });
-}
+$this->app->bind(SearchHandlerContract::class, fn ($app, array $params) => new SearchHandler($params['component']));
 ```
-
-`$params['component']` is the table (a Turbine `Context`; your `PowerGridComponent` implements it).
-
-```php [app/Support/PowerGrid/Handlers/SearchHandler.php]
-use Illuminate\Database\Eloquent\Builder as EloquentBuilder;
-use Illuminate\Database\Query\Builder as QueryBuilder;
-use PowerComponents\Turbine\Contracts\Context;
-use PowerComponents\Turbine\DataSource\Processors\Database\Handlers\SearchHandlerContract;
-use PowerComponents\Turbine\Support\PowerSearch;
-
-class SearchHandler implements SearchHandlerContract
-{
-    public function __construct(
-        protected readonly Context $component
-    ) {}
-
-    public function apply(EloquentBuilder|QueryBuilder $query): EloquentBuilder|QueryBuilder
-    {
-        // The term without the power search tokens (key:value), which run as filters.
-        $search = PowerSearch::for($this->component)->text;
-
-        if (empty($search)) {
-            return $query;
-        }
-
-        return $query->where(function ($q) use ($search) {
-            $q->where('name', 'like', "%{$search}%")
-              ->orWhere('email', 'like', "%{$search}%");
-        });
-    }
-}
-```
-
-::: tip
-The default `PowerComponents\Turbine\DataSource\Processors\Database\Handlers\SearchHandler` uses `protected` methods, so you can extend it instead of replacing it.
-:::
