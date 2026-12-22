@@ -35,6 +35,51 @@ public function actions($row): array
 
 - Use [`can()`](/powergrid/performance-and-look/buttons#can) (`bool` or closure) to hide a button on specific rows, or [Conditional Rules](/powergrid/table-structure/conditional-rules) for dynamic captions, attributes, and disabled states.
 
+## Grouping Buttons in a Menu {#action-groups}
+
+When a row has many actions, put the less used ones in a dropdown menu with `Button::group()`:
+
+```php [app/Livewire/ProductTable.php]
+use PowerComponents\LivewirePowerGrid\Button;
+
+public function actions($row): array
+{
+    return [
+        Button::add('edit')
+            ->slot('Edit')
+            ->route('products.edit', ['product' => $row->id]),
+
+        Button::group([
+            Button::add('duplicate')
+                ->slot('Duplicate')
+                ->dispatch('duplicate', ['id' => $row->id]),
+
+            Button::add('delete')
+                ->slot('Delete')
+                ->class('text-red-600')
+                ->confirm('Delete this product?', danger: true)
+                ->dispatch('delete', ['id' => $row->id]),
+        ]),
+    ];
+}
+```
+
+<TableStructurePreview demo="action-group" />
+
+The menu opens from a "⋮" button. Add a text or change the icon:
+
+```php
+Button::group([/* ... */])
+    ->label('More')
+    ->icon('icons.dots', ['class' => 'w-4 h-4']),
+```
+
+- Each button keeps its own `can()` and [Conditional Rules](/powergrid/table-structure/conditional-rules). Target the buttons by name; the group itself takes no rules.
+- When every button of a group is hidden, the row does not show the menu.
+- Groups work in `actions()`, not in `header()`.
+
+To restyle the menu, see [Row feature tokens](/powergrid/extending/custom-theme#row-feature-tokens).
+
 ## Custom Button & Cell Views
 
 ### Custom Button View {#custom-button-view}

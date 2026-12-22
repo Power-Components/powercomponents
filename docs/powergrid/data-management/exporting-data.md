@@ -49,7 +49,7 @@ Column::make('Name', 'name')->hidden()->visibleInExport(true),
 
 ## Queue Export & Progress UI
 
-For large datasets, offload full-table exports across Laravel batch workers (manual row selections always run synchronously):
+For large datasets, offload full-table exports across Laravel batch workers. Exporting selected rows always runs synchronously, even after [selecting every page](/powergrid/table-structure/bulk-actions#selecting-every-page), so prefer the full export for large tables:
 
 ```php [app/Livewire/ProductTable.php]
 PowerGrid::exportable('export')

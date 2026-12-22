@@ -102,6 +102,26 @@ Row and header actions render as Blade on the server. `window.pgActions` and `wi
 
 `PowerGrid::filterBuilder()` opens a modal where users compose AND / OR conditions from your `filters()` definitions. See [Filter Builder](/powergrid/table-structure/filter-builder).
 
+### Row Grouping
+
+`public string $groupBy = 'category_name'` shows rows under collapsible headers, one per value. See [Row Grouping](/powergrid/table-structure/row-grouping).
+
+### Clickable Rows
+
+`rowUrl()` returns the URL a row opens on click. See [Clickable Rows](/powergrid/table-structure/rows#clickable-rows).
+
+### Button Groups
+
+`Button::group()` puts row actions in a dropdown menu. See [Row Buttons](/powergrid/table-structure/row-buttons#action-groups).
+
+### Select Every Page
+
+Users can select every matching record, not only the current page. Bulk actions that read `$checkboxValues` must change to `selectedRecordsQuery()` or `selectedKeys()`. See [Bulk Actions](/powergrid/table-structure/bulk-actions#selecting-every-page).
+
+### Themed Confirm Dialog
+
+`confirm()` and `confirmPrompt()` open a dialog styled by the theme instead of the browser's. See [Buttons](/powergrid/performance-and-look/buttons#confirm-dialog).
+
 ### Configurable Header Buttons
 
 Header buttons resolve icon, title, and label from `setUp()`, then the theme token, then the package default. An icon is a Blade component name; an unknown one renders nothing. See [Header and Footer](/powergrid/table-structure/header-and-footer#header-element-configuration).

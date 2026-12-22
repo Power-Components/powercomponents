@@ -21,6 +21,9 @@ const props = defineProps({
         'persist',
         'defer-loading',
         'auto-refresh',
+        'row-url',
+        'action-group',
+        'row-grouping',
       ].includes(v),
   },
 })
@@ -228,28 +231,53 @@ const rbRows = [
 ]
 
 /* ---------- 8. Bulk Actions ---------- */
+// "blocked" mirrors Rule::checkbox()->disable()
 const defaultBulkRows = () => [
   { id: 1, name: 'Moqueca Baiana', category: 'Main dish' },
   { id: 2, name: 'Feijoada Completa', category: 'Main dish' },
   { id: 3, name: 'Pastel de Nata', category: 'Dessert' },
-  { id: 4, name: 'Coxinha', category: 'Snack' },
+  { id: 4, name: 'Coxinha', category: 'Snack', blocked: true },
+  { id: 5, name: 'Pao de Queijo', category: 'Snack' },
+  { id: 6, name: 'Brigadeiro', category: 'Dessert' },
 ]
+const BULK_PER_PAGE = 3
+const bulkPage = ref(1)
+const bulkAll = ref(false)
 const bulkRows = ref(defaultBulkRows())
 const bulkSelected = ref([1, 3])
 
-const allBulkSelected = computed(
-  () => bulkRows.value.length > 0 && bulkRows.value.every((r) => bulkSelected.value.includes(r.id)),
+const bulkSelectable = computed(() => bulkRows.value.filter((r) => !r.blocked))
+const bulkPageCount = computed(() => Math.max(1, Math.ceil(bulkRows.value.length / BULK_PER_PAGE)))
+const bulkPageRows = computed(() =>
+  bulkRows.value.slice((bulkPage.value - 1) * BULK_PER_PAGE, bulkPage.value * BULK_PER_PAGE),
 )
+const allBulkSelected = computed(() => {
+  const rows = bulkPageRows.value.filter((r) => !r.blocked)
+  return rows.length > 0 && rows.every((r) => bulkSelected.value.includes(r.id))
+})
+const bulkCount = computed(() => (bulkAll.value ? bulkSelectable.value.length : bulkSelected.value.length))
+
+function tickBulkPage() {
+  const ids = bulkPageRows.value.filter((r) => !r.blocked).map((r) => r.id)
+  bulkSelected.value = [...new Set([...bulkSelected.value, ...ids])]
+}
+
+function clearBulk() {
+  bulkAll.value = false
+  bulkSelected.value = []
+}
 
 function toggleBulkAll() {
-  if (allBulkSelected.value) {
-    bulkSelected.value = []
-  } else {
-    bulkSelected.value = bulkRows.value.map((r) => r.id)
-  }
+  allBulkSelected.value ? clearBulk() : tickBulkPage()
+}
+
+function goBulkPage(page) {
+  bulkPage.value = page
+  if (bulkAll.value) tickBulkPage()
 }
 
 function toggleBulkRow(id) {
+  bulkAll.value = false
   if (bulkSelected.value.includes(id)) {
     bulkSelected.value = bulkSelected.value.filter((x) => x !== id)
   } else {
@@ -258,12 +286,15 @@ function toggleBulkRow(id) {
 }
 
 function bulkDelete() {
-  bulkRows.value = bulkRows.value.filter((r) => !bulkSelected.value.includes(r.id))
-  bulkSelected.value = []
+  bulkRows.value = bulkRows.value.filter((r) => (bulkAll.value ? r.blocked : !bulkSelected.value.includes(r.id)))
+  bulkPage.value = 1
+  clearBulk()
 }
 
 function resetBulk() {
   bulkRows.value = defaultBulkRows()
+  bulkPage.value = 1
+  clearBulk()
   bulkSelected.value = [1, 3]
 }
 
@@ -466,6 +497,65 @@ function refreshAr() {
 function setArInterval(s) {
   arInterval.value = s
   arCountdown.value = s
+}
+
+/* ---------- 15. Clickable rows ---------- */
+const ruRows = [
+  { id: 1, name: 'Moqueca Baiana', archived: false },
+  { id: 2, name: 'Feijoada Completa', archived: false },
+  { id: 3, name: 'Old Seasonal Tart', archived: true },
+]
+const ruChecked = ref([])
+const ruLog = ref('Click a row, its checkbox or its button.')
+
+function openRow(row, event) {
+  if (row.archived) {
+    ruLog.value = 'rowUrl() returned null: nothing opens'
+    return
+  }
+  if (event.target.closest('a, button, input')) return
+  const tab = event.metaKey || event.ctrlKey ? ' in a new tab' : ''
+  ruLog.value = `Opens /products/${row.id}/edit${tab}`
+}
+
+/* ---------- 16. Button groups ---------- */
+const agOpen = ref(null)
+const agLog = ref('Open the menu of a row.')
+const agRows = [
+  { id: 1, name: 'Moqueca Baiana', items: ['Duplicate', 'Archive', 'Delete'] },
+  { id: 2, name: 'Feijoada Completa', items: ['Duplicate'] },
+  { id: 3, name: 'Pastel de Nata', items: [] },
+]
+
+function runAg(row, action) {
+  agLog.value = `$dispatch('${action.toLowerCase()}', { id: ${row.id} })`
+  agOpen.value = null
+}
+
+/* ---------- 17. Row grouping ---------- */
+const rgDirection = ref('asc')
+const rgSort = ref('asc')
+const rgCollapsed = ref([])
+const rgRows = [
+  { id: 1, name: 'Moqueca Baiana', category: 'Main dish' },
+  { id: 2, name: 'Pastel de Nata', category: 'Dessert' },
+  { id: 3, name: 'Coxinha', category: 'Snack' },
+  { id: 4, name: 'Brigadeiro', category: 'Dessert' },
+  { id: 5, name: 'Feijoada Completa', category: 'Main dish' },
+  { id: 6, name: 'Pao de Queijo', category: 'Snack' },
+]
+const rgGroups = computed(() => {
+  const by = (dir) => (a, b) => (dir === 'asc' ? a.localeCompare(b) : b.localeCompare(a))
+  return [...new Set(rgRows.map((r) => r.category))].sort(by(rgDirection.value)).map((label) => ({
+    label,
+    rows: rgRows.filter((r) => r.category === label).sort((a, b) => by(rgSort.value)(a.name, b.name)),
+  }))
+})
+
+function toggleGroup(label) {
+  rgCollapsed.value = rgCollapsed.value.includes(label)
+    ? rgCollapsed.value.filter((l) => l !== label)
+    : [...rgCollapsed.value, label]
 }
 
 onMounted(() => {
@@ -970,22 +1060,170 @@ onUnmounted(() => {
       </div>
     </template>
 
+    <!-- 15. CLICKABLE ROWS -->
+    <template v-else-if="demo === 'row-url'">
+      <div class="ts-bar">
+        <span class="ts-dot"></span>
+        <span>Interactive · Rows follow <code>rowUrl()</code>; the archived row returns <code>null</code></span>
+      </div>
+      <div class="ts-card">
+        <table class="ts-table">
+          <thead>
+            <tr>
+              <th class="ts-w-chk"></th>
+              <th>Dish</th>
+              <th class="ts-end">Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr
+              v-for="row in ruRows"
+              :key="row.id"
+              :class="{ 'ts-row-link': !row.archived }"
+              :tabindex="row.archived ? undefined : 0"
+              @click="openRow(row, $event)"
+              @keydown.enter.self="openRow(row, $event)"
+            >
+              <td><input v-model="ruChecked" type="checkbox" :value="row.id" aria-label="Select row" @change="ruLog = 'The checkbox keeps its own click'" /></td>
+              <td class="ts-strong">
+                {{ row.name }}
+                <span v-if="row.archived" class="ts-badge ts-badge-red">archived</span>
+              </td>
+              <td class="ts-end">
+                <button type="button" class="ts-act-btn" @click.stop="ruLog = 'The button keeps its own click'">Publish</button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="ts-toast">{{ ruLog }}</div>
+      </div>
+    </template>
+
+    <!-- 16. BUTTON GROUPS -->
+    <template v-else-if="demo === 'action-group'">
+      <div class="ts-bar">
+        <span class="ts-dot"></span>
+        <span>Interactive · The last row hides every grouped button, so it has no menu</span>
+      </div>
+      <div class="ts-card ts-menu-card" @keydown.escape="agOpen = null">
+        <table class="ts-table">
+          <thead>
+            <tr>
+              <th>Dish</th>
+              <th class="ts-end">Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr v-for="row in agRows" :key="row.id">
+              <td class="ts-strong">{{ row.name }}</td>
+              <td class="ts-end">
+                <div class="ts-actions-cell">
+                  <button type="button" class="ts-act-btn" @click="agLog = `Opens /products/${row.id}/edit`">Edit</button>
+                  <div v-if="row.items.length" class="ts-menu-wrap">
+                    <button
+                      type="button"
+                      class="ts-act-btn"
+                      aria-haspopup="menu"
+                      :aria-expanded="agOpen === row.id"
+                      aria-label="Actions"
+                      @click="agOpen = agOpen === row.id ? null : row.id"
+                    >
+                      ⋮
+                    </button>
+                    <div v-if="agOpen === row.id" class="ts-menu" role="menu">
+                      <button
+                        v-for="item in row.items"
+                        :key="item"
+                        type="button"
+                        role="menuitem"
+                        :class="{ 'ts-act-danger': item === 'Delete' }"
+                        @click="runAg(row, item)"
+                      >
+                        {{ item }}
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="ts-toast">{{ agLog }}</div>
+      </div>
+    </template>
+
+    <!-- 17. ROW GROUPING -->
+    <template v-else-if="demo === 'row-grouping'">
+      <div class="ts-bar">
+        <span class="ts-dot"></span>
+        <span>Interactive · Collapse a group or sort by name; <code>$groupDirection</code>:</span>
+        <div class="ts-seg">
+          <button
+            v-for="d in ['asc', 'desc']"
+            :key="d"
+            type="button"
+            :class="{ on: rgDirection === d }"
+            @click="rgDirection = d"
+          >
+            {{ d }}
+          </button>
+        </div>
+      </div>
+      <div class="ts-card">
+        <table class="ts-table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>
+                <button type="button" class="ts-sort-btn" @click="rgSort = rgSort === 'asc' ? 'desc' : 'asc'">
+                  Name {{ rgSort === 'asc' ? '↑' : '↓' }}
+                </button>
+              </th>
+              <th>Category</th>
+            </tr>
+          </thead>
+          <tbody v-for="group in rgGroups" :key="group.label">
+            <tr class="ts-group-row">
+              <td colspan="3">
+                <button
+                  type="button"
+                  :aria-expanded="!rgCollapsed.includes(group.label)"
+                  @click="toggleGroup(group.label)"
+                >
+                  <svg viewBox="0 0 20 20" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="m5 7.5 5 5 5-5" />
+                  </svg>
+                  <span class="ts-muted">Category:</span>
+                  <strong>{{ group.label }}</strong>
+                </button>
+              </td>
+            </tr>
+            <tr v-for="row in group.rows" v-show="!rgCollapsed.includes(group.label)" :key="row.id">
+              <td class="ts-mono ts-muted">{{ row.id }}</td>
+              <td class="ts-strong">{{ row.name }}</td>
+              <td>{{ row.category }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </template>
+
     <!-- 8. BULK ACTIONS -->
     <template v-else-if="demo === 'bulk-actions'">
       <div class="ts-bar">
         <span class="ts-dot"></span>
-        <span>Interactive · Select rows to update <code>window.pgBulkActions.count()</code></span>
-        <button v-if="bulkRows.length < 4" type="button" class="ts-mini-btn" @click="resetBulk">Reset</button>
+        <span>Interactive · Tick the header checkbox, then select every page (row 4 is blocked by <code>Rule::checkbox()</code>)</span>
+        <button v-if="bulkRows.length < 6" type="button" class="ts-mini-btn" @click="resetBulk">Reset</button>
       </div>
       <div class="ts-card">
         <div class="ts-toolbar ts-align-left">
           <button
             type="button"
             class="ts-danger-btn"
-            :disabled="bulkSelected.length === 0"
+            :disabled="bulkCount === 0"
             @click="bulkDelete"
           >
-            Delete Selected ({{ bulkSelected.length }})
+            Delete Selected ({{ bulkCount }})
           </button>
         </div>
         <table class="ts-table">
@@ -1000,11 +1238,24 @@ onUnmounted(() => {
             </tr>
           </thead>
           <tbody>
-            <tr v-for="row in bulkRows" :key="row.id">
+            <tr v-if="bulkPageCount > 1 && (bulkAll || allBulkSelected)" class="ts-select-all">
+              <td colspan="4" role="status">
+                <template v-if="bulkAll">
+                  All {{ bulkSelectable.length }} records are selected.
+                  <button type="button" class="ts-text-btn" @click="clearBulk">Clear selection</button>
+                </template>
+                <template v-else>
+                  All records on this page are selected.
+                  <button type="button" class="ts-text-btn" @click="bulkAll = true">Select all {{ bulkRows.length }} records</button>
+                </template>
+              </td>
+            </tr>
+            <tr v-for="row in bulkPageRows" :key="row.id">
               <td>
                 <input
                   type="checkbox"
                   :checked="bulkSelected.includes(row.id)"
+                  :disabled="row.blocked"
                   aria-label="Select row"
                   @change="toggleBulkRow(row.id)"
                 />
@@ -1018,6 +1269,21 @@ onUnmounted(() => {
             </tr>
           </tbody>
         </table>
+        <div class="ts-footer">
+          <span class="ts-muted ts-sm">{{ bulkRows.length }} records</span>
+          <div class="ts-pages">
+            <button
+              v-for="n in bulkPageCount"
+              :key="n"
+              type="button"
+              :class="{ on: bulkPage === n }"
+              :aria-label="`Page ${n}`"
+              @click="goBulkPage(n)"
+            >
+              {{ n }}
+            </button>
+          </div>
+        </div>
       </div>
     </template>
 
@@ -1118,11 +1384,11 @@ onUnmounted(() => {
               <button type="button" class="ts-link-btn" @click="cancelBtnDelete">Cancel</button>
               <button
                 type="button"
-                class="ts-brand-btn"
+                class="ts-danger-btn"
                 :disabled="btnConfirmMode === 'confirmPrompt' && btnPromptValue !== 'DELETE'"
                 @click="confirmBtnDelete"
               >
-                OK
+                Confirm
               </button>
             </div>
           </div>
@@ -2080,6 +2346,85 @@ onUnmounted(() => {
 .ts-flash {
   background: var(--vp-c-brand-soft);
   transition: background 0.3s ease;
+}
+
+.ts-select-all td {
+  background: var(--vp-c-brand-soft);
+  font-size: 12.5px;
+}
+.ts-text-btn {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--vp-c-brand-1);
+  font-size: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.ts-row-link {
+  cursor: pointer;
+}
+.ts-row-link:hover td {
+  background: var(--vp-c-bg-alt);
+}
+.ts-row-link:focus-visible {
+  outline: 2px solid var(--vp-c-brand-3);
+  outline-offset: -2px;
+}
+.ts-menu-card {
+  overflow: visible;
+  min-height: 236px;
+}
+.ts-menu-wrap {
+  position: relative;
+}
+.ts-menu {
+  position: absolute;
+  top: calc(100% + 4px);
+  right: 0;
+  z-index: 15;
+  min-width: 130px;
+  padding: 4px 0;
+  border-radius: 8px;
+  background: var(--pc-card-bg);
+  box-shadow: var(--pc-card-ring), 0 10px 24px -8px rgba(0, 0, 0, 0.3);
+}
+.ts-menu button {
+  display: block;
+  width: 100%;
+  padding: 5px 12px;
+  border: 0;
+  background: transparent;
+  font-size: 12.5px;
+  text-align: left;
+  cursor: pointer;
+}
+.ts-menu button:hover {
+  background: var(--vp-c-bg-soft);
+}
+.ts-group-row td {
+  background: var(--vp-c-bg-alt);
+}
+.ts-table tbody .ts-group-row:last-child td {
+  border-bottom: 1px solid var(--vp-c-divider);
+}
+.ts-group-row button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--vp-c-text-1);
+  font-size: 13px;
+  cursor: pointer;
+}
+.ts-group-row svg {
+  transition: transform 0.15s;
+}
+.ts-group-row button[aria-expanded='false'] svg {
+  transform: rotate(-90deg);
 }
 
 @media (prefers-reduced-motion: reduce) {
