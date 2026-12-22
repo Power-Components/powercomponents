@@ -1,5 +1,5 @@
 <script setup>
-import { computed, ref } from 'vue'
+import { computed, onMounted, onUnmounted, ref } from 'vue'
 
 const props = defineProps({
   demo: {
@@ -15,6 +15,12 @@ const props = defineProps({
         'conditional-rules',
         'row-buttons',
         'bulk-actions',
+        'buttons',
+        'selection',
+        'responsive',
+        'persist',
+        'defer-loading',
+        'auto-refresh',
       ].includes(v),
   },
 })
@@ -260,6 +266,223 @@ function resetBulk() {
   bulkRows.value = defaultBulkRows()
   bulkSelected.value = [1, 3]
 }
+
+/* ---------- 9. Buttons ---------- */
+const defaultBtnRows = () => [
+  { id: 1, name: 'Moqueca Baiana', locked: false, deletable: true, detail: 'Fish stew with coconut milk, dende oil and peppers.' },
+  { id: 2, name: 'Feijoada Completa', locked: true, deletable: true, detail: 'Black bean stew served with rice, farofa and orange.' },
+  { id: 3, name: 'Pastel de Nata', locked: false, deletable: false, detail: 'Custard tart baked in crisp puff pastry.' },
+]
+const btnRows = ref(defaultBtnRows())
+const btnConfirmMode = ref('confirm')
+const btnDetailId = ref(null)
+const btnPending = ref(null)
+const btnPromptValue = ref('')
+const btnLog = ref('Click a row button to see what it triggers.')
+
+function askBtnDelete(row) {
+  btnPending.value = row
+  btnPromptValue.value = ''
+}
+
+function confirmBtnDelete() {
+  const row = btnPending.value
+  if (btnConfirmMode.value === 'confirmPrompt' && btnPromptValue.value !== 'DELETE') return
+  btnRows.value = btnRows.value.filter((r) => r.id !== row.id)
+  btnLog.value = `wire:confirm${btnConfirmMode.value === 'confirmPrompt' ? '.prompt' : ''} accepted · delete(${row.id}) ran`
+  btnPending.value = null
+}
+
+function cancelBtnDelete() {
+  btnLog.value = `wire:confirm cancelled · delete(${btnPending.value.id}) did not run`
+  btnPending.value = null
+}
+
+function resetBtnRows() {
+  btnRows.value = defaultBtnRows()
+  btnLog.value = 'Click a row button to see what it triggers.'
+}
+
+/* ---------- 10. Checkbox / Radio selection ---------- */
+const selMode = ref('checkbox')
+const selRows = [
+  { id: 1, name: 'Moqueca Baiana', category: 'Main dish' },
+  { id: 2, name: 'Feijoada Completa', category: 'Main dish' },
+  { id: 3, name: 'Pastel de Nata', category: 'Dessert' },
+  { id: 4, name: 'Coxinha', category: 'Snack' },
+]
+const selChecked = ref([2])
+const selRadio = ref(null)
+
+const selAll = computed(() => selRows.every((r) => selChecked.value.includes(r.id)))
+
+function toggleSelAll() {
+  selChecked.value = selAll.value ? [] : selRows.map((r) => r.id)
+}
+
+const selOutput = computed(() =>
+  selMode.value === 'checkbox'
+    ? `$this->checkboxValues = [${selChecked.value.slice().sort((a, b) => a - b).join(', ')}]`
+    : `$this->selectedRow = ${selRadio.value ?? 'null'}`,
+)
+
+/* ---------- 11. Responsive ---------- */
+const respViewport = ref('desktop')
+const respExpanded = ref([])
+// Mirrors fixedColumns('checkbox', 'name', 'actions')->sortOrder('calories', 'price', 'name'):
+// columns without a sort order hide first, then the highest number.
+const respColumns = [
+  { key: 'name', label: 'Name', fixed: true },
+  { key: 'category', label: 'Category', order: 999 },
+  { key: 'price', label: 'Price', order: 2 },
+  { key: 'calories', label: 'Calories', order: 1 },
+]
+const respHiddenByViewport = { desktop: [], tablet: ['category'], phone: ['category', 'price'] }
+const respRows = [
+  { id: 1, name: 'Moqueca Baiana', category: 'Main dish', price: '$ 18.00', calories: 520 },
+  { id: 2, name: 'Pao de Queijo', category: 'Snack', price: '$ 3.20', calories: 180 },
+  { id: 3, name: 'Pastel de Nata', category: 'Dessert', price: '$ 2.50', calories: 290 },
+]
+const respVisible = computed(() =>
+  respColumns.filter((c) => !respHiddenByViewport[respViewport.value].includes(c.key)),
+)
+const respHidden = computed(() =>
+  respColumns.filter((c) => respHiddenByViewport[respViewport.value].includes(c.key)),
+)
+
+function toggleRespRow(id) {
+  respExpanded.value = respExpanded.value.includes(id)
+    ? respExpanded.value.filter((x) => x !== id)
+    : [...respExpanded.value, id]
+}
+
+/* ---------- 12. Persist state ---------- */
+const persistItems = ref(['columns', 'filters', 'sorting'])
+const persistDefaults = () => ({ sortDir: 'none', hidePrice: false, category: 'all' })
+const persistState = ref(persistDefaults())
+const persistStorage = ref({})
+const persistNotice = ref('')
+const persistRowsData = [
+  { id: 1, name: 'Moqueca Baiana', category: 'Main dish', price: 18.0 },
+  { id: 2, name: 'Pastel de Nata', category: 'Dessert', price: 2.5 },
+  { id: 3, name: 'Feijoada Completa', category: 'Main dish', price: 14.9 },
+  { id: 4, name: 'Coxinha', category: 'Snack', price: 1.8 },
+]
+const persistItemKeys = { columns: 'hidePrice', filters: 'category', sorting: 'sortDir' }
+
+const persistRows = computed(() => {
+  const s = persistState.value
+  const rows = persistRowsData.filter((r) => s.category === 'all' || r.category === s.category)
+  if (s.sortDir === 'none') return rows
+  return [...rows].sort((a, b) => (s.sortDir === 'asc' ? a.name.localeCompare(b.name) : b.name.localeCompare(a.name)))
+})
+
+function savePersist() {
+  const saved = {}
+  persistItems.value.forEach((item) => {
+    const value = persistState.value[persistItemKeys[item]]
+    // columns are saved as the hidden list, so the JSON reads like real state
+    saved[item] = item === 'columns' ? { hidden: value ? ['price'] : [] } : value
+  })
+  persistStorage.value = saved
+}
+savePersist()
+
+function cyclePersistSort() {
+  const next = { none: 'asc', asc: 'desc', desc: 'none' }
+  persistState.value.sortDir = next[persistState.value.sortDir]
+  savePersist()
+}
+
+function reloadPersist() {
+  const restored = persistDefaults()
+  Object.entries(persistStorage.value).forEach(([item, value]) => {
+    if (persistItems.value.includes(item)) {
+      restored[persistItemKeys[item]] = item === 'columns' ? value.hidden.includes('price') : value
+    }
+  })
+  persistState.value = restored
+  persistNotice.value = persistItems.value.length
+    ? `Reloaded · restored ${persistItems.value.join(', ')} from pg:ProductTable`
+    : 'Reloaded · withoutPersist(): table back to defaults'
+}
+
+const persistStorageText = computed(() =>
+  persistItems.value.length ? JSON.stringify(persistStorage.value) : '(nothing saved)',
+)
+
+/* ---------- 13. Defer loading ---------- */
+const deferOn = ref(true)
+const deferLoading = ref(false)
+const deferLog = ref('')
+let deferTimer = null
+const deferRowsData = [
+  { id: 1, name: 'Moqueca Baiana', price: '$ 18.00' },
+  { id: 2, name: 'Feijoada Completa', price: '$ 14.90' },
+  { id: 3, name: 'Pastel de Nata', price: '$ 2.50' },
+]
+
+function mountDefer() {
+  clearTimeout(deferTimer)
+  if (!deferOn.value) {
+    deferLoading.value = false
+    deferLog.value = 'First render: rows came with the initial response.'
+    return
+  }
+  deferLoading.value = true
+  deferLog.value = 'First render: empty table, wire:init calls fetchDatasource()...'
+  deferTimer = setTimeout(() => {
+    deferLoading.value = false
+    deferLog.value = 'fetchDatasource() finished: rows loaded after mount.'
+  }, 1200)
+}
+
+/* ---------- 14. Auto-refresh ---------- */
+const arInterval = ref(5)
+const arPaused = ref(false)
+const arCountdown = ref(5)
+const arRefreshes = ref(0)
+const arFlash = ref([])
+const arRows = ref([
+  { id: 1, name: 'Moqueca Baiana', stock: 12 },
+  { id: 2, name: 'Feijoada Completa', stock: 7 },
+  { id: 3, name: 'Pastel de Nata', stock: 31 },
+])
+let arTimer = null
+
+function refreshAr() {
+  const changed = []
+  arRows.value = arRows.value.map((r) => {
+    const delta = Math.floor(Math.random() * 5) - 2
+    if (delta !== 0) changed.push(r.id)
+    return { ...r, stock: Math.max(0, r.stock + delta) }
+  })
+  arFlash.value = changed
+  arRefreshes.value++
+  arCountdown.value = arInterval.value
+  setTimeout(() => (arFlash.value = []), 700)
+}
+
+function setArInterval(s) {
+  arInterval.value = s
+  arCountdown.value = s
+}
+
+onMounted(() => {
+  if (props.demo === 'defer-loading') mountDefer()
+  if (props.demo === 'auto-refresh') {
+    arTimer = setInterval(() => {
+      if (arPaused.value) return
+      arCountdown.value--
+      if (arCountdown.value <= 0) refreshAr()
+    }, 1000)
+  }
+})
+
+onUnmounted(() => {
+  clearTimeout(deferTimer)
+  clearInterval(arTimer)
+})
 </script>
 
 <template>
@@ -795,6 +1018,359 @@ function resetBulk() {
             </tr>
           </tbody>
         </table>
+      </div>
+    </template>
+
+    <!-- 9. BUTTONS -->
+    <template v-else-if="demo === 'buttons'">
+      <div class="ts-bar">
+        <span class="ts-dot"></span>
+        <span>Interactive · <code>icon()</code>, <code>tooltip()</code>, <code>disable()</code>, <code>toggleDetail()</code>, <code>can()</code> &amp; confirm</span>
+        <div class="ts-seg">
+          <button
+            v-for="m in ['confirm', 'confirmPrompt']"
+            :key="m"
+            type="button"
+            :class="{ on: btnConfirmMode === m }"
+            @click="btnConfirmMode = m"
+          >
+            {{ m }}()
+          </button>
+        </div>
+      </div>
+      <div class="ts-card ts-rel">
+        <table class="ts-table">
+          <thead>
+            <tr>
+              <th>Dish</th>
+              <th class="ts-end">Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <template v-for="row in btnRows" :key="row.id">
+              <tr>
+                <td class="ts-strong">
+                  {{ row.name }}
+                  <span v-if="row.locked" class="ts-badge ts-badge-red">locked</span>
+                </td>
+                <td class="ts-end">
+                  <div class="ts-actions-cell">
+                    <button
+                      type="button"
+                      class="ts-act-btn ts-icon-btn"
+                      title="Edit Record"
+                      aria-label="Edit Record"
+                      @click="btnLog = `$dispatch('edit', { id: ${row.id} })`"
+                    >
+                      <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M12 20h9" />
+                        <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z" />
+                      </svg>
+                    </button>
+                    <button
+                      type="button"
+                      class="ts-act-btn"
+                      :disabled="row.locked"
+                      @click="btnLog = `publish(${row.id}) called`"
+                    >
+                      Publish
+                    </button>
+                    <button
+                      type="button"
+                      class="ts-act-btn"
+                      :aria-expanded="btnDetailId === row.id"
+                      @click="btnDetailId = btnDetailId === row.id ? null : row.id; btnLog = `toggleDetail('${row.id}')`"
+                    >
+                      Details
+                    </button>
+                    <button
+                      v-if="row.deletable"
+                      type="button"
+                      class="ts-act-btn ts-act-danger"
+                      @click="askBtnDelete(row)"
+                    >
+                      Delete
+                    </button>
+                  </div>
+                </td>
+              </tr>
+              <tr v-if="btnDetailId === row.id" class="ts-detail-row">
+                <td colspan="2">{{ row.detail }}</td>
+              </tr>
+            </template>
+            <tr v-if="!btnRows.length">
+              <td colspan="2" class="ts-empty">
+                All rows deleted.
+                <button type="button" class="ts-link-btn" @click="resetBtnRows">Reset</button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="ts-toast">{{ btnLog }}</div>
+        <div v-if="btnPending" class="ts-modal-backdrop">
+          <div class="ts-modal" role="dialog" aria-label="Confirm">
+            <p>Are you sure you want to delete <strong>{{ btnPending.name }}</strong>?</p>
+            <label v-if="btnConfirmMode === 'confirmPrompt'" class="ts-field">
+              <span>Type <code>DELETE</code> to confirm</span>
+              <input v-model="btnPromptValue" class="ts-input" placeholder="DELETE" />
+            </label>
+            <div class="ts-panel-foot">
+              <button type="button" class="ts-link-btn" @click="cancelBtnDelete">Cancel</button>
+              <button
+                type="button"
+                class="ts-brand-btn"
+                :disabled="btnConfirmMode === 'confirmPrompt' && btnPromptValue !== 'DELETE'"
+                @click="confirmBtnDelete"
+              >
+                OK
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </template>
+
+    <!-- 10. CHECKBOX / RADIO SELECTION -->
+    <template v-else-if="demo === 'selection'">
+      <div class="ts-bar">
+        <span class="ts-dot"></span>
+        <span>Interactive · Compare <code>showCheckBox()</code> and <code>showRadioButton()</code></span>
+        <div class="ts-seg">
+          <button type="button" :class="{ on: selMode === 'checkbox' }" @click="selMode = 'checkbox'">checkbox</button>
+          <button type="button" :class="{ on: selMode === 'radio' }" @click="selMode = 'radio'">radio</button>
+        </div>
+      </div>
+      <div class="ts-card">
+        <table class="ts-table">
+          <thead>
+            <tr>
+              <th class="ts-w-chk">
+                <input
+                  v-if="selMode === 'checkbox'"
+                  type="checkbox"
+                  :checked="selAll"
+                  aria-label="Select all"
+                  @change="toggleSelAll"
+                />
+              </th>
+              <th>ID</th>
+              <th>Name</th>
+              <th>Category</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr v-for="row in selRows" :key="row.id">
+              <td>
+                <input v-if="selMode === 'checkbox'" v-model="selChecked" type="checkbox" :value="row.id" aria-label="Select row" />
+                <input v-else v-model="selRadio" type="radio" name="ts-sel-radio" :value="row.id" aria-label="Select row" />
+              </td>
+              <td class="ts-mono ts-muted">{{ row.id }}</td>
+              <td class="ts-strong">{{ row.name }}</td>
+              <td>{{ row.category }}</td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="ts-toast">{{ selOutput }}</div>
+      </div>
+    </template>
+
+    <!-- 11. RESPONSIVE -->
+    <template v-else-if="demo === 'responsive'">
+      <div class="ts-bar">
+        <span class="ts-dot"></span>
+        <span>Interactive · Shrink the viewport, then expand a row to see hidden columns</span>
+        <div class="ts-seg">
+          <button
+            v-for="v in ['desktop', 'tablet', 'phone']"
+            :key="v"
+            type="button"
+            :class="{ on: respViewport === v }"
+            @click="respViewport = v"
+          >
+            {{ v }}
+          </button>
+        </div>
+      </div>
+      <div class="ts-card ts-resp" :class="`ts-resp-${respViewport}`">
+        <table class="ts-table">
+          <thead>
+            <tr>
+              <th class="ts-w-chk"><input type="checkbox" aria-label="Select all" /></th>
+              <th v-for="col in respVisible" :key="col.key" :class="{ 'ts-end': col.key === 'price' || col.key === 'calories' }">
+                {{ col.label }}
+              </th>
+              <th class="ts-end">Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <template v-for="row in respRows" :key="row.id">
+              <tr>
+                <td><input type="checkbox" aria-label="Select row" /></td>
+                <td v-for="col in respVisible" :key="col.key" :class="{ 'ts-strong': col.key === 'name', 'ts-end ts-mono': col.key === 'price' || col.key === 'calories' }">
+                  <button
+                    v-if="col.key === 'name' && respHidden.length"
+                    type="button"
+                    class="ts-expand-btn"
+                    :aria-expanded="respExpanded.includes(row.id)"
+                    aria-label="Show hidden columns"
+                    @click="toggleRespRow(row.id)"
+                  >
+                    {{ respExpanded.includes(row.id) ? '−' : '+' }}
+                  </button>
+                  {{ row[col.key] }}
+                </td>
+                <td class="ts-end"><span class="ts-act-btn">Edit</span></td>
+              </tr>
+              <tr v-if="respHidden.length && respExpanded.includes(row.id)" class="ts-detail-row">
+                <td :colspan="respVisible.length + 2">
+                  <div v-for="col in respHidden" :key="col.key" class="ts-resp-item">
+                    <span class="ts-muted">{{ col.label }}</span>
+                    <span class="ts-strong">{{ row[col.key] }}</span>
+                  </div>
+                </td>
+              </tr>
+            </template>
+          </tbody>
+        </table>
+      </div>
+      <p class="ts-note">
+        Fixed: <code>checkbox</code>, <code>name</code>, <code>actions</code>.
+        Hidden now: <code>{{ respHidden.map((c) => c.key).join(', ') || 'none' }}</code>
+      </p>
+    </template>
+
+    <!-- 12. PERSIST STATE -->
+    <template v-else-if="demo === 'persist'">
+      <div class="ts-bar">
+        <span class="ts-dot"></span>
+        <span>Interactive · Sort, filter or hide a column, then reload</span>
+        <button type="button" class="ts-mini-btn" @click="reloadPersist">↻ Reload page</button>
+      </div>
+      <div class="ts-card">
+        <div class="ts-toolbar ts-align-left ts-wrap">
+          <span class="ts-muted ts-xs">persist(tableItems:</span>
+          <label v-for="item in ['columns', 'filters', 'sorting']" :key="item" class="ts-check">
+            <input v-model="persistItems" type="checkbox" :value="item" @change="savePersist" />
+            <code>{{ item }}</code>
+          </label>
+          <span class="ts-muted ts-xs">)</span>
+        </div>
+        <div class="ts-toolbar ts-align-left ts-wrap">
+          <select v-model="persistState.category" class="ts-select" aria-label="Category filter" @change="savePersist">
+            <option value="all">All categories</option>
+            <option value="Main dish">Main dish</option>
+            <option value="Dessert">Dessert</option>
+            <option value="Snack">Snack</option>
+          </select>
+          <label class="ts-check">
+            <input v-model="persistState.hidePrice" type="checkbox" @change="savePersist" />
+            Hide Price column
+          </label>
+        </div>
+        <table class="ts-table">
+          <thead>
+            <tr>
+              <th>
+                <button type="button" class="ts-sort-btn" @click="cyclePersistSort">
+                  Name {{ persistState.sortDir === 'asc' ? '↑' : persistState.sortDir === 'desc' ? '↓' : '⇅' }}
+                </button>
+              </th>
+              <th>Category</th>
+              <th v-if="!persistState.hidePrice" class="ts-end">Price</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr v-for="row in persistRows" :key="row.id">
+              <td class="ts-strong">{{ row.name }}</td>
+              <td>{{ row.category }}</td>
+              <td v-if="!persistState.hidePrice" class="ts-end ts-mono">$ {{ row.price.toFixed(2) }}</td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="ts-toast">
+          pg:ProductTable = {{ persistStorageText }}
+          <template v-if="persistNotice"><br />{{ persistNotice }}</template>
+        </div>
+      </div>
+    </template>
+
+    <!-- 13. DEFER LOADING -->
+    <template v-else-if="demo === 'defer-loading'">
+      <div class="ts-bar">
+        <span class="ts-dot"></span>
+        <label class="ts-check">
+          <input v-model="deferOn" type="checkbox" />
+          <code>$deferLoading = {{ deferOn ? 'true' : 'false' }}</code>
+        </label>
+        <button type="button" class="ts-mini-btn" @click="mountDefer">↻ Reload page</button>
+      </div>
+      <div class="ts-card">
+        <table class="ts-table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Name</th>
+              <th class="ts-end">Price</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr v-if="deferLoading">
+              <td colspan="3" class="ts-empty">
+                <span class="ts-spinner" aria-hidden="true"></span>
+                Loading
+              </td>
+            </tr>
+            <template v-else>
+              <tr v-for="row in deferRowsData" :key="row.id">
+                <td class="ts-mono ts-muted">{{ row.id }}</td>
+                <td class="ts-strong">{{ row.name }}</td>
+                <td class="ts-end ts-mono">{{ row.price }}</td>
+              </tr>
+            </template>
+          </tbody>
+        </table>
+        <div class="ts-toast">{{ deferLog }}</div>
+      </div>
+    </template>
+
+    <!-- 14. AUTO-REFRESH -->
+    <template v-else-if="demo === 'auto-refresh'">
+      <div class="ts-bar">
+        <span class="ts-dot" :class="{ 'ts-dot-live': !arPaused }"></span>
+        <span>Interactive · <code>wire:poll.{{ arInterval }}s</code> dispatches <code>pg:eventRefresh-ProductTable</code></span>
+        <div class="ts-seg">
+          <button
+            v-for="s in [5, 10]"
+            :key="s"
+            type="button"
+            :class="{ on: arInterval === s }"
+            @click="setArInterval(s)"
+          >
+            {{ s }}s
+          </button>
+        </div>
+      </div>
+      <div class="ts-card">
+        <div class="ts-toolbar ts-align-left">
+          <button type="button" class="ts-btn" @click="arPaused = !arPaused">{{ arPaused ? '▶ Resume' : '❚❚ Pause' }}</button>
+          <button type="button" class="ts-btn" @click="refreshAr">Refresh now</button>
+          <span class="ts-muted ts-sm">{{ arPaused ? 'Polling paused' : `Next refresh in ${arCountdown}s` }}</span>
+        </div>
+        <table class="ts-table">
+          <thead>
+            <tr>
+              <th>Dish</th>
+              <th class="ts-end">Stock</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr v-for="row in arRows" :key="row.id">
+              <td class="ts-strong">{{ row.name }}</td>
+              <td class="ts-end ts-mono" :class="{ 'ts-flash': arFlash.includes(row.id) }">{{ row.stock }}</td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="ts-toast">Refreshed {{ arRefreshes }} time{{ arRefreshes === 1 ? '' : 's' }}</div>
       </div>
     </template>
   </figure>
@@ -1354,5 +1930,162 @@ function resetBulk() {
   color: var(--vp-c-brand-1);
   font-family: var(--vp-font-family-mono);
   font-size: 11.5px;
+}
+
+/* Buttons */
+.ts-icon-btn {
+  display: inline-grid;
+  place-items: center;
+  padding: 4px 7px;
+}
+
+.ts-act-btn:disabled,
+.ts-brand-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.ts-act-danger {
+  color: #b91c1c;
+}
+.dark .ts-act-danger {
+  color: #f87171;
+}
+
+.ts-detail-row td {
+  background: var(--vp-c-bg-alt);
+  color: var(--vp-c-text-2);
+  font-size: 12.5px;
+}
+
+.ts-modal-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  display: grid;
+  place-items: center;
+  background: rgba(0, 0, 0, 0.35);
+}
+
+.ts-modal {
+  width: min(300px, 90%);
+  border-radius: 10px;
+  background: var(--pc-card-bg);
+  box-shadow: var(--pc-card-ring), 0 14px 32px -8px rgba(0, 0, 0, 0.35);
+  overflow: hidden;
+  font-size: 13px;
+}
+
+.ts-modal p {
+  margin: 0;
+  padding: 12px 12px 8px;
+}
+
+.ts-modal .ts-field {
+  padding: 0 12px 10px;
+}
+
+/* Responsive */
+.ts-resp {
+  margin: 0 auto;
+  transition: max-width 0.25s ease;
+}
+.ts-resp-desktop {
+  max-width: 100%;
+}
+.ts-resp-tablet {
+  max-width: 440px;
+}
+.ts-resp-phone {
+  max-width: 320px;
+}
+
+.ts-expand-btn {
+  width: 18px;
+  height: 18px;
+  margin-right: 4px;
+  border-radius: 999px;
+  border: 1px solid var(--vp-c-divider);
+  background: var(--vp-c-bg-soft);
+  color: var(--vp-c-brand-1);
+  font-size: 12px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.ts-resp-item {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 2px 0;
+}
+
+.ts-note {
+  margin: 8px 0 0 !important;
+  font-size: 12px;
+  color: var(--vp-c-text-3);
+}
+
+/* Persist, defer & refresh */
+.ts-wrap {
+  flex-wrap: wrap;
+}
+
+.ts-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  color: var(--vp-c-text-2);
+  cursor: pointer;
+}
+
+.ts-sort-btn {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.ts-spinner {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  margin-right: 6px;
+  vertical-align: -1px;
+  border-radius: 999px;
+  border: 2px solid var(--vp-c-divider);
+  border-top-color: var(--vp-c-brand-1);
+  animation: ts-spin 0.8s linear infinite;
+}
+
+@keyframes ts-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.ts-dot-live {
+  animation: ts-pulse 1.4s ease-in-out infinite;
+}
+
+@keyframes ts-pulse {
+  50% {
+    opacity: 0.3;
+  }
+}
+
+.ts-flash {
+  background: var(--vp-c-brand-soft);
+  transition: background 0.3s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ts-spinner,
+  .ts-dot-live {
+    animation: none;
+  }
 }
 </style>
