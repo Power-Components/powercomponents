@@ -48,6 +48,8 @@ $envelope = Turbine::make()
 
 Calling `->envelope()` returns a `PowerComponents\Turbine\Response\GridResponse` DTO. Calling `->toArray()` returns a plain PHP array, and `->toResponse()` returns an `Illuminate\Http\JsonResponse`.
 
+<EnvelopeExplorer />
+
 ```json [GridResponse JSON]
 {
   "data": [
