@@ -50,6 +50,8 @@ public function setUp(): array
 }
 ```
 
+<TableStructurePreview demo="responsive" />
+
 ```php
 PowerGrid::responsive()
     ->sortOrder(['calories' => 1, 'price' => 2, 'name' => 3]);

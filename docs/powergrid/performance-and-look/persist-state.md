@@ -41,6 +41,8 @@ public function setUp(): array
 }
 ```
 
+<TableStructurePreview demo="persist" />
+
 `withoutPersist(['filters'])` drops only those items from the default list.
 
 The storage key is `pg:{tableName}`, or `pg:{prefix}-{tableName}` when a prefix is set. Set a unique [`$tableName`](/powergrid/performance-and-look/table-reference-name).
