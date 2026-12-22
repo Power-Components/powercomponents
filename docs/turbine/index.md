@@ -12,18 +12,7 @@ description: Headless, UI-agnostic data table engine for Laravel returning a typ
 - Works with **Eloquent**, **Query Builder**, **Collections**, and **Laravel Scout**
 - Zero Blade and zero JavaScript in the box: feed **Inertia (React / Vue)**, **REST APIs**, plain AJAX, or **Livewire** via [PowerGrid](/powergrid/)
 
-```
-                  query params (state)
-Front-end  ───────────────────────────────▶  Turbine (PHP definition)
-(React / Vue /                                     │
- Livewire / AJAX)                                  ▼
-                                              Turbine engine
-                                    search · filter · sort · paginate
-                                                    │
-            JSON envelope { data, meta, columns, filters, actions }
-Front-end  ◀───────────────────────────────────────┘
-renders table
-```
+<TurbineFlow />
 
 The front-end owns **rendering and interaction**; Turbine owns **data and rules**.
 
