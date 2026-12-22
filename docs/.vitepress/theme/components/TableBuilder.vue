@@ -1135,6 +1135,7 @@ function toggleAll() {
 }
 
 .pg-table-wrap {
+  margin: 0 16px;
   overflow-x: auto;
   border-top: 1px solid #e4e4e7;
 }
