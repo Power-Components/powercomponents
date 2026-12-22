@@ -8,6 +8,7 @@ import FilterSqlPreview from './components/FilterSqlPreview.vue'
 import LandingPage from './components/LandingPage.vue'
 import PartialsDiffPreview from './components/PartialsDiffPreview.vue'
 import TablePreview from './components/TablePreview.vue'
+import TableBuilder from './components/TableBuilder.vue'
 import TableStructurePreview from './components/TableStructurePreview.vue'
 import TurbineFlow from './components/TurbineFlow.vue'
 import './custom.css'
@@ -24,6 +25,7 @@ export default {
     app.component('LandingPage', LandingPage)
     app.component('PartialsDiffPreview', PartialsDiffPreview)
     app.component('TablePreview', TablePreview)
+    app.component('TableBuilder', TableBuilder)
     app.component('TableStructurePreview', TableStructurePreview)
     app.component('TurbineFlow', TurbineFlow)
   },
