@@ -22,6 +22,8 @@ class ProductTable extends PowerGridComponent
 }
 ```
 
+<TableStructurePreview demo="defer-loading" />
+
 ```php [app/Livewire/ProductTable.php]
 use PowerComponents\LivewirePowerGrid\PowerGridComponent;
 
