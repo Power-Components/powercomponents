@@ -54,3 +54,5 @@ class TableRefresher extends Component
 ```
 
 :::
+
+<TableStructurePreview demo="auto-refresh" />

@@ -79,11 +79,13 @@ async function copyInstall() {
   <div ref="root" class="pc-landing">
     <!-- 1. HERO -->
     <header class="pc-hero">
-      <a class="pc-release-pill" href="/powergrid/">
-        <span class="pc-pill-dot" aria-hidden="true"></span>
-        <span>PowerGrid · Turbine · Partials</span>
-        <span class="pc-pill-arrow" aria-hidden="true">→</span>
-      </a>
+      <nav class="pc-eyebrow" aria-label="Packages">
+        <a href="/powergrid/">PowerGrid</a>
+        <span aria-hidden="true">/</span>
+        <a href="/turbine/">Turbine</a>
+        <span aria-hidden="true">/</span>
+        <a href="/partials/">Partials</a>
+      </nav>
 
       <h1 class="pc-h1">
         <span class="pc-word" style="--i: 0">Laravel</span> <span class="pc-word" style="--i: 1">data</span> <span class="pc-word" style="--i: 2">grids,</span><br />
@@ -424,37 +426,27 @@ async function copyInstall() {
   margin: 0 auto;
 }
 
-.pc-release-pill {
+.pc-eyebrow {
   display: inline-flex;
-  max-width: 100%;
-  white-space: nowrap;
-  align-items: center;
-  gap: 8px;
-  padding: 5px 12px;
-  border-radius: 999px;
-  border: 1px solid var(--vp-c-divider);
-  background: var(--vp-c-bg-soft);
-  font-family: var(--vp-font-family-mono);
-  font-size: 12px;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: baseline;
+  gap: 10px;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--vp-c-text-3);
+}
+
+.pc-eyebrow a {
   color: var(--vp-c-text-2);
   text-decoration: none;
-  transition: border-color 0.15s, color 0.15s;
+  border-bottom: 1px solid transparent;
+  transition: color 0.15s, border-color 0.15s;
 }
 
-.pc-release-pill:hover {
-  border-color: var(--vp-c-brand-3);
+.pc-eyebrow a:hover {
   color: var(--vp-c-text-1);
-}
-
-.pc-pill-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 999px;
-  background: var(--vp-c-brand-3);
-}
-
-.pc-pill-arrow {
-  color: var(--vp-c-brand-1);
+  border-bottom-color: var(--vp-c-brand-3);
 }
 
 .pc-h1 {
@@ -1220,8 +1212,7 @@ async function copyInstall() {
 .pc-bench-card,
 .pc-flow-list > div,
 .pc-install-bar,
-.pc-btn-ghost,
-.pc-release-pill {
+.pc-btn-ghost {
   border: 0;
   background: var(--pc-card-bg);
   box-shadow: var(--pc-card-ring);
@@ -1248,8 +1239,7 @@ async function copyInstall() {
   box-shadow: inset 0 0 0 1px var(--vp-c-divider);
 }
 
-.pc-btn-ghost:hover,
-.pc-release-pill:hover {
+.pc-btn-ghost:hover {
   box-shadow: 0 0 0 1px var(--vp-c-brand-3);
 }
 /* ---------- Sponsors (Filament-style logo wall) ---------- */

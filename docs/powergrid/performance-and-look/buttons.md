@@ -9,6 +9,8 @@ description: Add intuitive action buttons to your rows. Easily link to edit page
 
 [[toc]]
 
+<TableStructurePreview demo="buttons" />
+
 ## Button Methods
 
 Methods below are native on `Button` or registered as macros. Chain them. Params are `array` values — there is no automatic substitution of `'id'` for the row primary key; pass `$row->id` (or another field) yourself.

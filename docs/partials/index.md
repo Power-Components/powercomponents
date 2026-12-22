@@ -11,6 +11,8 @@ description: Surgical DOM fragment updates for Livewire 4 components.
 
 ## Performance Impact
 
+<PartialsDiffPreview />
+
 Reference benchmark measured on a 100-row table, per interaction:
 
 | Metric | Standard Livewire | With Partials | Improvement |

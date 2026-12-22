@@ -24,6 +24,8 @@ Turbine includes a complete set of server-side filter components under `PowerCom
 | `FilterDateTimePicker` | `datetime` | Date-time or date-time range filter |
 | `FilterDynamic` | `dynamic` | Custom front-end filter component descriptor |
 
+<FilterSqlPreview />
+
 ### Usage & Customization
 
 ```php
