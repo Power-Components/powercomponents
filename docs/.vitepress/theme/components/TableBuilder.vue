@@ -1,5 +1,6 @@
 <script setup>
-import { computed, ref, watch } from 'vue'
+import { computed, onMounted, onUnmounted, ref, watch } from 'vue'
+import { useData } from 'vitepress'
 
 /* ---------- Builder state ---------- */
 const TYPES = ['string', 'number', 'boolean', 'date']
@@ -29,6 +30,29 @@ const opts = ref({
 })
 
 const tab = ref('preview')
+
+/* ---------- Live tab: the playground app renders a real PowerGrid from this spec ---------- */
+// Set VITE_PLAYGROUND_URL (e.g. http://localhost:8000) to enable it; without it only the mock preview shows.
+const playgroundUrl = (import.meta.env.VITE_PLAYGROUND_URL || '').replace(/\/+$/, '')
+const { isDark } = useData()
+const liveSrc = ref('')
+const liveHeight = ref(420)
+const liveLoading = ref(false)
+let liveTimer = null
+
+const tabs = computed(() => [
+  ['preview', 'Preview'],
+  ...(playgroundUrl ? [['live', 'Live (real PowerGrid)']] : []),
+  ['code', `${cls.value}.php`],
+  ['use', 'Use it'],
+])
+
+function encodeSpec(spec) {
+  const bytes = new TextEncoder().encode(JSON.stringify(spec))
+  let bin = ''
+  bytes.forEach((b) => (bin += String.fromCharCode(b)))
+  return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '')
+}
 const copied = ref('')
 
 function addColumn() {
@@ -81,6 +105,39 @@ const cols = computed(() => columns.value.map((c) => ({ ...c, field: snake(c.fie
 const hasActions = computed(() => opts.value.edit || opts.value.delete)
 // shortcut: naive plural for the sample route name; the user is told to replace it.
 const routeBase = computed(() => `${kebab(model.value)}s`)
+
+const liveSpec = computed(() => ({
+  columns: cols.value.map(({ title, field, type, sortable, searchable, filter, editable }) => ({ title, field, type, sortable, searchable, filter, editable })),
+  opts: { ...opts.value },
+}))
+
+function refreshLive() {
+  if (!playgroundUrl) return
+  const next = `${playgroundUrl}/embed?spec=${encodeSpec(liveSpec.value)}&theme=${isDark.value ? 'dark' : 'light'}`
+  if (next !== liveSrc.value) {
+    liveLoading.value = true
+    liveSrc.value = next
+  }
+}
+
+watch([liveSpec, isDark, tab], () => {
+  if (tab.value !== 'live') return
+  clearTimeout(liveTimer)
+  liveTimer = setTimeout(refreshLive, liveSrc.value ? 500 : 0)
+}, { deep: true })
+
+function onLiveMessage(event) {
+  if (!playgroundUrl || event.origin !== new URL(playgroundUrl).origin) return
+  if (event.data?.type === 'pg-playground:height' && Number.isFinite(event.data.height)) {
+    liveHeight.value = Math.min(Math.max(event.data.height, 120), 2400)
+  }
+}
+
+onMounted(() => window.addEventListener('message', onLiveMessage))
+onUnmounted(() => {
+  window.removeEventListener('message', onLiveMessage)
+  clearTimeout(liveTimer)
+})
 
 /* ---------- Code generation (mirrors the powergrid:create stub) ---------- */
 const code = computed(() => {
@@ -276,6 +333,12 @@ const editing = ref(null)
 const toast = ref('')
 const perPage = ref(opts.value.perPage)
 const PER_PAGE_VALUES = [10, 25, 50, 100, 0]
+// Same order and labels as PowerGrid's inputText operator select.
+const TEXT_OPERATORS = [
+  ['contains', 'Contains'], ['contains_not', 'Does not contain'], ['is', 'Is'], ['is_not', 'Is not'],
+  ['starts_with', 'Starts with'], ['ends_with', 'Ends with'], ['is_empty', 'Is empty'], ['is_not_empty', 'Is not empty'],
+  ['is_null', 'Is null'], ['is_not_null', 'Is not null'], ['is_blank', 'Is blank'], ['is_not_blank', 'Is not blank'],
+]
 const exportOpen = ref(false)
 
 watch(() => opts.value.perPage, (v) => (perPage.value = v))
@@ -309,8 +372,11 @@ const filtered = computed(() => {
       if (c.type === 'boolean') return String(cell) === v
       const a = String(cell).toLowerCase()
       const b = String(v.value ?? '').toLowerCase()
+      const empty = cell === null || cell === undefined || a.trim() === ''
+      if (['is_empty', 'is_null', 'is_blank'].includes(v.op)) return empty
+      if (['is_not_empty', 'is_not_null', 'is_not_blank'].includes(v.op)) return !empty
       if (!b) return true
-      return { contains: a.includes(b), starts_with: a.startsWith(b), ends_with: a.endsWith(b), is: a === b, is_not: a !== b }[v.op || 'contains']
+      return { contains: a.includes(b), contains_not: !a.includes(b), starts_with: a.startsWith(b), ends_with: a.endsWith(b), is: a === b, is_not: a !== b }[v.op || 'contains']
     })
   })
   if (sort.value.field) {
@@ -351,11 +417,6 @@ watch(
   { immediate: true },
 )
 
-function display(row, c) {
-  const v = value(row, c)
-  if (c.type === 'number' && c.field !== 'id') return Number(v).toFixed(2)
-  return v
-}
 
 function toggleHidden(field) {
   hidden.value = hidden.value.includes(field) ? hidden.value.filter((f) => f !== field) : [...hidden.value, field]
@@ -460,7 +521,7 @@ function toggleAll() {
     <!-- OUTPUT -->
     <div class="tb-tabs" role="tablist">
       <button
-        v-for="t in [['preview', 'Preview'], ['code', `${cls}.php`], ['use', 'Use it']]"
+        v-for="t in tabs"
         :key="t[0]"
         type="button"
         role="tab"
@@ -495,10 +556,10 @@ function toggleAll() {
                 <svg class="pg-hicon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" /></svg>
               </button>
               <div v-if="exportOpen" class="pg-menu pg-menu-export">
-                <div v-for="t in ['XLSX', 'CSV']" :key="t" class="pg-export-row">
+                <div v-for="t in ['XLSX', 'Csv']" :key="t" class="pg-export-row">
                   <span>{{ t }}</span>
-                  <button type="button" @click="toast = `exportTo${t === 'XLSX' ? 'XLS' : 'Csv'}(): ${filtered.length} rows`; exportOpen = false">All</button>
-                  <button type="button" :disabled="!selected.length" @click="toast = `exportTo${t === 'XLSX' ? 'XLS' : 'Csv'}(selected): ${selected.length} rows`; exportOpen = false">Selected</button>
+                  <button type="button" @click="toast = `exportTo${t === 'XLSX' ? 'XLS' : 'Csv'}(): ${filtered.length} rows`; exportOpen = false">({{ filtered.length }}) All</button>
+                  <button type="button" :disabled="!selected.length" @click="toast = `exportTo${t === 'XLSX' ? 'XLS' : 'Csv'}(selected): ${selected.length} rows`; exportOpen = false">({{ selected.length }}) Selected</button>
                 </div>
               </div>
             </div>
@@ -552,11 +613,7 @@ function toggleAll() {
                     <input v-else-if="c.type === 'date'" class="pg-input" placeholder="Select a period" :aria-label="`Filter ${c.title}`" readonly />
                     <div v-else class="pg-filter-stack pg-filter-text">
                       <select v-model="filterVals[c.field].op" class="pg-input pg-select" :aria-label="`${c.title} operator`" @change="page = 1">
-                        <option value="contains">Contains</option>
-                        <option value="is">Is</option>
-                        <option value="is_not">Is not</option>
-                        <option value="starts_with">Starts with</option>
-                        <option value="ends_with">Ends with</option>
+                        <option v-for="[op, label] in TEXT_OPERATORS" :key="op" :value="op">{{ label }}</option>
                       </select>
                       <input v-model="filterVals[c.field].value" class="pg-input" :aria-label="`Filter ${c.title}`" @input="page = 1" />
                     </div>
@@ -592,8 +649,8 @@ function toggleAll() {
                     @keydown.esc="editing = null"
                     @blur="saveEdit"
                   />
-                  <span v-else-if="c.editable" class="pg-editable" tabindex="0" @click="startEdit(row, c)" @keydown.enter="startEdit(row, c)">{{ display(row, c) }}</span>
-                  <template v-else>{{ display(row, c) }}</template>
+                  <span v-else-if="c.editable" class="pg-editable" tabindex="0" @click="startEdit(row, c)" @keydown.enter="startEdit(row, c)">{{ value(row, c) }}</span>
+                  <template v-else>{{ value(row, c) }}</template>
                 </td>
                 <td v-if="hasActions" class="pg-td pg-td-actions">
                   <span class="pg-actions">
@@ -644,6 +701,24 @@ function toggleAll() {
       </div>
       <p class="tb-muted tb-sm tb-preview-note">
         <span v-if="toast" class="tb-mono">{{ toast }} · </span>Tailwind theme, default green accent. Mock data in the browser; no backend.
+      </p>
+    </section>
+
+    <!-- LIVE -->
+    <section v-if="tab === 'live'" class="tb-live">
+      <iframe
+        :src="liveSrc"
+        :style="{ height: `${liveHeight}px` }"
+        class="tb-live-frame"
+        :class="{ loading: liveLoading }"
+        title="Live PowerGrid preview"
+        loading="lazy"
+        referrerpolicy="no-referrer"
+        sandbox="allow-scripts allow-same-origin allow-forms allow-modals allow-downloads"
+        @load="liveLoading = false"
+      ></iframe>
+      <p class="tb-muted tb-sm tb-preview-note">
+        Real PowerGrid {{ '7' }} running in the playground app, with sample data generated on the server. Edits and deletes are not saved.
       </p>
     </section>
 
@@ -1429,6 +1504,19 @@ function toggleAll() {
 .dark .pg-page-active {
   background: #3f3f46;
   color: #d4d4d8;
+}
+
+/* Live */
+.tb-live-frame {
+  display: block;
+  width: 100%;
+  border: 0;
+  background: transparent;
+  transition: opacity 0.2s ease;
+}
+
+.tb-live-frame.loading {
+  opacity: 0.5;
 }
 
 /* Code */
