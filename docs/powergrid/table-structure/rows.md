@@ -53,6 +53,8 @@ class ProductTable extends PowerGridComponent
 $this->showRadioButton('uuid');
 ```
 
+<TableStructurePreview demo="selection" />
+
 ## Image in Cell
 
 See [Formatting Data - Image](/powergrid/data-management/formatting-data#image).
