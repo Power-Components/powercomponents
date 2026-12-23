@@ -76,7 +76,8 @@ Button::group([/* ... */])
 
 - Each button keeps its own `can()` and [Conditional Rules](/powergrid/table-structure/conditional-rules). Target the buttons by name; the group itself takes no rules.
 - When every button of a group is hidden, the row does not show the menu.
-- Groups work in `actions()`, not in `header()`.
+- Groups work in `actions()` and in [`header()`](/powergrid/table-structure/bulk-actions).
+- The menu works from the keyboard. <kbd>Enter</kbd>, <kbd>Space</kbd> or <kbd>↓</kbd> opens it on the first item, and <kbd>↑</kbd> on the last. <kbd>↑</kbd>, <kbd>↓</kbd>, <kbd>Home</kbd> and <kbd>End</kbd> move between items. <kbd>Esc</kbd> closes it and goes back to the "⋮" button. <kbd>Tab</kbd> closes it.
 
 To restyle the menu, see [Row feature tokens](/powergrid/extending/custom-theme#row-feature-tokens).
 
