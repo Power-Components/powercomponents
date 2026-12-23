@@ -131,6 +131,7 @@ export default defineConfig({
             { text: '2. Configure', link: '/powergrid/get-started/configure-powergrid' },
             { text: '3. Create a Table', link: '/powergrid/get-started/create-powergrid-table' },
             { text: '4. Render a Table', link: '/powergrid/get-started/rendering-a-powergrid-table' },
+            { text: 'Table Builder', link: '/powergrid/get-started/table-builder' },
           ],
         },
         {

@@ -1,0 +1,11 @@
+@import "tailwindcss";
+@import '../../vendor/power-components/livewire-powergrid/resources/css/tailwind4.css';
+@import 'flatpickr/dist/flatpickr.min.css';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@source '../views/**/*.blade.php';
+
+[x-cloak] {
+    display: none !important;
+}
