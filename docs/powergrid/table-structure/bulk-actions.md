@@ -77,9 +77,10 @@ public function bulkDelete(): void
 | `clearSelection()` | Clears the ticked rows, the "all records" mode, and the counter. |
 
 ::: warning
-Do not read `$this->checkboxValues` or `checkedValues()` in a bulk action. They only hold the ticked rows of the pages the user visited, so after "Select all" the action would miss the other records.
+Do not read `$this->checkboxValues` or `checkedValues()` in a bulk action. They only hold the ticked rows of the pages the user visited, so after "Select all" the action would miss the other records. They also keep ticked rows that the current search or filters hide.
 :::
 
+- `selectedRecordsQuery()` and `selectedKeys()` return the same records. Neither includes ticked rows that the current search or filters hide. Those rows stay ticked and count again when the search or filter is cleared.
 - `delete()` and `update()` on a query do not fire model events. When you need them, load the models, for example with `Product::destroy($this->selectedKeys())`.
 - On large tables prefer `selectedRecordsQuery()`: `selectedKeys()` loads every key into memory.
 - If the table defines `actionRules()`, "Select all" and each of these reads go through every matching record to find the blocked ones. Expect a few seconds on tables with around 100,000 records.

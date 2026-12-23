@@ -112,7 +112,7 @@ Row and header actions render as Blade on the server. `window.pgActions` and `wi
 
 ### Button Groups
 
-`Button::group()` puts row actions in a dropdown menu. See [Row Buttons](/powergrid/table-structure/row-buttons#action-groups).
+`Button::group()` puts row or header actions in a dropdown menu. See [Row Buttons](/powergrid/table-structure/row-buttons#action-groups).
 
 ### Select Every Page
 

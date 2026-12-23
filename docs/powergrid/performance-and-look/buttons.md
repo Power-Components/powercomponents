@@ -383,7 +383,7 @@ Button::add('toggle-detail')
 
 ### group()
 
-Puts row actions in a dropdown menu. See [Grouping Buttons in a Menu](/powergrid/table-structure/row-buttons#action-groups).
+Puts row or header actions in a dropdown menu. See [Grouping Buttons in a Menu](/powergrid/table-structure/row-buttons#action-groups).
 
 | Parameter              | Description |
 | ---------------------- | ----------- |
@@ -403,7 +403,7 @@ Asks for confirmation before the click action, in a [dialog](#confirm-dialog) st
 | Parameter         | Description |
 | ----------------- | ----------- |
 | (?string) $message | Message    |
-| (bool) $danger    | Red Confirm button, for destructive actions. Default `false`. |
+| (bool) $danger    | Red Confirm button, and the dialog opens on Cancel. For destructive actions. Default `false`. |
 
 ```php [app/Livewire/ProductTable.php]
 Button::add('delete')
@@ -430,6 +430,8 @@ Button::add('delete')
 Both methods add [`wire:confirm`](https://livewire.laravel.com/docs/wire-confirm) to the button. Inside a table, PowerGrid shows its own dialog instead of the browser's. This also covers any element of yours with `wire:confirm` inside the table, such as a button in a custom view.
 
 - <kbd>Esc</kbd> and Cancel close the dialog without running the action.
+- The dialog opens on Confirm, on Cancel with `danger: true`, and on the text field for `confirmPrompt()`.
+- When it closes, the focus goes back to the button. For a button in a [menu](/powergrid/table-structure/row-buttons#action-groups), it goes to the "⋮" button.
 - Outside a table, `wire:confirm` keeps the browser dialog.
 - Button texts come from `buttons_macros.confirm.confirm` and `buttons_macros.confirm.cancel` in the [language files](/powergrid/internationalization). They ship in English and Brazilian Portuguese; add them to your published file for other languages.
 - To restyle the dialog, see [Row feature tokens](/powergrid/extending/custom-theme#row-feature-tokens).
