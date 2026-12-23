@@ -35,14 +35,11 @@ function dismiss() {
   align-items: center;
   justify-content: center;
   padding: 0 44px;
-  background: #18181b;
-  color: #fafafa;
+  box-sizing: border-box;
+  border-bottom: 1px solid var(--vp-c-divider);
+  background: var(--vp-c-bg-alt);
+  color: var(--vp-c-text-2);
   font-size: 13px;
-}
-
-.dark .pc-banner {
-  background: #f59e0b;
-  color: #18181b;
 }
 
 .pc-no-banner .pc-banner {
@@ -63,27 +60,22 @@ a {
 }
 
 a:hover {
-  text-decoration: underline;
+  color: var(--vp-c-text-1);
 }
 
 .pc-banner-tag {
   padding: 1px 7px;
   border-radius: 999px;
-  background: #f59e0b;
-  color: #18181b;
+  background: var(--vp-c-brand-soft);
+  color: var(--vp-c-brand-1);
   font-size: 11px;
-  font-weight: 700;
+  font-weight: 600;
 }
 
 @media (max-width: 480px) {
   .pc-banner-tag {
     display: none;
   }
-}
-
-.dark .pc-banner-tag {
-  background: #18181b;
-  color: #fbbf24;
 }
 
 button {
