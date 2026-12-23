@@ -170,6 +170,29 @@ public function header(): array
 
 Closure type-hints matter. Hint `searchBox` as `Components\SearchBox`, checkbox as `Components\Checkbox`, radio as `Components\Radio`, body as `Components\Body`, tabs as `Components\Tabs`. Hinting them as `Components\Component` throws a `TypeError`.
 
+### Row feature tokens
+
+These features have their own tokens under `table`. DaisyUI and Flux inherit the Tailwind values.
+
+| Feature | Tokens |
+| ------- | ------ |
+| [Clickable rows](/powergrid/table-structure/rows#clickable-rows) | `table.layout.tr_clickable` |
+| [Row grouping](/powergrid/table-structure/row-grouping) | `table.group`: `tr`, `td`, `button`, `icon`, `title`, `label` |
+| [Button groups](/powergrid/table-structure/row-buttons#action-groups) | `table.action_group`: `wrapper`, `trigger`, `panel`, `item` |
+| [Select every page](/powergrid/table-structure/bulk-actions#selecting-every-page) | `table.select_all`: `tr`, `td`, `button` |
+| [Confirm dialog](/powergrid/performance-and-look/buttons#confirm-dialog) | `table.confirm_dialog`: `dialog`, `body`, `message`, `input`, `actions`, `cancel`, `confirm`, `confirm_danger` |
+
+Override them without a theme class:
+
+```php [config/livewire-powergrid.php]
+'theme_overrides' => [
+    'table' => [
+        'group' => ['tr' => 'bg-indigo-50'],
+        'confirm_dialog' => ['confirm_danger' => 'rounded-md bg-rose-700 px-3 py-1.5 text-white'],
+    ],
+],
+```
+
 ### Editable and toggleable
 
 Do not set `editable.view`. The plugin blade is `powergrid-plugins::Editable.index`. Keep classes only.

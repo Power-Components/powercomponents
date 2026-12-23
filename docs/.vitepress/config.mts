@@ -148,6 +148,7 @@ export default defineConfig({
             { text: 'Columns', link: '/powergrid/table-structure/columns' },
             { text: 'Rows', link: '/powergrid/table-structure/rows' },
             { text: 'Detail Row', link: '/powergrid/table-structure/detail-row' },
+            { text: 'Row Grouping', link: '/powergrid/table-structure/row-grouping' },
             { text: 'Header & Footer', link: '/powergrid/table-structure/header-and-footer' },
             { text: 'Filters', link: '/powergrid/table-structure/filters' },
             { text: 'Filter Builder', link: '/powergrid/table-structure/filter-builder' },

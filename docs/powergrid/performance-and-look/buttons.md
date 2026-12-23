@@ -381,44 +381,58 @@ Button::add('toggle-detail')
     ->toggleDetail($row->id),
 ```
 
+### group()
+
+Puts row actions in a dropdown menu. See [Grouping Buttons in a Menu](/powergrid/table-structure/row-buttons#action-groups).
+
+| Parameter              | Description |
+| ---------------------- | ----------- |
+| (array) $buttons       | `Button` instances shown in the menu |
+
+```php [app/Livewire/ProductTable.php]
+Button::group([
+    Button::add('duplicate')->slot('Duplicate')->dispatch('duplicate', ['id' => $row->id]),
+    Button::add('archive')->slot('Archive')->dispatch('archive', ['id' => $row->id]),
+])->label('More'),
+```
+
 ### confirm()
 
-Adds `wire:confirm` before the click action. Omit `$message` to use the translated default (`livewire-powergrid::datatable.buttons_macros.confirm.message`).
+Asks for confirmation before the click action, in a [dialog](#confirm-dialog) styled by the theme. Omit `$message` to use the translated default (`livewire-powergrid::datatable.buttons_macros.confirm.message`).
 
 | Parameter         | Description |
 | ----------------- | ----------- |
 | (?string) $message | Message    |
+| (bool) $danger    | Red Confirm button, for destructive actions. Default `false`. |
 
 ```php [app/Livewire/ProductTable.php]
-Button::add('edit')
-    ->confirm('Are you sure you want to edit?'),
+Button::add('delete')
+    ->confirm('Are you sure you want to delete?', danger: true),
 ```
-
-```html
-<button wire:confirm="Are you sure you want to edit?">
-```
-
-::: tip
-[Livewire Confirm](https://livewire.laravel.com/docs/wire-confirm)
-:::
 
 ### confirmPrompt()
 
-Adds `wire:confirm.prompt`. The user must type `$confirmValue`. Omit `$message` to use the translated default.
+Same dialog, with a text field. The Confirm button stays disabled until the user types `$confirmValue`. Omit `$message` to use the translated default.
 
 | Parameter              | Description         |
 | ---------------------- | ------------------- |
 | (?string) $message     | Message             |
 | (string) $confirmValue | Required input. Default `Confirm`. |
+| (bool) $danger         | Red Confirm button. Default `false`. |
 
 ```php [app/Livewire/ProductTable.php]
-Button::add('edit')
-    ->confirmPrompt('Are you sure you want to edit?', 'EDIT'),
+Button::add('delete')
+    ->confirmPrompt('Type DELETE to erase this product.', 'DELETE', danger: true),
 ```
 
-```html
-<button wire:confirm.prompt="Are you sure you want to edit? | EDIT">
-```
+### Confirm dialog {#confirm-dialog}
+
+Both methods add [`wire:confirm`](https://livewire.laravel.com/docs/wire-confirm) to the button. Inside a table, PowerGrid shows its own dialog instead of the browser's. This also covers any element of yours with `wire:confirm` inside the table, such as a button in a custom view.
+
+- <kbd>Esc</kbd> and Cancel close the dialog without running the action.
+- Outside a table, `wire:confirm` keeps the browser dialog.
+- Button texts come from `buttons_macros.confirm.confirm` and `buttons_macros.confirm.cancel` in the [language files](/powergrid/internationalization). They ship in English and Brazilian Portuguese; add them to your published file for other languages.
+- To restyle the dialog, see [Row feature tokens](/powergrid/extending/custom-theme#row-feature-tokens).
 
 ## Conditional Formatting
 
