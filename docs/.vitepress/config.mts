@@ -8,7 +8,7 @@ export default defineConfig({
   vite: {
     plugins: [
       llmstxt({
-        domain: 'https://powercomponents.dev',
+        domain: 'https://powercomponents.netlify.app',
         description:
           'Power Components ecosystem for Laravel: Turbine (headless data engine), PowerGrid (Livewire data tables), and Partials (surgical Livewire 4 DOM updates).',
       }),
@@ -283,6 +283,6 @@ export default defineConfig({
     },
   },
   sitemap: {
-    hostname: 'https://powercomponents.dev',
+    hostname: 'https://powercomponents.netlify.app',
   },
 })
