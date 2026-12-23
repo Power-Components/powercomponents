@@ -31,7 +31,7 @@
             const origins = @json($docsOrigins);
             const send = () => origins.forEach((origin) => {
                 try {
-                    window.parent.postMessage({ type: 'pg-playground:height', height: document.documentElement.scrollHeight }, origin);
+                    window.parent.postMessage({ type: 'pg-playground:height', height: Math.ceil(document.body.getBoundingClientRect().height) }, origin);
                 } catch (e) {}
             });
             new ResizeObserver(send).observe(document.body);

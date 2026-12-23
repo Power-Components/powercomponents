@@ -1,7 +1,7 @@
 # PowerGrid playground
 
 A small Laravel app with one job: render the docs' **Table Builder** as a real PowerGrid 7 table.
-It has a single page, `GET /embed`, which the Table Builder loads in an iframe on its "Live" tab.
+It has a single page, `GET /embed`, which the Table Builder loads in an iframe on its "Preview" tab.
 
 - The builder sends its table description as base64url JSON (`?spec=`). It is data, never code:
   `App\Support\PlaygroundSpec` validates every key, and `App\Livewire\BuilderTable` builds the table from it.
@@ -23,7 +23,7 @@ Then start the docs with the playground URL, from the repository root:
 VITE_PLAYGROUND_URL=http://localhost:8000 npm run docs:dev
 ```
 
-Without `VITE_PLAYGROUND_URL`, the docs build hides the Live tab and keeps the in-browser preview.
+Without `VITE_PLAYGROUND_URL`, the Preview tab says "Coming soon" and the docs show only the generated code.
 
 ## Deploy
 

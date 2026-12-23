@@ -1,12 +1,12 @@
 ---
 title: Table Builder
-description: Build a PowerGrid table visually, preview it, and copy the generated component code.
+description: Build a PowerGrid table visually and copy the generated component code.
 aside: false
 ---
 
 # Table Builder
 
-Pick your columns and options. The preview updates as you type, the **code** tab shows the matching `PowerGridComponent` class, and **Use it** lists the steps to drop it into your app.
+Pick your columns and options, then copy the matching `PowerGridComponent` class. **Use it** lists the steps to drop it into your app.
 
 <TableBuilder />
 

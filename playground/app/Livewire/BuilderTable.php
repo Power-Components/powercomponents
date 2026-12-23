@@ -184,8 +184,6 @@ class BuilderTable extends PowerGridComponent
     }
 
     /**
-     * Same sample data as the docs' in-browser preview.
-     *
      * @return array<string, mixed>
      */
     private function row(int $id): array

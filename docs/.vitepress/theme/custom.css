@@ -149,6 +149,13 @@
   background: var(--pc-card-bg);
   overflow: hidden;
 }
+/* Wide markdown tables scroll inside themselves; tables inside preview components keep their own layout. */
+@media (max-width: 767px) {
+  .vp-doc > div > table {
+    display: block;
+    overflow-x: auto;
+  }
+}
 .vp-doc th {
   background: var(--vp-c-bg-alt);
   font-size: 13px;
