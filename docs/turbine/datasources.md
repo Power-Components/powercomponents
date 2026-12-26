@@ -74,12 +74,19 @@ $columns = [
         ->searchable()
         ->sortable(),
 
+    // Tell the front-end how to draw the cell
+    Column::make('Balance', 'balance')
+        ->align('right')
+        ->type('number'),
+
     Column::make('Internal Notes', 'notes')
         ->hidden(),
 
     Column::action('Actions'),
 ];
 ```
+
+`type()` takes any name your front-end knows. See what reaches it in [Columns](/turbine/request-and-response#columns).
 
 ### Relation & Morph Search
 

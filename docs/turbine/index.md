@@ -54,7 +54,7 @@ class UserGridController
                 Column::make('Email', 'email')->searchable()->sortable(),
             ])
             ->filters([
-                new FilterInputText('name'),
+                (new FilterInputText('name'))->operators(['contains', 'is']),
             ])
             ->actions(fn (User $user) => [
                 Button::add('edit')->slot('Edit')->route('users.edit', ['user' => $user->id]),
@@ -69,7 +69,7 @@ class UserGridController
 Route::get('/users/grid', UserGridController::class);
 ```
 
-The front-end sends grid state (`search`, `sortField`, `sortDirection`, `filters`, `page`) as query parameters and renders the returned JSON envelope:
+The front-end sends grid state (`search`, `sortField`, `sortDirection`, `filters`, `perPage`, `page`) as query parameters and renders the returned JSON envelope:
 
 ```json [GridResponse]
 {
@@ -92,25 +92,26 @@ The front-end sends grid state (`search`, `sortField`, `sortDirection`, `filters
     "setup": { "footer": { "perPage": 15, "pageName": "page" } }
   },
   "columns": [
-    { "field": "id", "title": "ID", "sortable": true, "searchable": false, "hidden": false, "sticky": null },
-    { "field": "name", "title": "Name", "sortable": true, "searchable": true, "hidden": false, "sticky": null },
-    { "field": "email", "title": "Email", "sortable": true, "searchable": true, "hidden": false, "sticky": null }
+    { "field": "id", "title": "ID", "sortable": true, "searchable": false, "hidden": false, "sticky": null, "align": "left", "type": null },
+    { "field": "name", "title": "Name", "sortable": true, "searchable": true, "hidden": false, "sticky": null, "align": "left", "type": null },
+    { "field": "email", "title": "Email", "sortable": true, "searchable": true, "hidden": false, "sticky": null, "align": "left", "type": null }
   ],
   "filters": [
-    { "key": "input_text", "field": "name", "column": "name", "title": "", "searchKey": null, "searchExamples": [] }
+    { "key": "input_text", "field": "name", "column": "name", "title": "Name", "searchKey": null, "searchExamples": [], "options": null, "operators": ["contains", "is"], "placeholder": null }
   ],
   "actions": {
     "1": [
       {
         "id": "edit",
         "label": "Edit",
-        "icon": "",
+        "icon": null,
         "tag": "a",
         "visible": true,
         "disabled": false,
         "attributes": {
           "event": { "type": "link", "href": "/users/1/edit", "target": "_self" }
-        }
+        },
+        "confirm": null
       }
     ]
   }

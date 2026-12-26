@@ -38,7 +38,7 @@ $descriptor = $envelope->actions['1'][0];
 
 $descriptor->id;         // 'edit'
 $descriptor->label;      // 'Edit'
-$descriptor->icon;       // '' or icon name
+$descriptor->icon;       // null or icon name
 $descriptor->tag;        // 'a' (for route/link) or 'button'
 $descriptor->visible;    // true
 $descriptor->disabled;   // false

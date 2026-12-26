@@ -7,7 +7,7 @@ description: Built-in filter components, custom query builders, and GitHub-style
 
 [[toc]]
 
-Turbine includes a complete set of server-side filter components under `PowerComponents\Turbine\Components\Filters\*`. Each filter declares its schema in `GridResponse::$filters` and applies itself automatically to Eloquent, Query Builder, Collection, and Scout pipelines.
+Turbine includes a complete set of server-side filter components under `PowerComponents\Turbine\Components\Filters\*`. Each filter declares its [schema](/turbine/request-and-response#filters) in `GridResponse::$filters`, with its options and operators, and applies itself automatically to Eloquent, Query Builder, Collection, and Scout pipelines.
 
 ## Built-In Filters
 
@@ -19,7 +19,7 @@ Turbine includes a complete set of server-side filter components under `PowerCom
 | `FilterMultiSelect` | `multi_select` | Multiple selection from an in-memory datasource |
 | `FilterMultiSelectAsync` | `multi_select` | Multiple selection backed by an async endpoint |
 | `FilterBoolean` | `boolean` | True / false toggle filter |
-| `FilterNumber` | `number` | Numeric range (`min` / `max`) |
+| `FilterNumber` | `number` | Numeric range (`start` / `end`) |
 | `FilterDatePicker` | `date` | Date or date range filter |
 | `FilterDateTimePicker` | `datetime` | Date-time or date-time range filter |
 | `FilterDynamic` | `dynamic` | Custom front-end filter component descriptor |
