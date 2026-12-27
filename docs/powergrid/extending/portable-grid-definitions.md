@@ -15,7 +15,7 @@ This lives in the Turbine engine (`PowerComponents\Turbine\GridDefinition`). Pow
 
 ## Describe the Grid Once
 
-Extend `GridDefinition`. `datasource()` is required. You may also override `fields()`, `columns()`, `filters()`, `setUp()`, `actions()`, `actionRules()`, `relationSearch()`, `searchMorphs()`, and `transformQuery()`.
+Extend `GridDefinition`. `datasource()` is required. You may also override `fields()`, `columns()`, `filters()`, `setUp()`, `actions()`, `actionRules()`, `rowUrl()`, `relationSearch()`, `searchMorphs()`, and `transformQuery()`.
 
 ```php [app/Grids/ProductsGrid.php]
 use PowerComponents\Turbine\GridDefinition;
@@ -81,6 +81,30 @@ class ProductTable extends TurbineTable
 ```
 
 Existing `PowerGridComponent` classes are unchanged. `definition()` returns `null` by default. `TurbineTable` throws if `definition()` is missing.
+
+### Default Order and Row Link
+
+Since PowerGrid 7.7, the table also starts with the order of the definition, and opens the address it gives to each row:
+
+```php [app/Grids/ProductsGrid.php]
+public string $sortField = 'created_at';
+
+public string $sortDirection = 'desc';
+
+public function rowUrl(object $row): ?string
+{
+    return $row->is_archived ? null : route('products.edit', $row->id);
+}
+```
+
+- The sort field needs a column, which may be hidden: `Column::make('Created', 'created_at')->hidden()`.
+- The component comes first: its own `$sortField` or `rowUrl()` replaces the one of the definition.
+- When the user sorts by another column, [the saved state](/powergrid/performance-and-look/persist-state) brings that order back on the next visit.
+- With Eloquent, `rowUrl()` can read the whole model. With `DB::table()` or a collection, it reads only what `fields()` lists.
+
+[Clickable Rows](/powergrid/table-structure/rows#clickable-rows) describes how the link behaves.
+
+### Row and Bulk Actions
 
 Row actions are not pulled from the definition automatically. If the grid has them, add `Column::action()` in the definition's `columns()` and forward `actions()` / `actionRules()` on the Livewire component. PowerGrid requires an action column whenever `actions()` exists.
 
