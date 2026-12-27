@@ -144,4 +144,4 @@ class UserTable extends TurbineTable
 }
 ```
 
-PowerGrid automatically pulls `datasource`, `fields`, `columns`, `filters`, `setUp`, `relationSearch`, `searchMorphs`, and `transformQuery` from the definition. See [Portable Grid Definitions in PowerGrid](/powergrid/extending/portable-grid-definitions) for Livewire-specific action forwarding notes.
+PowerGrid automatically pulls `datasource`, `fields`, `columns`, `filters`, `setUp`, `relationSearch`, `searchMorphs`, and `transformQuery` from the definition. Since PowerGrid 7.7, it also uses `$sortField`, `$sortDirection`, and `rowUrl()`. See [Portable Grid Definitions in PowerGrid](/powergrid/extending/portable-grid-definitions) for Livewire-specific action forwarding notes.

@@ -136,7 +136,7 @@ Agent Skills for [Laravel Boost](https://laravel.com/docs/boost) ship in `resour
 
 ### Portable Grid Definitions
 
-If the same grid also feeds Inertia or a REST endpoint, describe it once and swap the adapter. See [Portable Grid Definitions](/powergrid/extending/portable-grid-definitions).
+If the same grid also feeds Inertia or a REST endpoint, describe it once and swap the adapter. Since 7.7, the table also uses the default order and the `rowUrl()` of the definition. See [Portable Grid Definitions](/powergrid/extending/portable-grid-definitions).
 
 ### Other Changes
 
