@@ -50,6 +50,25 @@ For dispatch actions, `attributes['event']` contains the structured intent (`['t
 
 Supported event types: `link`, `dispatch`, `dispatchTo`, `dispatchSelf`, `parent`, `modal`, `toggleDetail`, and `call`.
 
+`disable()` on the button, or a rule that sets the `disabled` attribute, arrives as `disabled: true`. Before Turbine 0.19 it was always `false`.
+
+## Row Address
+
+`rowUrl()` gives the address a row opens when the user clicks it, or `null` for a row without one. Added in Turbine 0.19.
+
+```php
+Turbine::make()
+    ->rowUrl(fn (User $user) => $user->is_archived ? null : route('users.show', $user));
+```
+
+The addresses arrive in `rowUrls`, keyed by row primary key like `actions`. The key is left out when no row of the page has one:
+
+```json
+"rowUrls": { "1": "/users/1", "3": "/users/3" }
+```
+
+Only `http`, `https`, and relative addresses are sent, because an address may hold what a user typed and `javascript:` would run it. The address only says where the click goes: authorize the access in that route too.
+
 ## Conditional Rules
 
 Apply server-side rules per row, button, checkbox, radio button, or inline-editable cell using `->actionRules()`:

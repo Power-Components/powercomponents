@@ -128,6 +128,7 @@ The front-end sends grid state (`search`, `sortField`, `sortDirection`, `filters
 | `filters(array)` | List of `Filter*` components. |
 | `actions(Closure)` | `fn (object $row) => Button[]` — per-row action descriptors. |
 | `actionRules(Closure)` | `fn (object $row) => BaseRule[]` — conditional rules per row, action, or cell. |
+| `rowUrl(Closure)` | `fn (object $row) => ?string` — the [address a row opens](/turbine/actions-and-rules#row-address). |
 | `bulkActions(array)` | `Button[]` that act on the selected rows. See [Bulk Actions](/turbine/bulk-actions). |
 | `relationSearch(array)` | Search across model relationships, e.g. `['category' => ['name']]`. |
 | `searchMorphs(array)` | Search across polymorphic (`morphTo`) relationships. |
@@ -135,6 +136,7 @@ The front-end sends grid state (`search`, `sortField`, `sortDirection`, `filters
 | `setUp(array)` | SetUp components (`Header`, `Footer`, `Detail`, `Exportable`, `Cache`, `FilterBuilder`, `Responsive`) serialized under `meta.setup`. |
 | `tableName(string)` | Unique table identifier used by state persistence and setup. |
 | `primaryKey(string)` | Row primary key field (defaults to `'id'`). |
+| `defaultSort(string $field, string $direction = 'asc')` | The order until the request names another field (defaults to `'id'`). |
 | `perPage(int)` | Rows per page (defaults to `15`). |
 | `pageName(string)` | Query parameter name for pagination (defaults to `'page'`). |
 | `fromRequest(Request, string $key = 'turbine')` | Reads client state from the request. |
