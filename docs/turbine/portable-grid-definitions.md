@@ -74,6 +74,7 @@ Every `Turbine` builder option has a matching property or method on `GridDefinit
 | `filters()` | `[]` | Filter components |
 | `actions(object $row)` | `[]` | Per-row `Button` list |
 | `actionRules(object $row)` | `[]` | Conditional rules per row or action |
+| `rowUrl(object $row)` | `null` | The [address a row opens](/turbine/actions-and-rules#row-address) |
 | `bulkActions()` | `[]` | `Button` list for the [selected rows](/turbine/bulk-actions) |
 | `relationSearch()` | `[]` | Searchable relation columns |
 | `searchMorphs()` | `[]` | Polymorphic search configuration |
@@ -81,8 +82,12 @@ Every `Turbine` builder option has a matching property or method on `GridDefinit
 | `setUp()` | `[]` | Header, footer, detail, export, and cache setup |
 | `$tableName` | `''` | Unique grid name |
 | `$primaryKey` | `'id'` | Primary key column |
+| `$sortField` | `'id'` | Order until the request names another field |
+| `$sortDirection` | `'asc'` | Direction of `$sortField` |
 | `$perPage` | `15` | Default page size |
 | `$pageName` | `'page'` | Pagination query param |
+
+The field in `$sortField` needs a column, which may be hidden: `Column::make('Created', 'created_at')->hidden()`. `$sortField`, `$sortDirection`, and `rowUrl()` were added in Turbine 0.19.
 
 `GridDefinition` implements `PowerComponents\Turbine\Contracts\GridSchema`, the shared contract understood by both Turbine and Livewire PowerGrid.
 

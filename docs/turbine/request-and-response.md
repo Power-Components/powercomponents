@@ -172,7 +172,7 @@ Every response DTO is `final readonly` (or `readonly` for `ActionDescriptor`), i
 
 | Class | Key Properties |
 | --- | --- |
-| `GridResponse` | `data` (`array`), `meta` (`MetaResponse`), `columns` (`list<ColumnSchema>`), `filters` (`?list<FilterSchema>`), `actions` (`?array<string, list<ActionDescriptor>>`), `bulkActions` (`?list<ActionDescriptor>`), `unselectable` (`?list<int\|string>`) |
+| `GridResponse` | `data` (`array`), `meta` (`MetaResponse`), `columns` (`list<ColumnSchema>`), `filters` (`?list<FilterSchema>`), `actions` (`?array<string, list<ActionDescriptor>>`), `bulkActions` (`?list<ActionDescriptor>`), `unselectable` (`?list<int\|string>`), `rowUrls` (`?array<string, string>`) |
 | `MetaResponse` | `pagination` (`PaginationResponse`), `sort` (`SortResponse`), `search` (`?string`), `filters` (`?array`), `filterBuilder` (`?array`), `setup` (`?array`) |
 | `PaginationResponse` | `currentPage`, `perPage`, `from`, `to`, `total`, `lastPage`, `nextCursor`, `prevCursor` |
 | `SortResponse` | `field`, `direction`, `multiSort`, `sortArray` |
